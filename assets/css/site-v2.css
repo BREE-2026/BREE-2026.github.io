@@ -746,11 +746,23 @@ footer .footer-mark,footer p{font-family:var(--sans)}
 .asset-guide__media--calibration>img{width:100%;height:auto;aspect-ratio:4/3;border:1px solid var(--paper-line);background:var(--paper-deep);object-fit:contain}
 .task-suite{margin-top:34px}
 .task-suite--grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--paper-line);background:#fff}
-.task-suite__tile{min-width:0;margin:0;border-right:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);background:#fff}
+.task-suite__tile{display:flex;flex-direction:column;min-width:0;margin:0;border-right:1px solid var(--paper-line);border-bottom:1px solid var(--paper-line);background:#fff}
 .task-suite__tile:nth-child(4n){border-right:0}
 .task-suite__tile:nth-child(n+5){border-bottom:0}
 .task-suite__tile figcaption{padding:12px 8px 8px;text-align:center;color:var(--ink);font:400 clamp(16px,1.45vw,23px)/1.1 var(--serif)}
 .task-suite__tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.task-suite__resources{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:2px 8px;
+  margin:auto 0 0;
+  padding:4px 8px 12px;
+  color:var(--muted);
+  font:400 .875rem/1.4 var(--sans);
+  text-align:center;
+}
+.task-suite__resources a[href]{color:var(--steel);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.asset-guides{margin-top:68px}.asset-guide{padding:24px 0 32px}.asset-guide__body{max-width:none}.asset-guide__body p{margin-top:16px;font-size:17px}.asset-guide__media{margin-top:24px}.asset-guide__media--calibration{gap:8px;padding:6px}.task-suite{margin-top:24px}.task-suite--grid{grid-template-columns:repeat(2,minmax(0,1fr))}.task-suite__tile:nth-child(4n){border-right:1px solid var(--paper-line)}.task-suite__tile:nth-child(2n){border-right:0}.task-suite__tile:nth-child(n+5){border-bottom:1px solid var(--paper-line)}.task-suite__tile:nth-child(n+7){border-bottom:0}.task-suite__tile figcaption{font-size:16px;padding:10px 6px 7px}}
 
 /* Keep the rig photo compact without the extra framed side space. */
