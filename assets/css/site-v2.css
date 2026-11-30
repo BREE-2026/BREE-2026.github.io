@@ -818,6 +818,7 @@ body:not(.home-page) .subpage h3,body:not(.home-page) .environment-card h3,body:
 .guideline-page .doc-card p{max-width:430px;margin:0;color:var(--muted);font:400 15px/1.55 var(--sans)}
 .guideline-page .doc-card>a{justify-self:end;align-self:center;max-width:none;white-space:nowrap;color:var(--ink);font:500 12px/1.45 var(--mono);border-bottom:1px solid var(--ink);padding-bottom:6px}
 .guideline-page .doc-card>a:hover{color:var(--signal);border-bottom-color:var(--signal)}
+.guideline-page .doc-card[data-toc-current]{outline:2px solid var(--signal);outline-offset:2px}
 @media(max-width:1000px){.guideline-page .doc-grid{grid-template-columns:1fr}}
 @media(max-width:640px){
   .guideline-page .doc-grid{gap:14px;margin-top:32px}

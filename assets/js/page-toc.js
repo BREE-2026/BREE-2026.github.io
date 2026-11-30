@@ -12,32 +12,60 @@
     .filter(Boolean);
   if (!items.length) return;
 
-  let active = items[0];
+  let active;
+  let selectedScrollY;
   const setActive = (item) => {
-    if (!item || item === active) return;
+    if (item === active) return;
     active = item;
-    items.forEach(({ link }) => link.classList.toggle('active', link === item.link));
+    items.forEach(({ link, target }) => {
+      const isCurrent = link === item.link;
+      link.classList.toggle('active', isCurrent);
+      target.toggleAttribute('data-toc-current', isCurrent);
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
   };
 
   const update = () => {
-    const threshold = window.innerHeight * 0.34;
+    if (window.scrollY === selectedScrollY) return;
+    selectedScrollY = undefined;
+
+    const viewport = document.scrollingElement;
+    const maxScrollY = viewport.scrollHeight - viewport.clientHeight;
+    if (maxScrollY > 0 && window.scrollY >= maxScrollY - 1) {
+      setActive(items[items.length - 1]);
+      return;
+    }
+
     let current = items[0];
     items.forEach((item) => {
-      if (item.target.getBoundingClientRect().top <= threshold) current = item;
+      const offset = parseFloat(window.getComputedStyle(item.target).scrollMarginTop) || 0;
+      if (item.target.getBoundingClientRect().top <= offset + 1) current = item;
     });
     setActive(current);
   };
 
-  links.forEach((link) => {
+  const jumpTo = (item) => {
+    item.target.scrollIntoView({ behavior: 'instant', block: 'start' });
+    selectedScrollY = window.scrollY;
+    setActive(item);
+  };
+
+  items.forEach((item) => {
+    const { link } = item;
     link.addEventListener('click', (event) => {
-      const item = items.find(({ link: candidate }) => candidate === link);
-      if (!item) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      setActive(item);
-      item.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       history.replaceState(null, '', link.getAttribute('href'));
+      jumpTo(item);
     });
   });
+
+  const syncHash = () => {
+    const item = items.find(({ link }) => link.getAttribute('href') === window.location.hash);
+    if (item) jumpTo(item);
+    else update();
+  };
 
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -49,5 +77,6 @@
     });
   }, { passive: true });
 
-  update();
+  window.addEventListener('hashchange', syncHash);
+  syncHash();
 })();

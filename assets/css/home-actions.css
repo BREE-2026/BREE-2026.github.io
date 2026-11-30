@@ -54,7 +54,6 @@ html[lang="zh"] .hero-poster-intro [data-lang="en"] { display:none; }
 .home-page .overview-action__arrow { justify-self:end;align-self:center;color:var(--steel);font:400 24px/1 var(--sans); }
 .home-page .overview-actions > a:hover { border-color:var(--steel);box-shadow:0 6px 22px rgba(12,31,38,.1); }
 .home-page .overview-actions > a:focus-visible { outline:3px solid var(--steel);outline-offset:2px; }
-.home-page .home-entry-section__kit-note { margin:20px 0 0;color:var(--muted);text-align:center;font:400 16px/1.5 var(--sans); }
 .home-page .frame-video { margin-top: 64px; scroll-margin-top: calc(var(--nav-h) + 24px); }
 .home-page .intro-video .intro-video__title { font-size: clamp(28px, 3vw, 38px); letter-spacing: -.025em; }
 .home-page .frame-video__intro { margin:16px auto 28px;line-height:1.65; }
