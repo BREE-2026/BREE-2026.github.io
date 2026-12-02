@@ -196,8 +196,8 @@ html[lang="zh"] .hero-poster-intro [data-lang="en"] { display:none; }
   text-wrap: balance;
 }
 .home-page .paper-authors {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, max-content);
   justify-content: center;
   gap: 8px 22px;
   margin: 0;
@@ -206,20 +206,9 @@ html[lang="zh"] .hero-poster-intro [data-lang="en"] { display:none; }
   list-style: none;
   color: var(--ink);
 }
-.home-page .paper-authors li { white-space:nowrap; }
+.home-page .paper-authors li { white-space:nowrap;text-align:center; }
 .home-page .paper-authors a { font-weight:600;text-decoration:underline;text-decoration-color:var(--paper-line);text-underline-offset:4px; }
 .home-page .paper-authors a:hover { color:var(--steel);text-decoration-color:currentColor; }
-.home-page .paper-authors sup { margin-left:3px;color:var(--steel); }
-.home-page .paper-affiliations {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 28px;
-  margin: 18px 0 0;
-  padding-left: 1.5em;
-  color: var(--ink);
-}
-.home-page .paper-affiliations li::marker { color:var(--steel);font-weight:600; }
-.home-page .paper-affiliations span { color:var(--muted); }
 .home-page .paper-citation { margin-top:34px; }
 .home-page .paper-citation__header,
 .home-page .paper-citation__tools { display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px; }
@@ -275,5 +264,11 @@ html[lang="zh"] .hero-poster-intro [data-lang="en"] { display:none; }
   .home-page .home-hero__sticky { --hero-poster-size: 82px; }
   .home-page .paper-info { padding-top:32px; }
   .home-page .paper-info-grid { padding-top:32px; }
-  .home-page .paper-affiliations { grid-template-columns:1fr; }
+  .home-page .paper-authors { grid-template-columns:repeat(2, max-content);gap:8px 16px; }
+}
+
+@media (min-width:641px) and (max-width:1000px) {
+  .home-page .paper-authors { grid-template-columns:repeat(6, max-content); }
+  .home-page .paper-authors li { grid-column:span 2; }
+  .home-page .paper-authors li:nth-last-child(2) { grid-column:2 / span 2; }
 }

@@ -33,7 +33,7 @@
       var siteNav = document.createElement("nav");
       siteNav.className = "site-v2-doc-nav";
       siteNav.setAttribute("aria-label", "Primary navigation");
-      siteNav.innerHTML = '<a href="../index.html">Homepage</a><a href="../assets.html">BREE Assets</a><a href="../dataset.html">BREE-Data</a><a class="active" href="../guideline.html">Guideline / Documentation</a><a href="../leaderboard.html">Leaderboard</a>';
+      siteNav.innerHTML = '<a href="../index.html">Homepage</a><a href="../assets.html">BREE-Assets</a><a href="../dataset.html">BREE-Data</a><a class="active" href="../guideline.html">Guideline / Documentation</a><a href="../leaderboard.html">Leaderboard</a>';
       docsTopbar.appendChild(siteNav);
     }
   }
