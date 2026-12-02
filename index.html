@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BREE — Build once. Reproduce anywhere.</title>
+  <title>BREE — Reproduce Anywhere, Transfer Directly, Scale Collectively</title>
   <meta name="description" content="BREE is a low-cost, reproducible bimanual robot manipulation benchmark and extensible dataset framework built on SO-101.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1">
-  <link rel="stylesheet" href="assets/css/home-actions.css?v=20261126-hero-type1">
+  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261201-two-instances1">
+  <link rel="stylesheet" href="assets/css/home-actions.css?v=20261201-centered-frames1">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-setup-type1">
-  <script src="assets/js/i18n-zh.js?v=20261130-bree-data1"></script>
+  <script src="assets/js/i18n-zh.js?v=20261201-citation1"></script>
   <script src="assets/js/i18n.js?v=20261027-reveal1"></script>
   <script type="importmap">
     {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
@@ -30,7 +30,16 @@
     </nav>
   </header>
 
-  <aside class="page-toc" aria-label="On this page"><div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div><nav><a class="active" href="#overview" data-toc-link>Overview</a><a href="#get-started" data-toc-link>Get started</a><a href="#frame-video" data-toc-link>Frame assembly</a><a href="#why-bree" data-toc-link>Why BREE</a><a href="#outcomes" data-toc-link>Core feature</a><a href="#paper" data-toc-link>Citation</a><a href="#qq-group" data-toc-link>Community</a></nav></aside>
+  <aside class="page-toc" aria-label="On this page">
+    <div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div>
+    <nav>
+      <a class="active" href="#outcomes" data-toc-link>Key contributions</a>
+      <a href="#overview" data-toc-link>Overview</a>
+      <a href="#get-started" data-toc-link>Get started</a>
+      <a href="#paper" data-toc-link>Citation</a>
+      <a href="#qq-group" data-toc-link>Community</a>
+    </nav>
+  </aside>
 
   <main>
     <section class="home-hero" aria-label="BREE platform animation">
@@ -38,11 +47,11 @@
         <div class="hero-copy-panel" aria-hidden="true"></div>
         <div class="hero-copy" inert aria-hidden="true">
           <p class="overline">Low-cost · bimanual · reproducible</p>
-          <h1>Build once.<br><em>Reproduce anywhere.</em></h1>
+          <h1><strong>Reproduce anywhere</strong><br><strong>Transfer Directly</strong><br><em>Scale Collectively</em></h1>
           <div class="hero-research-links" aria-label="Paper and citation">
             <a href="#paper">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
-              <span>Paper</span><span class="hero-research-status">Pending</span>
+              <span>Paper</span>
             </a>
             <a href="#citation">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21c3 0 7-3 7-8V3H2v10h5c0 4-2 6-4 6ZM15 21c3 0 7-3 7-8V3h-8v10h5c0 4-2 6-4 6Z"/></svg>
@@ -54,7 +63,7 @@
             <a href="submit.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v18h14V4h-3M9 2h6v5H9ZM8 14l3 3 5-6"/></svg><span>Submit for Evaluation</span><span class="hero-link__arrow" aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <div class="model-stage" aria-label="Standardized BREE bimanual robotic frame">
+        <div class="model-stage" role="img" aria-label="Two instances of the standardized BREE bimanual robot platform" aria-hidden="true">
           <canvas id="bree-canvas"></canvas>
         </div>
         <div class="hero-backdrop" aria-hidden="true">
@@ -88,34 +97,81 @@
         </div>
         <div class="hero-poster-copy">
           <div class="hero-poster-copy__mark">BREE</div>
-          <h2>An open-source, reproducible bimanual benchmark.</h2>
+          <h2>A Low-Cost, Fully Fabricable and Reproducible Platform</h2>
           <div class="hero-poster-intro">
             <p class="hero-poster-intro__sentence">
-              <span data-lang="en" lang="en">Build your own setup with the <a href="setup/assembly.html"><svg class="hero-poster-intro__icon--wrench" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg><span class="hero-poster-intro__label">assembly guide</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>, or choose a <span class="hero-poster-intro__pending" role="link" aria-disabled="true" title="Purchase link TBD"><svg class="hero-poster-intro__icon--bag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4ZM9 7V5a3 3 0 0 1 6 0v2"/></svg><span>complete kit</span></span>. <a href="#qq-group"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 3V11.5a8.5 8.5 0 0 1 8.5-8.5h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 10h8M7 14h5"/></svg><span class="hero-poster-intro__label">Join the community</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>.</span>
-              <span data-lang="zh" lang="zh-CN">你可以参照<a href="setup/assembly.html"><svg class="hero-poster-intro__icon--wrench" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg><span class="hero-poster-intro__label">搭建指南</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>自行搭建，或<span class="hero-poster-intro__pending" role="link" aria-disabled="true" title="购买链接待定"><svg class="hero-poster-intro__icon--bag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4ZM9 7V5a3 3 0 0 1 6 0v2"/></svg><span>整套选购</span></span>。<a href="#qq-group"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 3V11.5a8.5 8.5 0 0 1 8.5-8.5h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 10h8M7 14h5"/></svg><span class="hero-poster-intro__label">加入社区</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>。</span>
+              <span data-lang="en" lang="en">Build your own setup with the <a href="guideline.html#platform"><svg class="hero-poster-intro__icon--wrench" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg><span class="hero-poster-intro__label">assembly guide</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>, or choose a <span class="hero-poster-intro__pending" role="link" aria-disabled="true" title="Purchase link TBD"><svg class="hero-poster-intro__icon--bag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4ZM9 7V5a3 3 0 0 1 6 0v2"/></svg><span>complete kit</span></span>. <a href="#qq-group"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 3V11.5a8.5 8.5 0 0 1 8.5-8.5h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 10h8M7 14h5"/></svg><span class="hero-poster-intro__label">Join the community</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>.</span>
+              <span data-lang="zh" lang="zh-CN">你可以参照<a href="guideline.html#platform"><svg class="hero-poster-intro__icon--wrench" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg><span class="hero-poster-intro__label">搭建指南</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>自行搭建，或<span class="hero-poster-intro__pending" role="link" aria-disabled="true" title="购买链接待定"><svg class="hero-poster-intro__icon--bag" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l1 14H4ZM9 7V5a3 3 0 0 1 6 0v2"/></svg><span>整套选购</span></span>。<a href="#qq-group"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 3V11.5a8.5 8.5 0 0 1 8.5-8.5h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 10h8M7 14h5"/></svg><span class="hero-poster-intro__label">加入社区</span><span class="hero-poster-intro__arrow" aria-hidden="true">↗</span></a>。</span>
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="intro" id="overview">
+    <section class="intro">
       <div class="shell">
-        <div class="intro-video" id="video">
-          <h2 class="intro-video__title">Overview</h2>
-          <figure class="video-slot">
-            <video controls playsinline preload="metadata" poster="assets/video/BREE-封面.jpg" aria-label="Overview of the BREE standardized platform and cross-instance benchmark">
-              <source src="assets/video/BREE-web.mp4" type="video/mp4">
+        <section class="home-outcomes" id="outcomes" aria-labelledby="outcomes-title">
+          <div class="home-outcomes__head">
+            <h2 id="outcomes-title">Key Contributions</h2>
+          </div>
+          <div class="home-outcomes__grid">
+            <article class="home-outcome-card">
+              <svg class="home-outcome-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a2 2 0 0 1 2 2v2m0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6"/><path d="M22 12h-5a2 2 0 0 0 0 4h5z"/></svg>
+              <h3>Low-Cost &amp; Reproducible</h3>
+              <p>A complete bimanual robotic platform for approximately $600.</p>
+            </article>
+            <article class="home-outcome-card">
+              <svg class="home-outcome-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8V3h12v5M6 17H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/><path d="M17 11h2"/></svg>
+              <h3>Fully Fabricable Assets</h3>
+              <p>Standardized and locally fabricable task assets and calibration tools.</p>
+            </article>
+            <article class="home-outcome-card">
+              <svg class="home-outcome-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h15m-4-4 4 4-4 4M21 16H6m4-4-4 4 4 4"/></svg>
+              <h3>Cross-Instance Transfer</h3>
+              <p>Policies trained on one instance can be directly deployed on another.</p>
+            </article>
+            <article class="home-outcome-card">
+              <svg class="home-outcome-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="16" width="6" height="5" rx="1"/><path d="M6 9v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V9m-6 5v2"/></svg>
+              <h3>Multi-Instance Scaling</h3>
+              <p>Independently collected demonstrations can be combined for policy training.</p>
+            </article>
+          </div>
+        </section>
+        <section class="intro-video" id="overview" aria-labelledby="overview-title">
+          <h2 class="intro-video__title" id="overview-title">Overview</h2>
+          <figure class="video-slot" id="video">
+            <video controls playsinline preload="metadata" poster="assets/video/BREE-封面.jpg?v=20261201-overview2" aria-label="Overview of the BREE standardized platform and cross-instance benchmark">
+              <source src="assets/video/BREE-web.mp4?v=20261201-overview2" type="video/mp4">
             </video>
           </figure>
-        </div>
+        </section>
         <section class="home-entry-section" id="get-started" aria-labelledby="get-started-title">
           <h2 id="get-started-title">Get started</h2>
           <nav class="overview-actions" aria-label="Quick actions">
-            <a href="setup/assembly.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg><span class="overview-action__arrow" aria-hidden="true">↗</span><span class="overview-action__label">Assembly guide</span></a>
-            <a href="#qq-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-3 3V11.5a8.5 8.5 0 0 1 8.5-8.5h3a8.5 8.5 0 0 1 8.5 8.5Z"/><path d="M7 10h8M7 14h5"/></svg><span class="overview-action__arrow" aria-hidden="true">↗</span><span class="overview-action__label">Join the community</span></a>
-            <a href="contribute/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M4 16v5h16v-5"/></svg><span class="overview-action__arrow" aria-hidden="true">↗</span><span class="overview-action__label">Contribute Dataset</span></a>
-            <a href="submit.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v18h14V4h-3M9 2h6v5H9ZM8 14l3 3 5-6"/></svg><span class="overview-action__arrow" aria-hidden="true">↗</span><span class="overview-action__label">Submit for Evaluation</span></a>
+            <div class="overview-actions__row">
+              <a href="assets.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5m-9 5v8m-4.5-15.5 9 5"/></svg>
+                <span class="overview-action__label">BREE Assets</span>
+              </a>
+              <a href="dataset.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                <span class="overview-action__label">BREE Data</span>
+              </a>
+              <a href="guideline.html#platform">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4l-5 5a2.1 2.1 0 0 0 3 3l5-5a5 5 0 0 0 6.4-6.4l-3 3-3-3Z"/></svg>
+                <span class="overview-action__label">Assembly guide</span>
+              </a>
+            </div>
+            <div class="overview-actions__row overview-actions__row--participation">
+              <a href="contribute/index.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V3M7 8l5-5 5 5M4 16v5h16v-5"/></svg>
+                <span class="overview-action__label">Contribute Dataset</span>
+              </a>
+              <a href="submit.html">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4H5v18h14V4h-3M9 2h6v5H9ZM8 14l3 3 5-6"/></svg>
+                <span class="overview-action__label">Submit for Evaluation</span>
+              </a>
+            </div>
           </nav>
         </section>
         <section class="intro-video frame-video" id="frame-video" aria-labelledby="frame-video-title">
@@ -125,49 +181,61 @@
             <video controls playsinline preload="metadata" poster="assets/video/SETUP-poster.jpg" aria-label="Assembly video">
               <source src="assets/video/SETUP.mp4" type="video/mp4">
             </video>
-            <figcaption class="frame-video__caption"><a href="setup/assembly.html#frame-build">Open assembly guide ↗</a></figcaption>
+            <figcaption class="frame-video__caption"><a href="guideline.html#assembly">Open assembly guide ↗</a></figcaption>
           </figure>
         </section>
-        <div class="intro-grid" id="why-bree">
-          <div><p class="overline">Core advantages</p><h2>Why BREE</h2></div>
-          <div class="intro-copy">
-            <p>Standardized hardware. Shared data. Reproducible robot learning.</p>
-          </div>
-        </div>
-        <div class="core-advantage-grid" aria-label="Core advantages">
-          <article><span>01</span><h3>Low Cost</h3><p>Accessible dual-arm research with SO-101 hardware.</p></article>
-          <article><span>02</span><h3>Reproducible</h3><p>One hardware standard across BREE setups.</p></article>
-          <article><span>03</span><h3>Scalable</h3><p>Collect and share data across BREE setups.</p></article>
-        </div>
-        <div class="home-outcomes" id="outcomes" aria-labelledby="outcomes-title">
-          <div class="home-outcomes__head">
-            <h2 id="outcomes-title">Core feature</h2>
-          </div>
-          <div class="home-outcomes__grid">
-            <article class="home-outcome-card">
-              <h3>Cross-platform transfer</h3>
-              <p>Policies work out of the box on any BREE setup without retraining.</p>
-            </article>
-            <article class="home-outcome-card">
-              <h3>Multi-instance scaling</h3>
-              <p>Data from multiple robots merges into one training set for better performance.</p>
-            </article>
-          </div>
-        </div>
       </div>
     </section>
 
-    <section class="paper-info" id="paper">
+    <section class="paper-info" id="paper" aria-labelledby="paper-section-title">
       <div class="shell paper-info-grid">
         <div>
-          <h2>Citation</h2>
-          <div class="paper-links"><a href="#" aria-disabled="true">Paper · coming soon</a><a href="#" aria-disabled="true">arXiv · coming soon</a><a href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">Code base ↗</a><a href="dataset.html">Dataset card ↗</a></div>
+          <h2 id="paper-section-title">Citation</h2>
+          <h3 class="paper-title" lang="en">BREE: A Low-Cost, Fully Fabricable and Reproducible Platform for Real-World Bimanual Robotic Manipulation</h3>
+          <div class="paper-links">
+            <a href="https://openreview.net/pdf?id=vLvdOZeMyR" target="_blank" rel="noopener">Download PDF</a>
+            <a href="https://openreview.net/forum?id=vLvdOZeMyR" target="_blank" rel="noopener">OpenReview</a>
+            <a href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">Code base ↗</a>
+            <a href="dataset.html">Dataset card ↗</a>
+          </div>
         </div>
         <div>
-          <p class="overline">Authors</p>
-          <div class="author-block"><div><strong>The BREE Team</strong><small>Author list and affiliations will be added with the paper release.</small></div></div>
-          <p class="overline" style="margin-top:48px">Suggested citation</p>
-          <div class="citation" id="citation">The BREE Team. “BREE: A Reproducible and Scalable Real-World Benchmark for Low-Cost Bimanual Robot Learning.” 2026.</div>
+          <p class="overline" id="paper-authors-label">Authors</p>
+          <ul class="paper-authors" lang="en" aria-labelledby="paper-authors-label">
+            <li><a href="https://openreview.net/profile?id=~chuhan_Yan3" target="_blank" rel="noopener">chuhan Yan</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Chen_Xinyi2" target="_blank" rel="noopener">Xinyi Chen</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Yongxi_Ke1" target="_blank" rel="noopener">Yongxi Ke</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Jialong_Cao1" target="_blank" rel="noopener">Jialong Cao</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Shuquan_Man1" target="_blank" rel="noopener">Shuquan Man</a><sup>2</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Qingyao_Wu1" target="_blank" rel="noopener">Qingyao Wu</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Dan_Wei2" target="_blank" rel="noopener">Dan Wei</a><sup>3</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Cen_Chen4" target="_blank" rel="noopener">Cen Chen</a><sup>1</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Guanbin_Li1" target="_blank" rel="noopener">Guanbin Li</a><sup>4</sup></li>
+            <li><a href="https://openreview.net/profile?id=~Huiping_Zhuang2" target="_blank" rel="noopener">Huiping Zhuang</a><sup>1</sup></li>
+          </ul>
+          <ol class="paper-affiliations" lang="en" aria-label="Affiliations">
+            <li>South China University of Technology <span>(scut.edu.cn)</span></li>
+            <li>Nanyang Technological University <span>(ntu.edu.sg)</span></li>
+            <li>Shanghai University of Engineering Science <span>(sues.edu.cn)</span></li>
+            <li>SUN YAT-SEN UNIVERSITY <span>(mail.sysu.edu.cn)</span></li>
+          </ol>
+          <div class="paper-citation" id="citation">
+            <div class="paper-citation__header">
+              <p class="overline" id="bibtex-label">Suggested citation</p>
+              <div class="paper-citation__tools">
+                <span class="paper-citation__status" id="bibtex-copy-status" role="status"></span>
+                <button class="paper-citation__copy" type="button" id="copy-bibtex">Copy BibTeX</button>
+              </div>
+            </div>
+            <pre class="citation" aria-labelledby="bibtex-label"><code id="bree-bibtex" lang="en">@inproceedings{anonymous2026bree,
+  title={{BREE}: A Low-Cost, Fully Fabricable and Reproducible Platform for Real-World Bimanual Robotic Manipulation},
+  author={Anonymous},
+  booktitle={Submitted to The Fifteenth International Conference on Learning Representations},
+  year={2026},
+  url={https://openreview.net/forum?id=vLvdOZeMyR},
+  note={under review}
+}</code></pre>
+          </div>
         </div>
       </div>
     </section>
@@ -187,6 +255,18 @@
   </main>
 
   <footer><div class="footer-mark">BREE</div><nav aria-label="Footer navigation"><a href="index.html">Homepage</a><a href="assets.html">BREE Assets</a><a href="dataset.html">BREE-Data</a><a href="guideline.html">Documentation</a><a href="leaderboard.html">Leaderboard</a><a href="contribute/index.html">Contribute Dataset</a><a href="submit.html">Submit for Evaluation</a></nav></footer>
-  <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script><script type="module" src="assets/js/home-model.js?v=20261027-qq-footer1"></script>
+  <script type="module">
+    const bibtex = document.getElementById('bree-bibtex');
+    const copyStatus = document.getElementById('bibtex-copy-status');
+    document.getElementById('copy-bibtex').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(bibtex.textContent);
+        copyStatus.textContent = 'Copied ✓';
+      } catch {
+        copyStatus.textContent = 'Select the BibTeX text to copy it.';
+      }
+    });
+  </script>
+  <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script><script type="module" src="assets/js/home-model.js?v=20261201-centered-frames1"></script>
 </body>
 </html>

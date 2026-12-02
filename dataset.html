@@ -1,33 +1,229 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>BREE-Data — Standardized bimanual manipulation datasets</title><meta name="description" content="BREE-Data provides a unified collection of eight standardized bimanual manipulation tasks for policy training and cross-platform transfer."><link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1"><link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2"><script src="assets/js/i18n-zh.js?v=20261130-bree-data2"></script><script src="assets/js/i18n.js?v=20260928-default-en"></script></head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BREE-Data — Reusable bimanual manipulation datasets</title>
+  <meta name="description" content="Explore eight standardized BREE tasks, direct policy transfer between devices, and joint training from demonstrations collected on multiple devices.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1">
+  <link rel="stylesheet" href="assets/css/data-guide.css?v=20261201-reuse1">
+  <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
+  <script src="assets/js/i18n-zh.js?v=20261201-data-reuse1"></script>
+  <script src="assets/js/i18n.js?v=20260928-default-en"></script>
+  <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script>
+</head>
 <body class="dataset-page has-page-toc">
-  <header class="site-nav"><a class="brand" href="index.html">BREE</a><nav aria-label="Primary navigation"><a href="index.html">Homepage</a><a href="assets.html">BREE Assets</a><a class="active" href="dataset.html" aria-current="page">BREE-Data</a><a href="guideline.html">Guideline / Documentation</a><a href="leaderboard.html">Leaderboard</a></nav></header>
-  <aside class="page-toc" aria-label="On this page"><div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div><nav><a class="active" href="#dataset-intro" data-toc-link>Overview</a><a href="#registry" data-toc-link data-toc-target=".dataset-registry">Task registry</a><a href="#dataset-card" data-toc-link>Dataset contribution</a></nav></aside>
-  <main class="subpage"><div class="shell"><div class="subpage-head" id="dataset-intro"><div><p class="overline">BREE-DATA / Expert demonstrations</p><h1>BREE-Data</h1><p class="dataset-subtitle">Standardized Bimanual Manipulation Datasets</p></div><p class="lede">BREE-Data provides a unified collection of <strong>8 bimanual manipulation tasks with expert demonstrations</strong>, all recorded on <strong>standardized hardware</strong> to ensure zero cross-instance drift. Every dataset includes <strong>synchronized camera streams, robot states, and actions</strong>, making it ready for immediate use in policy training and <strong>cross-platform transfer</strong>.</p><div class="dataset-intro-link"><a href="https://huggingface.co/bree-benchmark" target="_blank" rel="noopener">Browse datasets ↗</a><a href="contribute/index.html">Contribute Dataset ↗</a></div></div>
-    <div class="page-rule dataset-registry" id="registry">
-      <p class="overline">Task registry / current release shape</p>
-      <div class="table-wrap"><table class="data-table">
-        <thead><tr><th scope="col">ID</th><th scope="col">Task</th><th scope="col">Coordination</th><th scope="col">Data status</th></tr></thead>
-        <tbody>
-          <tr class="dataset-group"><th colspan="4" scope="rowgroup">Synchronized Coordination</th></tr>
-          <tr><td>01</td><td>Pick-and-Place</td><td>Synchronized</td><td><a class="dataset-status" data-link-slot="T01" href="https://huggingface.co/datasets/yyyyyy0604/task01_2_pickandplace" title="yyyyyy0604/task01_2_pickandplace" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-          <tr><td>02</td><td>Switch Pushing</td><td>Synchronized</td><td><a class="dataset-status" data-link-slot="T02" href="https://huggingface.co/datasets/yyyyyy0604/task03_switch_A_50" title="yyyyyy0604/task03_switch_A_50" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-        </tbody>
-        <tbody>
-          <tr class="dataset-group"><th colspan="4" scope="rowgroup">Asymmetric Coordination</th></tr>
-          <tr><td>03</td><td>Trajectory Pushing</td><td>Asymmetric</td><td><a class="dataset-status" data-link-slot="T03" href="https://huggingface.co/datasets/yyyyyy0604/task10_trajectory" title="yyyyyy0604/task10_trajectory" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-          <tr><td>04</td><td>Plate Loading</td><td>Asymmetric</td><td><a class="dataset-status" data-link-slot="T04" href="https://huggingface.co/datasets/yyyyyy0604/task06_plate_A_50" title="yyyyyy0604/task06_plate_A_50" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-          <tr><td>05</td><td>Cup Hanging</td><td>Asymmetric</td><td><a class="dataset-status" data-link-slot="T05" href="https://huggingface.co/datasets/yyyyyy0604/task07_cup_A_50" title="yyyyyy0604/task07_cup_A_50" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-        </tbody>
-        <tbody>
-          <tr class="dataset-group"><th colspan="4" scope="rowgroup">Sequential Coordination</th></tr>
-          <tr><td>06</td><td>Block Stacking</td><td>Sequential</td><td><a class="dataset-status" data-link-slot="T06" href="https://huggingface.co/datasets/yyyyyy0604/task02_2_stacking" title="yyyyyy0604/task02_2_stacking" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-          <tr><td>07</td><td>Drawer Placement</td><td>Sequential</td><td><a class="dataset-status" data-link-slot="T07" href="https://huggingface.co/datasets/yyyyyy0604/task04_drawer_A_50" title="yyyyyy0604/task04_drawer_A_50" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-          <tr><td>08</td><td>Cylinder Insertion</td><td>Sequential</td><td><a class="dataset-status" data-link-slot="T08" href="https://huggingface.co/datasets/yyyyyy0604/task08_cylinder_insertion_50" title="yyyyyy0604/task08_cylinder_insertion_50" target="_blank" rel="noopener">dataset link ↗</a></td></tr>
-        </tbody>
-      </table></div>
+  <header class="site-nav">
+    <a class="brand" href="index.html">BREE</a>
+    <nav aria-label="Primary navigation">
+      <a href="index.html">Homepage</a>
+      <a href="assets.html">BREE Assets</a>
+      <a class="active" href="dataset.html" aria-current="page">BREE-Data</a>
+      <a href="guideline.html">Guideline / Documentation</a>
+      <a href="leaderboard.html">Leaderboard</a>
+    </nav>
+  </header>
+
+  <aside class="page-toc" aria-label="On this page">
+    <div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div>
+    <nav>
+      <a class="active" href="#registry" data-toc-link>Task Demonstrations</a>
+      <a href="#cross-instance" data-toc-link>Cross-Instance Transfer</a>
+      <a href="#multi-instance" data-toc-link>Multi-Instance Scaling</a>
+      <a href="#dataset-card" data-toc-link>Dataset contribution</a>
+    </nav>
+  </aside>
+
+  <main class="subpage">
+    <div class="shell">
+      <header class="subpage-head data-intro" id="dataset-intro">
+        <h1>BREE-Data</h1>
+        <p class="dataset-subtitle">Reusable Datasets for Bimanual Manipulation</p>
+        <p class="lede">Explore eight tasks recorded on standardized BREE platforms. The datasets pair camera streams with robot states and actions for policy training across devices.</p>
+      </header>
+
+      <section class="data-section" id="registry" aria-labelledby="data-tasks-title">
+        <h2 id="data-tasks-title">Task Demonstrations</h2>
+        <ul class="data-tasks">
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/pick-and-place.jpg">
+              <img src="assets/img/data/pick-and-place.gif" width="280" height="210" alt="Pick-and-Place demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-01-name">Pick-and-Place</h3>
+              <p>Synchronized</p>
+              <a data-link-slot="T01" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task01_Pick-and-Place" target="_blank" rel="noopener" aria-labelledby="task-01-link task-01-name"><span id="task-01-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/switch-pushing.jpg">
+              <img src="assets/img/data/switch-pushing.gif" width="280" height="210" alt="Switch Pushing demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-02-name">Switch Pushing</h3>
+              <p>Synchronized</p>
+              <a data-link-slot="T02" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task02_Switch-Pushing" target="_blank" rel="noopener" aria-labelledby="task-02-link task-02-name"><span id="task-02-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/trajectory-pushing.jpg">
+              <img src="assets/img/data/trajectory-pushing.gif" width="280" height="210" alt="Trajectory Pushing demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-03-name">Trajectory Pushing</h3>
+              <p>Asymmetric</p>
+              <a data-link-slot="T03" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task03_Trajectory-Pushing" target="_blank" rel="noopener" aria-labelledby="task-03-link task-03-name"><span id="task-03-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/plate-loading.jpg">
+              <img src="assets/img/data/plate-loading.gif" width="280" height="210" alt="Plate Loading demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-04-name">Plate Loading</h3>
+              <p>Asymmetric</p>
+              <a data-link-slot="T04" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task04_Plate-Loading" target="_blank" rel="noopener" aria-labelledby="task-04-link task-04-name"><span id="task-04-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/cup-hanging.jpg">
+              <img src="assets/img/data/cup-hanging.gif" width="280" height="210" alt="Cup Hanging demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-05-name">Cup Hanging</h3>
+              <p>Asymmetric</p>
+              <a data-link-slot="T05" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task05_Cup-Hanging" target="_blank" rel="noopener" aria-labelledby="task-05-link task-05-name"><span id="task-05-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/block-stacking.jpg">
+              <img src="assets/img/data/block-stacking.gif" width="280" height="210" alt="Block Stacking demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-06-name">Block Stacking</h3>
+              <p>Sequential</p>
+              <a data-link-slot="T06" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task06_Block-Stacking" target="_blank" rel="noopener" aria-labelledby="task-06-link task-06-name"><span id="task-06-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/drawer-placement.jpg">
+              <img src="assets/img/data/drawer-placement.gif" width="280" height="210" alt="Drawer Placement demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-07-name">Drawer Placement</h3>
+              <p>Sequential</p>
+              <a data-link-slot="T07" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task07_Drawer-Placement" target="_blank" rel="noopener" aria-labelledby="task-07-link task-07-name"><span id="task-07-link">View dataset</span></a>
+            </div>
+          </li>
+          <li class="data-task">
+            <picture>
+              <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/data/cylinder-insertion.jpg">
+              <img src="assets/img/data/cylinder-insertion.gif" width="280" height="210" alt="Cylinder Insertion demonstration" loading="lazy" decoding="async">
+            </picture>
+            <div class="data-task__body">
+              <h3 id="task-08-name">Cylinder Insertion</h3>
+              <p>Sequential</p>
+              <a data-link-slot="T08" href="https://huggingface.co/datasets/bree-benchmark/BREE-Benchmark_task08_Cylinder-Insertion" target="_blank" rel="noopener" aria-labelledby="task-08-link task-08-name"><span id="task-08-link">View dataset</span></a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="data-section" id="cross-instance" aria-labelledby="cross-instance-title">
+        <h2 id="cross-instance-title">Cross-Instance Transfer</h2>
+        <div class="data-flow" role="group" aria-labelledby="transfer-flow-title">
+          <h3 id="transfer-flow-title">Train on One. Deploy on Another.</h3>
+          <p class="data-flow__node">Policy Trained on Instance A</p>
+          <div class="data-connector data-connector--split" aria-hidden="true"><span></span><span></span></div>
+          <div class="data-recordings">
+            <figure class="data-recording">
+              <video controls playsinline preload="none" width="640" height="480" poster="assets/video/data/transfer-a-poster.jpg" aria-label="Trajectory pushing with Model A on Instance A">
+                <source src="assets/video/data/transfer-a.mp4" type="video/mp4">
+              </video>
+              <figcaption>Instance A</figcaption>
+            </figure>
+            <figure class="data-recording">
+              <video controls playsinline preload="none" width="640" height="480" poster="assets/video/data/transfer-b-poster.jpg" aria-label="Trajectory pushing with Model A on Instance B">
+                <source src="assets/video/data/transfer-b.mp4" type="video/mp4">
+              </video>
+              <figcaption>Instance B</figcaption>
+            </figure>
+          </div>
+          <p class="data-flow__note">Same Checkpoint · No Fine-Tuning</p>
+          <p class="data-flow__caption">The two videos show the same policy executing Trajectory Pushing.</p>
+        </div>
+      </section>
+
+      <section class="data-section" id="multi-instance" aria-labelledby="multi-instance-title">
+        <h2 id="multi-instance-title">Multi-Instance Scaling</h2>
+        <div class="data-flow" role="group" aria-labelledby="scaling-flow-title">
+          <h3 id="scaling-flow-title">Collect Separately. Train Together.</h3>
+          <p class="data-flow__caption">Example collection footage from the BREE overview.</p>
+          <div class="data-recordings">
+            <figure class="data-recording">
+              <video controls playsinline preload="metadata" width="352" height="264" poster="assets/video/data/collection-left-poster.jpg" aria-label="Trajectory-pushing collection example">
+                <source src="assets/video/data/collection-left.mp4" type="video/mp4">
+              </video>
+              <figcaption>Trajectory Pushing</figcaption>
+            </figure>
+            <figure class="data-recording">
+              <video controls playsinline preload="metadata" width="352" height="264" poster="assets/video/data/collection-right-poster.jpg" aria-label="Cylinder-insertion collection example">
+                <source src="assets/video/data/collection-right.mp4" type="video/mp4">
+              </video>
+              <figcaption>Cylinder Insertion</figcaption>
+            </figure>
+          </div>
+          <div class="data-flow__sources" role="group" aria-label="Demonstrations used for joint training">
+            <p><strong>Instance A</strong><span>25 demonstrations</span></p>
+            <p><strong>Instance B</strong><span>75 demonstrations</span></p>
+          </div>
+          <svg class="data-connector data-connector--merge" viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M250 0 V21 L500 50 L750 21 V0" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <p class="data-flow__node data-flow__node--combined"><strong>Combined Dataset</strong><span>100 demonstrations</span></p>
+          <div class="data-connector data-connector--down" aria-hidden="true"></div>
+          <figure class="data-results">
+            <figcaption>Joint Training Results</figcaption>
+            <picture>
+              <source media="(max-width: 780px)" srcset="assets/img/data/combined-training-results-stacked.jpg" width="476" height="850">
+              <img src="assets/img/data/combined-training-results.jpg" width="1348" height="312" loading="lazy" decoding="async" alt="From 25 to 100 training demonstrations, success rates increase for ACT, SmolVLA, and X-VLA. ACT levels off after 75 demonstrations.">
+            </picture>
+          </figure>
+        </div>
+      </section>
+
+      <section class="data-section" id="dataset-card" aria-labelledby="contribution-title">
+        <div class="data-contribution">
+          <h2 id="contribution-title">Contribute your dataset.</h2>
+          <p>Share demonstrations recorded on your BREE instance with the benchmark community.</p>
+          <a href="contribute/index.html">Contribute Dataset</a>
+        </div>
+      </section>
     </div>
-    <section id="dataset-card" style="margin-top:100px"><div class="intro-grid"><h2>Contribute your dataset.</h2><div class="paper-links"><a href="contribute/index.html">Contribute Dataset ↗</a></div></div></section>
-  </div></main>
-  <footer><div class="footer-mark">BREE</div><nav aria-label="Footer navigation"><a href="index.html">Homepage</a><a href="assets.html">BREE Assets</a><a href="dataset.html">BREE-Data</a><a href="guideline.html">Documentation</a><a href="leaderboard.html">Leaderboard</a><a href="contribute/index.html">Contribute Dataset</a><a href="submit.html">Submit for Evaluation</a></nav></footer>
- <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script></body></html>
+  </main>
+
+  <footer>
+    <div class="footer-mark">BREE</div>
+    <nav aria-label="Footer navigation">
+      <a href="index.html">Homepage</a>
+      <a href="assets.html">BREE Assets</a>
+      <a href="dataset.html" aria-current="page">BREE-Data</a>
+      <a href="guideline.html">Documentation</a>
+      <a href="leaderboard.html">Leaderboard</a>
+      <a href="contribute/index.html">Contribute Dataset</a>
+      <a href="submit.html">Submit for Evaluation</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -3,10 +3,10 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
 
 const canvas = document.querySelector('#bree-canvas');
 const story = document.querySelector('.home-hero');
+const modelStage = canvas?.parentElement;
 const heroCopy = document.querySelector('.hero-copy');
-const heroCopyPanel = document.querySelector('.hero-copy-panel');
+const heroHeading = heroCopy?.querySelector('h1');
 const posterCopy = document.querySelector('.hero-poster-copy');
-const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // The opening poster and model panel share the same space. Only the visible
 // panel should accept clicks or keyboard focus.
@@ -67,9 +67,6 @@ addEventListener('pageshow', () => {
   releaseOpeningLock();
 }, {once: true});
 
-// The right-side composition is the single homepage layout.
-const isRightLayout = true;
-
 const renderer = new THREE.WebGLRenderer({
   canvas,
   alpha: true,
@@ -81,48 +78,27 @@ renderer.toneMapping = THREE.NoToneMapping;
 renderer.toneMappingExposure = 1;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(35, 1, .01, 100);
-const tunedCamera = {
-  camera: {x: 2.73, y: -.07133325195312488, z: 2.74},
-  lookAt: {x: .14, y: .07},
-  yaw: .02427622440170154,
-  scale: .69,
-  model: {x: .81, y: -.05},
-};
+const camera = new THREE.PerspectiveCamera(45, 1, .01, 20);
+let sideBySide = false;
+let wideFraming = 0;
+let compactSideFraming = 0;
 const explosionArmDistance = .48;
 const explosionPartDistance = .32;
-const cameraHome = isRightLayout ? tunedCamera.camera : {x: 0, y: .18, z: 2.85};
-camera.position.set(cameraHome.x, cameraHome.y, cameraHome.z);
+const maxDragYaw = .85;
+const maxDragPitch = .48;
+const rigs = [-1, 1].map((side) => {
+  const rig = new THREE.Group();
+  rig.rotation.order = 'YXZ';
+  scene.add(rig);
+  return {rig, side, dragYaw: 0, dragPitch: 0, targetYaw: 0, targetPitch: 0, returnTimer: null};
+});
 
-const rig = new THREE.Group();
-scene.add(rig);
-scene.add(new THREE.HemisphereLight(0xf3f1e8, 0x546363, 2.15));
-const key = new THREE.DirectionalLight(0xffffff, 3.3);
-key.position.set(3, 5, 4);
-scene.add(key);
-const fill = new THREE.DirectionalLight(0x9bb0b2, 1.8);
-fill.position.set(-4, 2, -2);
-scene.add(fill);
-
-let model = null;
-let modelParts = [];
+const modelParts = [];
 let modelLoadStarted = false;
-let modelJustLoaded = false;
-let pointerX = 0;
-let pointerY = 0;
-let lastPointerX = 0;
-let lastPointerY = 0;
-let dragYaw = 0;
-let dragPitch = 0;
-let targetDragYaw = 0;
-let targetDragPitch = 0;
-let dragging = false;
-let returnTimer = null;
+let needsRender = true;
+let activeDrag = null;
 let lastProgress = -1;
 let lastExplode = -1;
-let lastReset = -1;
-let lastRenderedPointerX = 0;
-let lastRenderedPointerY = 0;
 const materialCache = new Map();
 
 function clamp(value, min = 0, max = 1){
@@ -162,7 +138,7 @@ function paletteMaterial(color){
 function updateScrollMetrics(){
   const rect = story.getBoundingClientRect();
   storyTop = rect.top + window.scrollY;
-  storyScrollRange = Math.max(story.offsetHeight - window.innerHeight, 1);
+  storyScrollRange = Math.max(story.offsetHeight - modelStage.parentElement.offsetHeight, 1);
 }
 
 function getProgress(){
@@ -210,16 +186,21 @@ function prepareModel(object){
     const explosionOffset = localEndpoint.sub(localOrigin);
 
     modelParts.push({
-      node,
+      nodes: [node],
       basePosition: node.position.clone(),
       explosionOffset,
     });
   });
 
-  rig.add(object);
-  model = object;
-  modelJustLoaded = true;
-  lastProgress = -1;
+  // Clone the transforms while sharing the GLB's geometry and palette.
+  const replica = object.clone();
+  let partIndex = 0;
+  replica.traverse((node) => {
+    if (node.isMesh) modelParts[partIndex++].nodes.push(node);
+  });
+  rigs[0].rig.add(object);
+  rigs[1].rig.add(replica);
+  needsRender = true;
   document.body.dataset.modelParts = String(modelParts.length);
   document.body.dataset.modelMaterial = 'cached-basic';
   requestFrame();
@@ -250,14 +231,11 @@ function scheduleModelLoad(){
 function updateModel(progress){
   const posterOpacity = 1 - segment(progress, .08, .28);
   const reveal = segment(progress, .12, .30);
-  const reset = segment(progress, .30, .42);
   const explode = progress < .48
     ? segment(progress, .28, .48)
     : progress < .68
       ? 1
       : 1 - segment(progress, .68, .86);
-  const pointerBlend = explode * (1 - segment(progress, .78, .90));
-
   const posterActive = progress < .20;
   // Unlock the next panel before moving focus out of the previous one.
   if (posterActive) {
@@ -274,85 +252,91 @@ function updateModel(progress){
   setHeroVar('--poster-wash', (0.52 - posterOpacity * .30).toFixed(4));
   setHeroVar('--hero-copy-opacity', reveal.toFixed(4));
   setHeroVar('--scroll-opacity', (1 - segment(progress, .55, .70)).toFixed(4));
+  const stageHidden = String(reveal === 0 || modelParts.length === 0);
+  if (modelStage.getAttribute('aria-hidden') !== stageHidden) modelStage.setAttribute('aria-hidden', stageHidden);
 
-  if (model && (modelJustLoaded || Math.abs(explode - lastExplode) > .0001 || Math.abs(reset - lastReset) > .0001)) {
-    modelParts.forEach(({node, basePosition, explosionOffset}) => {
-      node.position.set(
-        basePosition.x + explosionOffset.x * explode,
-        basePosition.y + explosionOffset.y * explode,
-        basePosition.z + explosionOffset.z * explode,
-      );
+  if (modelParts.length && Math.abs(explode - lastExplode) > .0001) {
+    modelParts.forEach(({nodes, basePosition, explosionOffset}) => {
+      nodes.forEach((node) => node.position.copy(basePosition).addScaledVector(explosionOffset, explode));
     });
     lastExplode = explode;
-    lastReset = reset;
-    modelJustLoaded = false;
   }
 
-  if (model) {
+  const yaw = sideBySide ? -1.15 : -.76;
+  const baseScale = sideBySide ? .99 + .09 * wideFraming - .19 * compactSideFraming : 1;
+  const explosionScale = sideBySide ? .22 + .06 * wideFraming - .05 * compactSideFraming : .09;
+  rigs.forEach(({rig, side, dragYaw, dragPitch}) => {
     // SolidWorks exports Z-up; Three.js is Y-up.
-    rig.rotation.x = -Math.PI / 2 + dragPitch * (1 - reset) + pointerY * .035 * pointerBlend;
-    rig.rotation.y = (isRightLayout ? tunedCamera.yaw : 0) + dragYaw * (1 - reset) + pointerX * .055 * pointerBlend;
-    if (isRightLayout) {
-      rig.position.x = tunedCamera.model.x;
-      rig.position.y = tunedCamera.model.y;
-      rig.scale.setScalar(tunedCamera.scale);
-    } else {
-      rig.position.x = 0;
-      rig.position.y = -.15 + segment(progress, .30, .55) * .025;
-      rig.scale.setScalar(1 + segment(progress, .28, .55) * .18);
-    }
-  }
-
+    rig.rotation.x = -Math.PI / 2 + dragPitch;
+    rig.rotation.y = side * yaw + dragYaw;
+    // Keep the near corners from crowding the foreground as an assembly opens or rotates.
+    const orbit = Math.max(Math.abs(dragYaw) / maxDragYaw, Math.abs(dragPitch) / maxDragPitch);
+    rig.scale.setScalar(baseScale - explode * explosionScale - orbit * .11);
+  });
 }
 
 function resize(){
   updateScrollMetrics();
-  if (heroCopy && heroCopyPanel) heroCopyPanel.style.height = `${heroCopy.offsetHeight}px`;
-  const width = canvas.clientWidth || window.innerWidth;
-  const height = canvas.clientHeight || window.innerHeight;
+  const width = Math.max(canvas.clientWidth, 1);
+  const height = Math.max(canvas.clientHeight, 1);
   const maxPixelRatio = window.innerWidth < 900 ? 1.15 : 1.35;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPixelRatio));
   renderer.setSize(width, height, false);
-  camera.aspect = width / Math.max(height, 1);
-  camera.updateProjectionMatrix();
+  const aspect = width / height;
+  // The canvas fills the hero when the layout places the assemblies around the title.
+  sideBySide = getComputedStyle(modelStage).position === 'absolute';
+  wideFraming = clamp((width - 900) / 460);
+  compactSideFraming = clamp((900 - width) / 235);
+  const depth = sideBySide ? 3.22 : 5.6;
+  const halfWidth = sideBySide ? Math.max(4, 1.65 * aspect) : Math.max(3.18, 1.12 * aspect);
+  const separation = sideBySide ? (.575 + .017 * wideFraming + .045 * compactSideFraming) * halfWidth : 1.58;
+  camera.position.set(0, sideBySide ? -.06 : .34, depth);
+  camera.lookAt(0, sideBySide ? .03 : 0, 0);
+  camera.aspect = aspect;
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(halfWidth / (aspect * depth)));
+  if (sideBySide && heroHeading) {
+    const heading = heroHeading.getBoundingClientRect();
+    const canvasCenter = canvas.getBoundingClientRect().top + height / 2;
+    const headingCenter = heading.top + heading.height / 2;
+    const offsetY = clamp(canvasCenter - headingCenter, -height * .16, height * .16);
+    camera.setViewOffset(width, height, 0, offsetY, width, height);
+  } else {
+    camera.clearViewOffset();
+  }
+  rigs.forEach(({rig, side}) => {
+    rig.position.x = side * separation;
+  });
+  needsRender = true;
   requestFrame();
+}
+
+function easeOrbit(angle, target){
+  const delta = target - angle;
+  return Math.abs(delta) < .001 ? target : angle + delta * .14;
 }
 
 function render(){
   frameId = 0;
   const progress = openingLock ? 0 : getProgress();
   const progressChanged = Math.abs(progress - lastProgress) > .0001;
-  const previousDragYaw = dragYaw;
-  const previousDragPitch = dragPitch;
-  dragYaw += (targetDragYaw - dragYaw) * .14;
-  dragPitch += (targetDragPitch - dragPitch) * .14;
-  const dragChanged = Math.abs(dragYaw - previousDragYaw) > .0001 || Math.abs(dragPitch - previousDragPitch) > .0001;
-  const pointerChanged = Math.abs(pointerX - lastRenderedPointerX) > .001 || Math.abs(pointerY - lastRenderedPointerY) > .001;
-
-  if (progressChanged || dragChanged || pointerChanged || modelJustLoaded) updateModel(progress);
-  lastProgress = progress;
-  lastRenderedPointerX = pointerX;
-  lastRenderedPointerY = pointerY;
-
-  const cameraX = isRightLayout ? tunedCamera.camera.x : pointerX * .03;
-  const cameraY = isRightLayout ? tunedCamera.camera.y : .18 + pointerY * .02;
-  const cameraZ = isRightLayout ? tunedCamera.camera.z : 2.85 - progress * .18;
-  camera.position.x += (cameraX - camera.position.x) * .045;
-  camera.position.y += (cameraY - camera.position.y) * .045;
-  camera.position.z += (cameraZ - camera.position.z) * .045;
-  camera.lookAt(isRightLayout ? tunedCamera.lookAt.x : .30, isRightLayout ? tunedCamera.lookAt.y : .04, 0);
-
-  const cameraSettling = Math.abs(camera.position.x - cameraX) > .0001
-    || Math.abs(camera.position.y - cameraY) > .0001
-    || Math.abs(camera.position.z - cameraZ) > .0001;
-  const modelVisible = progress >= .12 || dragging;
-  if (model && modelVisible && (progressChanged || dragChanged || pointerChanged || cameraSettling)) {
-    renderer.render(scene, camera);
+  let dragChanged = false;
+  for (const view of rigs) {
+    if (activeDrag && view !== activeDrag.view) continue;
+    const yaw = easeOrbit(view.dragYaw, view.targetYaw);
+    const pitch = easeOrbit(view.dragPitch, view.targetPitch);
+    dragChanged = dragChanged || yaw !== view.dragYaw || pitch !== view.dragPitch;
+    view.dragYaw = yaw;
+    view.dragPitch = pitch;
   }
 
-  // Keep a lightweight frame loop alive so scroll progress is sampled even in
-  // browsers that coalesce scroll events while a sticky section is active.
-  frameId = requestAnimationFrame(render);
+  if (needsRender || progressChanged || dragChanged) {
+    updateModel(progress);
+    if (modelStage.getAttribute('aria-hidden') === 'false') renderer.render(scene, camera);
+    needsRender = false;
+  }
+  lastProgress = progress;
+
+  if (dragChanged) requestFrame();
 }
 
 addEventListener('resize', resize, {passive: true});
@@ -364,57 +348,51 @@ addEventListener('scroll', () => {
   // leave the assembly frozen when a browser throttles or coalesces frames.
   renderNow();
 }, {passive: true});
-addEventListener('pointermove', (event) => {
-  pointerX = (event.clientX / Math.max(window.innerWidth, 1) - .5) * 2;
-  pointerY = (event.clientY / Math.max(window.innerHeight, 1) - .5) * 2;
-  if (dragging) {
-    const dx = event.clientX - lastPointerX;
-    const dy = event.clientY - lastPointerY;
-    lastPointerX = event.clientX;
-    lastPointerY = event.clientY;
-    targetDragYaw = clamp(targetDragYaw + dx * .008, -.85, .85);
-    targetDragPitch = clamp(targetDragPitch + dy * .005, -.48, .48);
-  }
-  if (dragging || (model && getProgress() >= .12)) requestFrame();
-}, {passive: true});
-
 canvas.addEventListener('pointerdown', (event) => {
-  if (returnTimer) clearTimeout(returnTimer);
-  dragging = true;
-  lastPointerX = event.clientX;
-  lastPointerY = event.clientY;
-  canvas.setPointerCapture?.(event.pointerId);
-  requestFrame();
+  if (activeDrag || event.button !== 0) return;
+  const bounds = canvas.getBoundingClientRect();
+  const view = rigs[event.clientX < bounds.left + bounds.width / 2 ? 0 : 1];
+  clearTimeout(view.returnTimer);
+  view.targetYaw = view.dragYaw;
+  view.targetPitch = view.dragPitch;
+  activeDrag = {view, pointerId: event.pointerId, x: event.clientX, y: event.clientY};
+  canvas.setPointerCapture(event.pointerId);
 });
-canvas.addEventListener('pointerup', (event) => {
-  dragging = false;
-  canvas.releasePointerCapture?.(event.pointerId);
-  returnTimer = setTimeout(() => {
-    targetDragYaw = 0;
-    targetDragPitch = 0;
+canvas.addEventListener('pointermove', (event) => {
+  if (activeDrag?.pointerId !== event.pointerId) return;
+  const {view, x, y} = activeDrag;
+  view.targetYaw = clamp(view.targetYaw + (event.clientX - x) * .008, -maxDragYaw, maxDragYaw);
+  view.targetPitch = clamp(view.targetPitch + (event.clientY - y) * .005, -maxDragPitch, maxDragPitch);
+  activeDrag.x = event.clientX;
+  activeDrag.y = event.clientY;
+  requestFrame();
+}, {passive: true});
+function finishDrag(event){
+  if (activeDrag?.pointerId !== event.pointerId) return;
+  const {view} = activeDrag;
+  activeDrag = null;
+  view.returnTimer = setTimeout(() => {
+    view.targetYaw = 0;
+    view.targetPitch = 0;
     requestFrame();
   }, 900);
   requestFrame();
-});
-canvas.addEventListener('pointercancel', () => {
-  dragging = false;
+}
+canvas.addEventListener('pointerup', finishDrag);
+canvas.addEventListener('pointercancel', finishDrag);
+canvas.addEventListener('lostpointercapture', finishDrag);
+
+document.addEventListener('visibilitychange', () => {
+  needsRender = true;
   requestFrame();
 });
 
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) requestFrame();
-});
-
-// Translation and wrapped links can change the panel height after startup.
-if (heroCopy && heroCopyPanel && 'ResizeObserver' in window) {
-  new ResizeObserver(() => {
-    heroCopyPanel.style.height = `${heroCopy.offsetHeight}px`;
-  }).observe(heroCopy);
+// Font and language changes can move the title's center or resize the canvas.
+if ('ResizeObserver' in window) {
+  const observer = new ResizeObserver(resize);
+  observer.observe(modelStage);
+  if (heroCopy) observer.observe(heroCopy);
 }
 
 resize();
-document.fonts?.ready.then(() => {
-  if (heroCopy && heroCopyPanel) heroCopyPanel.style.height = `${heroCopy.offsetHeight}px`;
-  resize();
-});
 scheduleModelLoad();

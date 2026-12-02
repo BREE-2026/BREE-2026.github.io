@@ -1,0 +1,291 @@
+.handbook [data-lang="zh"],
+html[lang="zh"] .handbook [data-lang="en"] { display: none; }
+
+html[lang="zh"] .handbook [data-lang="zh"] { display: inline; }
+
+.handbook {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 63px) 0 88px;
+}
+
+.handbook-intro {
+  padding: 0 0 40px;
+  border-bottom: 1px solid var(--paper-line);
+}
+
+.handbook-intro h1 {
+  margin: 0;
+  font: 700 clamp(2.75rem, 6vw, 5.25rem)/1.04 var(--sans);
+  letter-spacing: -.05em;
+}
+
+.handbook-intro p {
+  max-width: 680px;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: clamp(1.06rem, 2vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.handbook-layout {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  margin-top: 34px;
+}
+
+.handbook-contents {
+  position: sticky;
+  top: calc(var(--nav-h) + 24px);
+}
+
+.handbook-contents > p {
+  margin: 0 0 8px 12px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.handbook-contents ol {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.handbook-contents button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: 600 .92rem/1.3 var(--sans);
+  cursor: pointer;
+}
+
+.handbook-contents button:hover,
+.handbook-contents button[aria-current="location"] {
+  border-color: var(--paper-line);
+  background: #e7eff0;
+  color: var(--steel);
+}
+
+.handbook-contents-number,
+.handbook-chapter-number {
+  color: var(--steel);
+  font: 600 .88rem/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.handbook :is(.handbook-chapter, .handbook-chapter h3[id]) {
+  scroll-margin-top: calc(var(--nav-h) + 26px);
+}
+
+.handbook-chapter + .handbook-chapter {
+  margin-top: 52px;
+  padding-top: 30px;
+  border-top: 1px solid var(--paper-line);
+}
+
+.handbook-chapter-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.handbook-chapter-number {
+  display: grid;
+  flex: 0 0 40px;
+  height: 40px;
+  place-items: center;
+  border: 1px solid var(--paper-line);
+  border-radius: 8px;
+  background: #e7eff0;
+}
+
+.handbook-chapter h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 4vw, 2.85rem);
+  line-height: 1.14;
+}
+
+.handbook-chapter h3 {
+  margin: 32px 0 12px;
+  font-size: clamp(1.28rem, 2.5vw, 1.68rem);
+  line-height: 1.25;
+}
+
+.handbook-chapter h4 {
+  margin: 24px 0 8px;
+  font-size: 1.08rem;
+}
+
+.handbook-chapter p,
+.handbook-chapter :is(ul, ol) {
+  margin: 12px 0;
+}
+
+.handbook-chapter li + li { margin-top: 7px; }
+.handbook-chapter :is(ul, ol) { padding-inline-start: 1.5em; }
+.handbook-chapter li::marker { color: var(--steel); }
+
+.handbook-chapter :not(pre) > code {
+  padding: .08em .28em;
+  border-radius: 4px;
+  background: #e7eff0;
+  color: var(--ink);
+  font: .88em/1.5 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.handbook-check {
+  margin: 20px 0 0;
+  padding: 14px 18px;
+  border-inline-start: 3px solid var(--steel);
+  border-radius: 0 8px 8px 0;
+  background: #e7eff0;
+}
+
+.handbook-check > strong { color: var(--steel); }
+.handbook-check p { margin: 5px 0 0; }
+
+.handbook-table {
+  overflow-x: auto;
+  margin: 16px 0 20px;
+  border: 1px solid var(--paper-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.handbook-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .94rem;
+}
+
+.handbook-table :is(th, td) {
+  padding: 8px 12px;
+  border-top: 1px solid var(--paper-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.handbook-table thead th {
+  border-top: 0;
+  background: #e7eff0;
+  color: var(--steel);
+}
+
+.handbook-table tbody th { font-weight: 600; }
+
+.handbook-figure {
+  width: min(100%, 720px);
+  margin: 18px 0;
+  overflow: hidden;
+  border: 1px solid var(--paper-line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.handbook-figure :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.handbook-figure img {
+  max-height: 485px;
+  object-fit: contain;
+}
+
+.handbook-figure video { aspect-ratio: 16 / 9; background: #101c24; }
+.handbook-figure figcaption { padding: 9px 12px; color: var(--muted); font-size: .9rem; }
+
+.handbook .codeblock {
+  margin: 12px 0 18px;
+  overflow: hidden;
+  border: 1px solid #243841;
+  border-radius: 10px;
+  background: #102129;
+  color: #edf6f7;
+}
+
+.handbook-code-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px 6px 15px;
+  border-bottom: 1px solid #35505b;
+  color: #b7d2d7;
+  font: .875rem/1.4 var(--mono);
+}
+
+.handbook .copy-btn {
+  padding: 5px 9px;
+  border: 1px solid #496773;
+  border-radius: 6px;
+  background: transparent;
+  color: #edf6f7;
+  font: 600 .88rem/1.25 var(--sans);
+  cursor: pointer;
+}
+
+.handbook .copy-btn:is(:hover, .copied) { background: #2e555f; }
+
+.handbook pre {
+  max-width: 100%;
+  margin: 0;
+  overflow-x: auto;
+  padding: 13px 15px 16px;
+  font: .875rem/1.6 var(--mono);
+}
+
+.handbook :is(button, [tabindex]):focus-visible { outline: 2px solid #288d9d; outline-offset: 2px; }
+.handbook :is(pre, .handbook-table):focus-visible { outline-offset: -2px; }
+
+.handbook-page footer::before {
+  left: 0;
+  width: 100%;
+  transform: none;
+  box-shadow: 0 0 0 100vmax #e8eef0;
+  clip-path: inset(0 -100vmax);
+}
+
+@media (max-width: 880px) {
+  .handbook { padding-top: calc(var(--nav-h) + 40px); }
+  .handbook-layout { display: block; margin-top: 12px; }
+  .handbook-contents {
+    top: var(--nav-h);
+    z-index: 2;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--paper-line);
+    background: var(--paper);
+  }
+  .handbook-contents > p { display: none; }
+  .handbook-contents ol {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .handbook-contents li { flex: 0 0 auto; }
+  .handbook-contents button { border-color: var(--paper-line); }
+  .handbook-chapters { margin-top: 20px; }
+  .handbook :is(.handbook-chapter, .handbook-chapter h3[id]) { scroll-margin-top: calc(var(--nav-h) + 80px); }
+}
+
+@media (max-width: 540px) {
+  .handbook { width: calc(100% - 32px); padding-bottom: 60px; }
+  .handbook-intro { padding-bottom: 24px; }
+  .handbook-chapter + .handbook-chapter { margin-top: 35px; padding-top: 22px; }
+  .handbook-table :is(th, td) { padding: 7px; }
+  .handbook-chapter-head { gap: 9px; }
+}

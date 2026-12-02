@@ -10,8 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site-v2.css?v=20261120-task-sources1">
+  <link rel="stylesheet" href="assets/css/assets-guide.css?v=20261201-reproduction1">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <script src="assets/js/i18n-zh.js?v=20261130-bree-data1"></script>
+  <script src="assets/js/i18n-zh.js?v=20261201-reproduction1"></script>
   <script src="assets/js/i18n.js?v=20260928-default-en"></script>
 </head>
 <body class="assets-page has-page-toc">
@@ -26,75 +27,142 @@
     </nav>
   </header>
 
-  <aside class="page-toc" aria-label="On this page"><div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div><nav><a class="active" href="#asset-intro" data-toc-link>Overview</a><a href="#structural-hardware" data-toc-link>Structural Hardware</a><a href="#precision-calibration" data-toc-link>Precision Calibration</a><a href="#standardized-task-suite" data-toc-link>Standardized Task Suite</a></nav></aside>
+  <aside class="page-toc" aria-label="On this page">
+    <div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div>
+    <nav>
+      <a class="active" href="#structural-hardware" data-toc-link>Platform</a>
+      <a href="#precision-calibration" data-toc-link>Robot Arm Calibration</a>
+      <a href="#camera-calibration" data-toc-link>Camera Calibration</a>
+      <a href="#standardized-task-suite" data-toc-link>Task Object Models</a>
+      <a href="#cross-instance-reproduction" data-toc-link>Cross-Instance Reproduction</a>
+    </nav>
+  </aside>
 
   <main class="subpage">
     <div class="shell">
       <div class="subpage-head assets-intro" id="asset-intro">
         <div>
-          <p class="overline">BREE-Assets / physical specification</p>
           <h1>BREE-Assets</h1>
-          <p class="assets-subtitle">The Open-Source Toolkit for Reproducible Bimanual Manipulation</p>
+          <p class="assets-subtitle">A Reproducible Bimanual Robot Platform</p>
         </div>
-        <p class="lede">BREE-Assets provides <strong>all the files and protocols</strong> you need to construct, calibrate, and standardize your bimanual robotic platform. By following our blueprints, you <strong>eliminate physical hardware variance</strong> across different sites and ensure your <strong>data and policies remain perfectly compatible</strong>.</p>
-        <div class="assets-purchase"><span class="purchase-link" role="link" aria-disabled="true" title="Purchase link TBD">Purchase link · TBD</span></div>
+        <p class="lede">Build the same physical setup across sites using frame drawings, calibration references, and printable task models.</p>
       </div>
 
       <section class="asset-guides" aria-label="BREE-Assets toolkit components">
-        <article class="asset-guide" id="structural-hardware">
-          <div class="asset-guide__body"><h2>Structural Hardware</h2><p>A standardized frame built from <strong>4040 aluminum profiles</strong> defines the <strong>precise geometric layout</strong> of the robot arms, cameras, lighting, and workspace.</p></div>
-          <div class="asset-guide__media"><img src="assets/img/bree-rig-main.png" alt="Standardized BREE bimanual robotic frame"></div>
+        <article class="asset-guide" id="structural-hardware" aria-labelledby="platform-title">
+          <div class="asset-guide__body"><h2 id="platform-title">Low-Cost &amp; Standardized Platform</h2></div>
+          <ul class="asset-platform-features">
+            <li><h3>Low Cost</h3><p>A complete bimanual robotic platform for approximately $600.</p></li>
+            <li><h3>Standardized</h3><p>A 4040 aluminum frame fixes the layout of the arms, cameras, lights, and workspace.</p></li>
+            <li><h3>Fabricable</h3><p>Fabricate the mounts, calibration fixture, and task objects locally from the supplied designs.</p></li>
+          </ul>
+          <div class="asset-guide__media"><img src="assets/img/bree-rig-main.png" alt="Standardized BREE bimanual robotic frame" loading="lazy" decoding="async"></div>
+          <div class="asset-resource-links"><a href="setup/bom.html">Bill of materials</a><a href="setup/assembly.html">Assembly guide</a></div>
         </article>
 
-        <article class="asset-guide" id="precision-calibration">
-          <div class="asset-guide__body"><h2>Precision Calibration</h2><p>Custom physical calibrators and calibration procedures enforce <strong>consistent joint zero points, sensor poses, and imaging parameters</strong> across every BREE instance, ensuring data comes from a consistent source.</p></div>
-          <div class="asset-guide__media asset-guide__media--calibration"><img src="assets/img/calibration/robot/robot_calibration_01.jpg" alt="Physical robot calibration fixture"><img src="assets/img/calibration/camera/camera_head.png" alt="Camera calibration reference"></div>
+        <article class="asset-guide" id="precision-calibration" aria-labelledby="arm-calibration-title">
+          <div class="asset-guide__body"><h2 id="arm-calibration-title">Robot Arm Calibration</h2><p>A physical midpoint fixture gives each SO-101 arm a common reference pose for joint calibration.</p></div>
+          <div class="asset-photo-grid">
+            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-side.jpg" alt="Side view of the arm seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Midpoint fixture · Side view</figcaption></figure>
+            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-top.jpg" alt="Top view of the arm and gripper seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Midpoint fixture · Top view</figcaption></figure>
+          </div>
+          <div class="asset-arm-evidence">
+            <figure class="asset-evidence asset-evidence--video">
+              <video controls playsinline preload="none" poster="assets/video/arm-calibration-poster.jpg" aria-label="Fixture-based robot arm calibration excerpt"><source src="assets/video/arm-calibration.mp4" type="video/mp4"></video>
+              <figcaption>Fixture calibration excerpt from the BREE overview</figcaption>
+            </figure>
+            <div class="asset-result">
+              <h3>Calibration result</h3>
+              <p class="asset-result__value">≈72.3%</p>
+              <p>Lower reported robot error than with standard SO-101 calibration.</p>
+              <dl class="asset-result__comparison">
+                <div><dt>Standard SO-101 calibration</dt><dd>100</dd></div>
+                <div><dt>BREE fixture calibration</dt><dd>≈27.7</dd></div>
+              </dl>
+              <p class="asset-note">Relative error index derived from the reduction reported in the overview. The standard calibration is set to 100.</p>
+            </div>
+          </div>
+          <div class="asset-resource-links"><a href="setup/calibration.html#readme-5">Robot arm calibration guide</a></div>
         </article>
 
-        <article class="asset-guide asset-guide--tasks" id="standardized-task-suite">
-          <div class="asset-guide__body"><h2>Standardized Task Suite</h2><p><strong>Eight classes of 3D-printed task objects</strong> ensure that tasks remain identical across platforms.</p></div>
+        <article class="asset-guide" id="camera-calibration" aria-labelledby="camera-calibration-title">
+          <div class="asset-guide__body"><h2 id="camera-calibration-title">Camera Calibration</h2><p>Compare live views with saved reference images to align the overhead camera and both wrist cameras.</p></div>
+          <div class="asset-photo-grid">
+            <figure class="asset-evidence"><img src="assets/img/calibration/camera/camera_head.png" alt="Overhead camera overlay showing doubled contours before alignment" loading="lazy" decoding="async"><figcaption>Before alignment · Overhead overlay</figcaption></figure>
+            <figure class="asset-evidence"><img src="assets/img/calibration/reference-global.jpg" alt="Saved global camera installation reference" loading="lazy" decoding="async"><figcaption>Alignment reference · Overhead camera</figcaption></figure>
+            <figure class="asset-evidence"><img src="assets/img/calibration/camera/camera_wrist.png" alt="Wrist camera overlay showing a duplicated gripper contour" loading="lazy" decoding="async"><figcaption>Before alignment · Wrist overlay</figcaption></figure>
+            <figure class="asset-evidence"><img src="assets/img/calibration/reference-left-wrist.jpg" alt="Saved left wrist camera reference" loading="lazy" decoding="async"><figcaption>Alignment reference · Left wrist camera</figcaption></figure>
+          </div>
+          <div class="asset-camera-data">
+            <h3>Saved camera settings</h3>
+            <p>The three reference profiles use 640 × 480 at 30 fps. The table compares image controls from the saved example configuration.</p>
+            <div class="asset-table-wrap" tabindex="0" role="region" aria-label="Camera settings comparison">
+              <table class="asset-camera-table">
+                <thead><tr><th scope="col">View</th><th scope="col">Brightness</th><th scope="col">Contrast</th><th scope="col">Gamma</th><th scope="col">Stored white balance (K)</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Overhead</th><td>0</td><td>50</td><td>300</td><td>4600</td></tr>
+                  <tr><th scope="row">Left wrist</th><td>7</td><td>48</td><td>130</td><td>4600</td></tr>
+                  <tr><th scope="row">Right wrist</th><td>7</td><td>48</td><td>130</td><td>4600</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="asset-note">The saved images are alignment targets. A paired before-and-after registration error measurement is pending.</p>
+          </div>
+          <div class="asset-resource-links"><a href="setup/calibration.html#readme-6">Camera calibration guide</a></div>
+        </article>
+
+        <article class="asset-guide asset-guide--tasks" id="standardized-task-suite" aria-labelledby="task-models-title">
+          <div class="asset-guide__body"><h2 id="task-models-title">Task Object Models</h2><p><strong>Eight classes of 3D-printed task objects</strong> ensure that tasks remain identical across platforms.</p></div>
           <div class="task-suite task-suite--grid" aria-label="Eight standardized 3D-printed task objects">
             <figure class="task-suite__tile">
               <figcaption>pick-and-place</figcaption>
-              <img src="assets/img/tasks/pickplace.png" alt="3D-printed pick-and-place task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task01_Pick-and-Place" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/pickplace.png" alt="3D-printed pick-and-place task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task01-pick-and-place.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>stacking</figcaption>
-              <img src="assets/img/tasks/stackblocks.png" alt="3D-printed stacking task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task06_Block-Stacking" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/stackblocks.png" alt="3D-printed stacking task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task06-block-stacking.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>switch</figcaption>
-              <img src="assets/img/tasks/switchs.png" alt="3D-printed switch task object">
+              <img src="assets/img/tasks/switchs.png" alt="3D-printed switch task object" loading="lazy" decoding="async">
               <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task02_Switch%20Pushing" target="_blank" rel="noopener">3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>drawer</figcaption>
-              <img src="assets/img/tasks/drawer.png" alt="3D-printed drawer task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task07_Drawer-Placement" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/drawer.png" alt="3D-printed drawer task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task07-drawer-placement.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>trajectory</figcaption>
-              <img src="assets/img/tasks/trajectory.png" alt="3D-printed trajectory task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task03_Trajectory-Pushing" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/trajectory.png" alt="3D-printed trajectory task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task03-trajectory-pushing.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>plate</figcaption>
-              <img src="assets/img/tasks/plate.png" alt="3D-printed plate task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task04_Plate-Loading" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/plate.png" alt="3D-printed plate task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task04-plate-loading.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>cup</figcaption>
-              <img src="assets/img/tasks/cup.png" alt="3D-printed cup task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task05_Cup-Hanging" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/cup.png" alt="3D-printed cup task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task05-cup-hanging.zip" download>Download STEP files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>cylinder</figcaption>
-              <img src="assets/img/tasks/cylinder.png" alt="3D-printed cylinder task object">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task08_Cylinder-Insertion" target="_blank" rel="noopener">3D source files</a></p>
+              <img src="assets/img/tasks/cylinder.png" alt="3D-printed cylinder task object" loading="lazy" decoding="async">
+              <p class="task-suite__resources"><a href="assets/models/tasks/task08-cylinder-insertion.zip" download>Download STEP files</a></p>
             </figure>
           </div>
+        </article>
+
+        <article class="asset-guide" id="cross-instance-reproduction" aria-labelledby="cross-instance-title">
+          <div class="asset-guide__body"><h2 id="cross-instance-title">Cross-Instance Reproduction</h2><p>The same policy runs the trajectory-pushing task on two separately built and calibrated BREE instances.</p></div>
+          <figure class="asset-evidence asset-transfer-video">
+            <video controls playsinline preload="none" poster="assets/video/cross-instance-transfer-poster.jpg" aria-label="Same policy running on two BREE instances"><source src="assets/video/cross-instance-transfer.mp4" type="video/mp4"></video>
+            <figcaption>Left · Model A on Instance A. Right · The same Model A on Instance B.</figcaption>
+          </figure>
         </article>
       </section>
     </div>

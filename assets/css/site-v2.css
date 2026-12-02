@@ -788,8 +788,8 @@ body:not(.home-page) .subpage h3,body:not(.home-page) .environment-card h3,body:
 @media(max-width:640px){.home-page .author-block{grid-template-columns:1fr;gap:20px}.home-page .author-block>div+div{margin-top:0}}
 
 /* Final homepage alignment and section tone. */
-.home-page #overview .intro-grid>div:first-child{display:flex;flex-direction:column;align-items:center;text-align:center}
-.home-page #overview .intro-grid>div:first-child h2{margin-left:auto;margin-right:auto;text-align:center}
+.home-page .intro-grid>div:first-child{display:flex;flex-direction:column;align-items:center;text-align:center}
+.home-page .intro-grid>div:first-child h2{margin-left:auto;margin-right:auto;text-align:center}
 .home-page #paper.paper-info{background:var(--paper);border-top-color:var(--paper-line);border-bottom-color:var(--paper-line)}
 
 /* Locked homepage animation typography: do not change without an explicit request. */
