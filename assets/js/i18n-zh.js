@@ -316,7 +316,7 @@ window.BREE_ZH = {
   "Same Checkpoint · No Fine-Tuning": "同一模型权重 · 无需微调",
   "The two videos show the same policy executing Trajectory Pushing.": "两段视频展示同一策略在两台设备上执行轨迹推动任务。",
   "Collect Separately. Train Together.": "分别采集，联合训练。",
-  "Example collection footage from the BREE overview.": "采集实拍片段来自 BREE 总览视频。",
+  "Examples from the original BREE task recordings.": "示例取自 BREE 的原始任务录像。",
   "Trajectory-pushing collection example": "轨迹推动示教采集示例",
   "Cylinder-insertion collection example": "圆柱体插入示教采集示例",
   "Demonstrations used for joint training": "联合训练使用的示教数据",
