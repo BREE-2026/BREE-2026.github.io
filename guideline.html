@@ -6,9 +6,10 @@
   <title>BREE Guideline — Setup, Training &amp; Evaluation</title>
   <meta name="description" content="Build, calibrate, and evaluate a BREE dual-arm platform with the complete workflow on one page.">
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
-  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1">
+  <link rel="stylesheet" href="assets/css/site-v2.css?v=20261203-guideline-title1">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261203-anchors2">
+  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261203-shared-toc1">
+  <link rel="stylesheet" href="assets/css/page-toc.css?v=20261203-responsive1">
   <script src="assets/js/i18n-zh.js?v=20261203-guideline-nav1"></script>
   <script>
     Object.assign(window.BREE_ZH, {
@@ -28,9 +29,9 @@
   </script>
   <script src="assets/js/i18n.js?v=20260928-default-en"></script>
   <script src="assets/js/main.js?v=20261203-guideline-nav1" defer></script>
-  <script src="assets/js/guideline-v2.js" defer></script>
+  <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script>
 </head>
-<body class="handbook-page">
+<body class="handbook-page has-page-toc">
   <header class="site-nav">
     <a class="brand" href="index.html">BREE</a>
     <nav aria-label="Primary navigation">
@@ -42,23 +43,23 @@
     </nav>
   </header>
 
-  <main class="handbook">
+  <main class="handbook shell">
+    <aside class="page-toc" aria-label="Guide contents">
+      <div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div>
+      <nav>
+        <a href="#quickstart" data-toc-link><span lang="en" data-lang="en">Quick Start</span><span lang="zh-CN" data-lang="zh">快速开始</span></a>
+        <a href="#platform" data-toc-link><span lang="en" data-lang="en">Platform Assembly</span><span lang="zh-CN" data-lang="zh">平台搭建</span></a>
+        <a href="#configuration" data-toc-link><span lang="en" data-lang="en">System Setup</span><span lang="zh-CN" data-lang="zh">系统配置</span></a>
+        <a href="#training-evaluation" data-toc-link><span lang="en" data-lang="en">Training &amp; Evaluation</span><span lang="zh-CN" data-lang="zh">训练与评估</span></a>
+        <a href="#troubleshooting" data-toc-link><span lang="en" data-lang="en">Troubleshooting</span><span lang="zh-CN" data-lang="zh">常见问题</span></a>
+      </nav>
+    </aside>
     <header class="handbook-intro" id="guideline-intro">
       <h1><span lang="en" data-lang="en">BREE Guideline</span><span lang="zh-CN" data-lang="zh">BREE 指南</span></h1>
       <p><span lang="en" data-lang="en">Build and calibrate a BREE platform, record demonstrations, and run your first policy evaluation.</span><span lang="zh-CN" data-lang="zh">搭建并标定 BREE 平台，采集示教数据，完成第一次策略评测。</span></p>
     </header>
 
     <div class="handbook-layout">
-      <nav class="handbook-contents" aria-label="Guide contents" hidden>
-        <p><span lang="en" data-lang="en">On this page</span><span lang="zh-CN" data-lang="zh">本页目录</span></p>
-        <ol>
-          <li><button type="button" data-chapter="quickstart" aria-controls="quickstart"><span class="handbook-contents-number" aria-hidden="true">01</span><span lang="en" data-lang="en">Quick Start</span><span lang="zh-CN" data-lang="zh">快速开始</span></button></li>
-          <li><button type="button" data-chapter="platform" aria-controls="platform"><span class="handbook-contents-number" aria-hidden="true">02</span><span lang="en" data-lang="en">Platform Assembly</span><span lang="zh-CN" data-lang="zh">平台搭建</span></button></li>
-          <li><button type="button" data-chapter="configuration" aria-controls="configuration"><span class="handbook-contents-number" aria-hidden="true">03</span><span lang="en" data-lang="en">System Setup</span><span lang="zh-CN" data-lang="zh">系统配置</span></button></li>
-          <li><button type="button" data-chapter="training-evaluation" aria-controls="training-evaluation"><span class="handbook-contents-number" aria-hidden="true">04</span><span lang="en" data-lang="en">Training &amp; Evaluation</span><span lang="zh-CN" data-lang="zh">训练与评估</span></button></li>
-          <li><button type="button" data-chapter="troubleshooting" aria-controls="troubleshooting"><span class="handbook-contents-number" aria-hidden="true">05</span><span lang="en" data-lang="en">Troubleshooting</span><span lang="zh-CN" data-lang="zh">常见问题</span></button></li>
-        </ol>
-      </nav>
       <div class="handbook-chapters">
         <section class="handbook-chapter" id="quickstart" aria-labelledby="quickstart-title">
           <header class="handbook-chapter-head"><span class="handbook-chapter-number" aria-hidden="true">01</span><h2 tabindex="-1" id="quickstart-title"><span lang="en" data-lang="en">Quick Start</span><span lang="zh-CN" data-lang="zh">快速开始</span></h2></header>
@@ -155,17 +156,29 @@ lerobot-find-cameras opencv</code></pre></div>
 
         <p><span lang="en" data-lang="en">Seat one arm in the midpoint fixture and confirm its type, port, and ID. The range preview moves the joints. Secure the arm and clear its full range of travel before starting.</span><span lang="zh-CN" data-lang="zh">将一条机械臂放入中点夹具，核对类型、端口和 ID。范围预览会驱动关节，开始前固定好机械臂并清空运动范围。</span></p>
 
-        <figure class="handbook-figure"><img src="assets/img/calibration/fixture-arm-side.jpg" width="2304" height="1728" alt="Arm seated in the midpoint fixture" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Seat the arm in the physical midpoint fixture.</span><span lang="zh-CN" data-lang="zh">将机械臂放入实体中点夹具。</span></figcaption></figure>
+        <div class="handbook-figure-grid handbook-figure-grid--fixture">
+          <figure class="handbook-figure"><img src="assets/img/calibration/fixture-arm-side.jpg" width="2304" height="1728" alt="Side view of an arm seated in the midpoint fixture" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Side view · secure the arm in the midpoint fixture.</span><span lang="zh-CN" data-lang="zh">侧视图 · 将机械臂固定在中点夹具中。</span></figcaption></figure>
+          <figure class="handbook-figure"><img src="assets/img/calibration/fixture-arm-top.jpg" width="1728" height="2304" alt="Top view of an arm seated in the midpoint fixture" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Top view · confirm the arm is fully seated.</span><span lang="zh-CN" data-lang="zh">顶视图 · 确认机械臂已完全放入夹具。</span></figcaption></figure>
+        </div>
 
+        <p><span lang="en" data-lang="en"><code>--preview-ranges</code> is optional. Add it to preview the joint ranges before saving, or omit it to calibrate without that preview. The preview moves the joints, so secure the arm and clear its full range of travel first. At the final prompt, enter <code>y</code> only after checking the values. Calibration files are stored under <code>~/.cache/huggingface/lerobot/calibration/</code> by default.</span><span lang="zh-CN" data-lang="zh"><code>--preview-ranges</code> 可加可不加。添加后会在保存前预览关节范围，省略则不执行这段预览。预览时关节会运动，因此要先固定机械臂并清空完整运动范围。确认数值无误后，再在最后的提示中输入 <code>y</code>。校准文件默认保存在 <code>~/.cache/huggingface/lerobot/calibration/</code> 下。</span></p>
+
+        <p><strong><span lang="en" data-lang="en">Follower arm example</span><span lang="zh-CN" data-lang="zh">从臂示例</span></strong></p>
         <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python BREE/robot_calibration/fixture_midpoint_auto_calibrate.py \
   --device follower \
   --port /dev/ttyACM0 \
   --id follower_arm_left \
   --preview-ranges</code></pre></div>
 
-        <p><span lang="en" data-lang="en">At the final prompt, enter <code>y</code> only after the preview and values look correct. Repeat for the other arms using the mapping above. Use <code>--device leader</code> for the two leader arms. Existing calibration files are stored under <code>~/.cache/huggingface/lerobot/calibration/</code> by default.</span><span lang="zh-CN" data-lang="zh">在最后的确认提示中，检查预览和数值无误后再输入 <code>y</code>。其余机械臂按表替换端口和 ID，两条主臂使用 <code>--device leader</code>。校准文件默认保存在 <code>~/.cache/huggingface/lerobot/calibration/</code> 下。</span></p>
+        <p><strong><span lang="en" data-lang="en">Leader arm example</span><span lang="zh-CN" data-lang="zh">主臂示例</span></strong></p>
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python BREE/robot_calibration/fixture_midpoint_auto_calibrate.py \
+  --device leader \
+  --port /dev/ttyACM2 \
+  --id leader_arm_left</code></pre></div>
 
-        <h4><span lang="en" data-lang="en">Verify the H pose</span><span lang="zh-CN" data-lang="zh">验证 H 位</span></h4>
+        <p><span lang="en" data-lang="en">For the other arms, use the matching port and ID from the table above. Add or omit <code>--preview-ranges</code> as needed.</span><span lang="zh-CN" data-lang="zh">校准其他机械臂时，按上表替换为对应端口和 ID。可根据需要添加或省略 <code>--preview-ranges</code>。</span></p>
+
+        <h4><span lang="en" data-lang="en">02 · Verify the H pose</span><span lang="zh-CN" data-lang="zh">02 · 验证 H 位</span></h4>
 
         <p><span lang="en" data-lang="en">Clear the workspace before using the homing script. Confirm that both followers reach the expected reference pose without binding or cable interference.</span><span lang="zh-CN" data-lang="zh">运行回位脚本前清空工作区。确认两条从臂都能回到预期的参考姿态，且无卡滞或线缆干涉。</span></p>
 
@@ -195,24 +208,8 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
   --force-manual \
   --max-exposure-time 300</code></pre></div>
 
-        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python BREE/camera_calibration/global_camera_reference_calibrate.py check \
-  --camera /dev/video0 \
-  --width 640 \
-  --height 480 \
-  --fps 30 \
-  --fourcc MJPG \
-  --camera-warmup-s 2 \
-  --web-host 127.0.0.1 \
-  --web-port 8092 \
-  --preview-fps 15 \
-  --skip-robot-home \
-  --max-candidates 8 \
-  --max-angle-deg 12 \
-  --min-length-ratio 0.35 \
-  --reference BREE/camera_reference/global_image/reference.json \
-  --output-dir outputs/camera_check/global_image</code></pre></div>
-
-        <p><span lang="en" data-lang="en">View the overhead preview on the same host at <code>http://127.0.0.1:8092</code>. Adjust the mount until the live workspace edges agree with the reference. Stop the check before launching another preview.</span><span lang="zh-CN" data-lang="zh">在同一台主机打开俯视预览 <code>http://127.0.0.1:8092</code>。调整支架，直到工作区边线与参考图吻合。启动另一个预览前，先结束当前检查。</span></p>
+        <h4><span lang="en" data-lang="en">03 · Calibrate the wrist cameras</span><span lang="zh-CN" data-lang="zh">03 · 标定腕部相机</span></h4>
+        <p><span lang="en" data-lang="en">With the arms secured and in the verified H pose, align each wrist camera to the gripper reference. Use the left and right camera feeds separately.</span><span lang="zh-CN" data-lang="zh">确认机械臂已固定并处于验证过的 H 位后，按照夹爪参考图分别调整左右腕部相机。</span></p>
 
         <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python BREE/camera_calibration/wrist_camera_reference_calibrate.py check \
   --camera-only \
@@ -232,7 +229,34 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
         <p><span lang="en" data-lang="en">Check the left wrist at <code>http://127.0.0.1:8091</code>. For the right wrist, use <code>/dev/video4</code> and change <code>left_wrist</code> to <code>right_wrist</code> in the reference and output paths. At the verified H pose, align the live gripper contours with each saved overlay.</span><span lang="zh-CN" data-lang="zh">在 <code>http://127.0.0.1:8091</code> 检查左腕。检查右腕时，换用 <code>/dev/video4</code>，并把参考与输出路径中的 <code>left_wrist</code> 改成 <code>right_wrist</code>。在已核对的 H 位，将夹爪实时轮廓与参考叠加图对齐。</span></p>
 
-        <figure class="handbook-figure"><img src="assets/img/calibration/reference-global.jpg" width="1206" height="906" alt="Saved overhead camera reference" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Saved overhead reference for checking workspace alignment.</span><span lang="zh-CN" data-lang="zh">用于核对工作区对齐的俯视参考图。</span></figcaption></figure>
+        <div class="handbook-figure-grid handbook-figure-grid--wrist">
+          <figure class="handbook-figure"><img src="assets/img/calibration/reference-left-wrist.jpg" width="640" height="480" alt="Left wrist camera gripper reference" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Left wrist camera · gripper reference.</span><span lang="zh-CN" data-lang="zh">左腕相机 · 夹爪参考图。</span></figcaption></figure>
+          <figure class="handbook-figure"><img src="assets/img/calibration/reference-right-wrist.jpg" width="640" height="480" alt="Right wrist camera gripper reference" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Right wrist camera · gripper reference.</span><span lang="zh-CN" data-lang="zh">右腕相机 · 夹爪参考图。</span></figcaption></figure>
+        </div>
+
+        <h4><span lang="en" data-lang="en">04 · Calibrate the global camera</span><span lang="zh-CN" data-lang="zh">04 · 标定全局相机</span></h4>
+        <p><span lang="en" data-lang="en">After both wrist views are aligned, check the overhead global camera. Match the workspace edges to the saved global reference.</span><span lang="zh-CN" data-lang="zh">左右腕部画面对齐后，再检查位于工作区上方的全局相机。将工作区边线调整到与全局参考图一致。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python BREE/camera_calibration/global_camera_reference_calibrate.py check \
+  --camera /dev/video0 \
+  --width 640 \
+  --height 480 \
+  --fps 30 \
+  --fourcc MJPG \
+  --camera-warmup-s 2 \
+  --web-host 127.0.0.1 \
+  --web-port 8092 \
+  --preview-fps 15 \
+  --skip-robot-home \
+  --max-candidates 8 \
+  --max-angle-deg 12 \
+  --min-length-ratio 0.35 \
+  --reference BREE/camera_reference/global_image/reference.json \
+  --output-dir outputs/camera_check/global_image</code></pre></div>
+
+        <p><span lang="en" data-lang="en">View the overhead preview on the same host at <code>http://127.0.0.1:8092</code>. Stop this check before launching another preview.</span><span lang="zh-CN" data-lang="zh">在同一台主机打开俯视预览 <code>http://127.0.0.1:8092</code>。启动另一个预览前，先结束当前检查。</span></p>
+
+        <figure class="handbook-figure"><img src="assets/img/calibration/reference-global.jpg" width="1206" height="906" alt="Global overhead camera reference" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Global camera · saved overhead reference for workspace alignment.</span><span lang="zh-CN" data-lang="zh">全局相机 · 用于工作区对齐的俯视参考图。</span></figcaption></figure>
 
         <div class="handbook-check"><strong><span lang="en" data-lang="en">Ready for teleoperation</span><span lang="zh-CN" data-lang="zh">进入遥操作前</span></strong><p><span lang="en" data-lang="en">Confirm that both followers reach the H pose, the three camera views match their physical devices, and the reference overlays align at the fixed mounts. Preserve the saved reference images for daily checks.</span><span lang="zh-CN" data-lang="zh">确认双从臂能回到 H 位、三路相机画面与实际设备对应、固定支架下的画面与参考图一致。保留参考图用于日常核对。</span></p></div>
         </section>
@@ -334,7 +358,9 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
         <h3 id="training"><span lang="en" data-lang="en">Train a model</span><span lang="zh-CN" data-lang="zh">模型训练</span></h3>
 
-        <p><span lang="en" data-lang="en">Train ACT on the full <code>local/bree_task01</code> collection. Confirm CUDA is available. If you recorded outside the default cache, set <code>--dataset.root</code> to that local directory. Choose a fresh output directory when starting another run.</span><span lang="zh-CN" data-lang="zh">使用正式采集的 <code>local/bree_task01</code> 训练 ACT，并先确认 CUDA 可用。若录制数据保存在默认缓存以外，用 <code>--dataset.root</code> 指向该目录。重新训练时使用新的输出目录。</span></p>
+        <p><span lang="en" data-lang="en">Run the commands in Bash from the BREE-v1 repository root with CUDA available. ACT, SmolVLA and XVLA use the <code>local/bree_task01</code> dataset recorded above. For another dataset, update the dataset ID in the command or config. If the files are outside the default cache, add <code>--dataset.root</code> to the training command. Choose a fresh output directory for each new run.</span><span lang="zh-CN" data-lang="zh">确认 CUDA 可用后，在 BREE-v1 仓库根目录下用 Bash 运行命令。ACT、SmolVLA 和 XVLA 示例使用上面采集的 <code>local/bree_task01</code>。更换数据集时修改命令或配置中的数据集 ID。若文件不在默认缓存中，在训练命令中加上 <code>--dataset.root</code> 指向实际目录。每次新训练使用新的输出目录。</span></p>
+
+        <h4>ACT</h4>
 
         <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_DISABLE_XET=1 lerobot-train \
   --dataset.repo_id=local/bree_task01 \
@@ -356,7 +382,126 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
         <p><span lang="en" data-lang="en">Confirm that training created <code>outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model</code>. Record the dataset ID and checkpoint path for evaluation.</span><span lang="zh-CN" data-lang="zh">确认训练生成 <code>outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model</code>，并记录用于评测的数据集 ID 和模型权重路径。</span></p>
 
-        <p><span lang="en" data-lang="en">The repository also contains a SmolVLA training configuration in <code>BREE/configs/smolvla_train.json</code>. RDT and OpenPI have separate data conversion and training scripts in <code>BREE/model_training/</code>. Use a checkpoint and input format that match the selected policy.</span><span lang="zh-CN" data-lang="zh">仓库还提供 SmolVLA 训练配置 <code>BREE/configs/smolvla_train.json</code>。RDT 和 OpenPI 的数据转换及训练脚本在 <code>BREE/model_training/</code>。使用与所选策略匹配的模型权重和输入格式。</span></p>
+        <h4>SmolVLA</h4>
+
+        <p><span lang="en" data-lang="en">Install the SmolVLA dependencies and place the RoboTwin pretrained weights in <code>models/smolvla_robotwin</code>. In <code>BREE/configs/smolvla_train.json</code>, replace both occurrences of <code>YOUR_RUN</code> with your run name, for example <code>bree_task01_smolvla</code>. The config contains the three camera mappings.</span><span lang="zh-CN" data-lang="zh">安装 SmolVLA 依赖，并将 RoboTwin 预训练权重放到 <code>models/smolvla_robotwin</code>。把 <code>BREE/configs/smolvla_train.json</code> 中两处 <code>YOUR_RUN</code> 改为训练名称，例如 <code>bree_task01_smolvla</code>。该配置已包含三路相机映射。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install -e ".[smolvla]"
+
+HF_HUB_DISABLE_XET=1 \
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+lerobot-train \
+  --config_path=BREE/configs/smolvla_train.json \
+  --dataset.repo_id=local/bree_task01 \
+  --dataset.video_backend=pyav \
+  --policy.path=models/smolvla_robotwin \
+  --policy.device=cuda \
+  --policy.use_amp=true \
+  --policy.push_to_hub=false \
+  --policy.chunk_size=50 \
+  --policy.n_action_steps=50 \
+  --policy.max_state_dim=32 \
+  --policy.max_action_dim=32 \
+  --policy.resize_imgs_with_padding='[512, 512]' \
+  --policy.freeze_vision_encoder=true \
+  --policy.train_expert_only=true \
+  --policy.train_state_proj=true \
+  --policy.optimizer_lr=0.0001 \
+  --policy.optimizer_weight_decay=1e-10 \
+  --policy.scheduler_warmup_steps=1000 \
+  --policy.scheduler_decay_steps=20000 \
+  --policy.scheduler_decay_lr=2.5e-6 \
+  --batch_size=12 \
+  --num_workers=4 \
+  --steps=30000 \
+  --save_checkpoint=true \
+  --save_freq=5000 \
+  --log_freq=500 \
+  --tolerance_s=0.05 \
+  --wandb.enable=false</code></pre></div>
+
+        <h4>XVLA</h4>
+
+        <p><span lang="en" data-lang="en">XVLA uses <code>lerobot/xvla-base</code>. Run the block below to install the dependencies, write a local training config with the global and wrist camera mappings, then start training.</span><span lang="zh-CN" data-lang="zh">XVLA 使用基座模型 <code>lerobot/xvla-base</code>。运行下面的命令会安装依赖、生成包含全局和左右腕相机映射的本地配置，再启动训练。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install -e ".[xvla]"
+
+mkdir -p outputs/configs
+cat &gt; outputs/configs/bree_task01_xvla.json &lt;&lt;'JSON'
+{
+  "dataset": {
+    "repo_id": "local/bree_task01",
+    "video_backend": "pyav"
+  },
+  "policy": null,
+  "output_dir": "outputs/train/XVLA/bree_task01_xvla",
+  "job_name": "bree_task01_xvla",
+  "rename_map": {
+    "observation.images.left_global": "observation.images.image",
+    "observation.images.left_wrist": "observation.images.image2",
+    "observation.images.right_wrist": "observation.images.image3"
+  }
+}
+JSON
+
+HF_HUB_DISABLE_XET=1 \
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+lerobot-train \
+  --config_path=outputs/configs/bree_task01_xvla.json \
+  --policy.path=lerobot/xvla-base \
+  --policy.device=cuda \
+  --policy.use_amp=true \
+  --policy.push_to_hub=false \
+  --policy.dtype=bfloat16 \
+  --policy.action_mode=auto \
+  --policy.max_state_dim=20 \
+  --policy.max_action_dim=20 \
+  --policy.chunk_size=30 \
+  --policy.n_action_steps=30 \
+  --policy.resize_imgs_with_padding='[224, 224]' \
+  --policy.num_image_views=3 \
+  --policy.freeze_vision_encoder=true \
+  --policy.freeze_language_encoder=true \
+  --policy.train_policy_transformer=true \
+  --policy.train_soft_prompts=true \
+  --batch_size=2 \
+  --num_workers=2 \
+  --steps=30000 \
+  --save_checkpoint=true \
+  --save_freq=5000 \
+  --log_freq=500 \
+  --tolerance_s=0.05 \
+  --wandb.enable=false</code></pre></div>
+
+        <h4>RDT</h4>
+
+        <p><span lang="en" data-lang="en">This RDT-170M example uses Task 08, Cylinder Insertion. If you have the LeRobot dataset locally, convert it to HDF5 first. By default the converter reads from <code>datasets/lerobot/</code>. Pass the actual dataset directory as a second argument if it is stored elsewhere.</span><span lang="zh-CN" data-lang="zh">这个 RDT-170M 示例使用任务 08（圆柱插入）。如果本地是 LeRobot 格式的数据，先转换为 HDF5。脚本默认从 <code>datasets/lerobot/</code> 读取数据。若数据位于其他位置，把实际目录作为第二个参数。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>BREE/model_training/rdt/convert_dataset.sh \
+  yyyyyy0604/task08_cylinder_insertion_50</code></pre></div>
+
+        <p><span lang="en" data-lang="en">Activate the RDT environment or set <code>RDT_PYTHON</code> to its Python interpreter. Place the RDT-170M, SigLIP and T5 weights in their respective directories under <code>models/rdt/</code>. The training command takes the task profile, HDF5 directory name and task instruction in that order.</span><span lang="zh-CN" data-lang="zh">激活 RDT 环境，或用 <code>RDT_PYTHON</code> 指定该环境的 Python。将 RDT-170M、SigLIP 和 T5 权重放到 <code>models/rdt/</code> 下各自的目录。训练命令的三个位置参数依次为任务配置、HDF5 数据目录名和任务指令。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>GPU=0 BREE/model_training/rdt/train_rdt.sh \
+  task08_insertion_170m \
+  task08_cylinder_insertion_50 \
+  "Pick up the red cylinder with the right arm, then place the blue cylinder onto the red cylinder with the left arm"</code></pre></div>
+
+        <h4>OpenPI (π0.5)</h4>
+
+        <p><span lang="en" data-lang="en">The <code>pi05_biso_task01</code> config expects the Task 01 dataset under <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> in LeRobot v2.1 format. Set up the OpenPI environment with <code>uv</code> and place the base weights in <code>models/openpi/pi05_base/params/</code>. If starting from Task 01 HDF5 data, run the conversion command below. Compute normalization statistics for a new dataset before training.</span><span lang="zh-CN" data-lang="zh"><code>pi05_biso_task01</code> 配置从 <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> 读取 LeRobot v2.1 格式的任务 01 数据。用 <code>uv</code> 准备 OpenPI 环境，并将基础权重放到 <code>models/openpi/pi05_base/params/</code>。若已有任务 01 的 HDF5 数据，可用下面的命令转换。使用新数据集时，训练前先计算归一化统计。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>BREE/model_training/openpi/convert_from_rdt_hdf5.sh \
+  datasets/rdt_hdf5/task01_pickplace_big_50 \
+  yyyyyy0604/task01_pickplace_big_50</code></pre></div>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>BREE/model_training/openpi/compute_norm_stats.sh pi05_biso_task01</code></pre></div>
+
+        <p><span lang="en" data-lang="en">On the first run, use <code>smoke</code> to check the setup with one training step. Use <code>train</code> to start the full run. Set <code>GPU_IDS</code> to the GPUs available on your machine.</span><span lang="zh-CN" data-lang="zh">首次运行时，用 <code>smoke</code> 训练一步，确认环境和数据可用。用 <code>train</code> 启动正式训练。按机器实际可用的 GPU 修改 <code>GPU_IDS</code>。</span></p>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>GPU_IDS=0,1 BREE/model_training/openpi/train_openpi.sh pi05_biso_task01 smoke</code></pre></div>
+
+        <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>GPU_IDS=0,1 BREE/model_training/openpi/train_openpi.sh pi05_biso_task01 train</code></pre></div>
 
         <h3 id="evaluation"><span lang="en" data-lang="en">Run the evaluation</span><span lang="zh-CN" data-lang="zh">运行评测</span></h3>
 

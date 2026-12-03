@@ -776,7 +776,7 @@ body:not(.home-page) h1,body:not(.home-page) h2,body:not(.home-page) h3,body:not
 .home-page footer h1,.home-page footer h2,.home-page footer h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:-.03em}
 body:not(.home-page) p,body:not(.home-page) li,body:not(.home-page) td,body:not(.home-page) th,
 .home-page main>section:not(.home-hero) p,.home-page main>section:not(.home-hero) li{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;line-height:1.7}
-body:not(.home-page) .subpage h1,body:not(.home-page) .leaderboard-intro h1{font-size:clamp(40px,5vw,64px);line-height:1.12;letter-spacing:-.04em}
+body:not(.home-page) .subpage h1,body:not(.home-page) .leaderboard-intro h1,body:not(.home-page) .handbook-intro h1{font-size:clamp(40px,5vw,64px);line-height:1.12;letter-spacing:-.04em}
 body:not(.home-page) .subpage-head .lede,body:not(.home-page) .section-heading>p,body:not(.home-page) .leaderboard-lede{font-size:18px;line-height:1.7}
 body:not(.home-page) .subpage h2,body:not(.home-page) .section-heading h2,body:not(.home-page) .leaderboard-page h2{font-size:clamp(28px,3.2vw,44px);line-height:1.2}
 body:not(.home-page) .subpage h3,body:not(.home-page) .environment-card h3,body:not(.home-page) .doc-card h2{font-size:24px;line-height:1.3}
