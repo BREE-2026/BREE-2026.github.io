@@ -21,7 +21,7 @@ html[lang="zh"] .handbook [data-lang="zh"] { display: inline; }
 }
 
 .handbook-intro p {
-  max-width: 680px;
+  max-width: 100%;
   margin: 16px 0 0;
   color: var(--muted);
   font-size: clamp(1.06rem, 2vw, 1.25rem);

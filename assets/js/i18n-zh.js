@@ -240,7 +240,7 @@ window.BREE_ZH = {
   "Camera calibration guide": "摄像头校准指南",
   "Task Object Models": "任务物体模型",
   "Download STEP files": "下载 STEP 文件",
-  "Cross-Instance Reproduction": "跨设备复现",
+  "Standardization Results": "标准化成果",
   "The same policy runs the trajectory-pushing task on two separately built and calibrated BREE instances.": "同一个策略在两台分别搭建和校准的 BREE 设备上运行轨迹推送任务。",
   "Same policy running on two BREE instances": "同一策略在两台 BREE 设备上运行",
   "Left · Model A on Instance A. Right · The same Model A on Instance B.": "左侧为模型 A 在设备 A 上运行，右侧为同一模型在设备 B 上运行。",
