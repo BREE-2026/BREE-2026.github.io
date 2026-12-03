@@ -16,3 +16,15 @@
   .contribution-guide-page .contribution-section ul,.contribution-guide-page .contribution-section ol{font-size:18px;padding-left:20px}
   .contribution-guide-page .contribution-tree{padding:14px;font-size:13px}
 }
+
+@media(min-width:1201px) {
+ .contribution-guide-page.has-page-toc .participation-main>.shell { width:min(1000px,calc(100% - 420px)); }
+}
+
+.contribution-entry-actions { display:flex;flex-wrap:wrap;gap:12px;margin:24px 0; }
+.contribution-entry-actions a { display:inline-block;padding:11px 15px;border:1px solid var(--paper-line);border-radius:8px;background:#fff;color:var(--steel);font-size:17px;font-weight:600;line-height:1.4; }
+.contribution-entry-actions a:hover { border-color:var(--steel); }
+.contribution-steps { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;list-style:none;counter-reset:contribute-step;margin:0 0 32px;padding:0; }
+.contribution-steps li { counter-increment:contribute-step;padding:16px;border-top:2px solid var(--paper-line);font-size:18px;font-weight:600; }
+.contribution-steps li:before { content:"0" counter(contribute-step);display:block;margin-bottom:8px;color:var(--steel);font:500 13px/1 var(--mono); }
+@media(max-width:700px) { .contribution-steps { grid-template-columns:repeat(2,minmax(0,1fr)); } .contribution-entry-actions a { width:100%;text-align:center; } }

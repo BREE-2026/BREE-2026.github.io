@@ -4,29 +4,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BREE — Contribute Dataset</title>
-  <meta name="description" content="BREE dataset contribution guide: LeRobot format, calibration, naming and the planned review process.">
+  <meta name="description" content="BREE dataset contributions: upload to your Hugging Face account, submit a dataset link, and request community review.">
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/site-v2.css?v=20261027-footer-actions1">
   <link rel="stylesheet" href="../assets/css/participation.css?v=20261027-participation1">
-  <link rel="stylesheet" href="../assets/css/contribute-guide.css?v=20261027-contribute-guide1">
+  <link rel="stylesheet" href="../assets/css/contribute-guide.css?v=20261203-workflow2">
   <link rel="stylesheet" href="../assets/css/i18n.css?v=20260924-i18n2">
   <script src="../assets/js/i18n-zh.js?v=20261203-guideline-nav1"></script>
   <script src="../assets/js/i18n.js?v=20261027-reveal1"></script>
+  <link rel="stylesheet" href="../assets/css/page-toc.css?v=20261203-responsive1">
 </head>
-<body class="participation-page contribution-guide-page">
+<body class="participation-page contribution-guide-page has-page-toc">
   <header class="site-nav"><a class="brand" href="../index.html">BREE</a><nav aria-label="Primary navigation"><a href="../index.html">Homepage</a><a href="../assets.html">BREE-Assets</a><a href="../dataset.html">BREE-Data</a><a href="../guideline.html">Guideline</a><a href="../leaderboard.html">Leaderboard</a></nav></header>
   <main class="participation-main"><div class="shell">
+    <aside class="page-toc" aria-label="On this page">
+      <div class="page-toc__head"><span>ON THIS PAGE</span><i></i></div>
+      <nav>
+        <a class="active" href="#format" data-toc-link><span data-lang="en">Data format</span><span data-lang="zh">数据格式</span></a>
+        <a href="#calibration" data-toc-link><span data-lang="en">Calibration</span><span data-lang="zh">校准要求</span></a>
+        <a href="#naming" data-toc-link><span data-lang="en">Naming</span><span data-lang="zh">数据集命名</span></a>
+        <a href="#review" data-toc-link><span data-lang="en">Submit &amp; review</span><span data-lang="zh">提交与审核</span></a>
+      </nav>
+    </aside>
     <div class="participation-heading">
       <h1><span data-lang="en" lang="en">Contribute Dataset</span><span data-lang="zh" lang="zh-CN">贡献数据集</span></h1>
-      <p><span data-lang="en" lang="en">Prepare your data, calibration records and dataset description. This guide is readable without signing in.</span><span data-lang="zh" lang="zh-CN">整理采集数据、校准记录与数据集说明。本指南无需登录即可阅读。</span></p>
+      <p><span data-lang="en" lang="en">Publish your dataset on your own Hugging Face account or organization, then submit its link for BREE review.</span><span data-lang="zh" lang="zh-CN">将数据集上传至你自己的 Hugging Face 账号或组织，再提交链接申请 BREE 审核收录。</span></p>
     </div>
-    <nav class="contribution-contents" aria-label="Contribution guide sections"><a href="#format"><span data-lang="en">Data format</span><span data-lang="zh">数据格式</span></a><a href="#calibration"><span data-lang="en">Calibration</span><span data-lang="zh">校准要求</span></a><a href="#naming"><span data-lang="en">Naming</span><span data-lang="zh">数据集命名</span></a><a href="#review"><span data-lang="en">Review workflow</span><span data-lang="zh">后续审核</span></a></nav>
 
+    <nav class="contribution-entry-actions" aria-label="Contribution actions">
+      <a href="https://huggingface.co/new-dataset" target="_blank" rel="noopener"><span data-lang="en" lang="en">Upload to Hugging Face ↗</span><span data-lang="zh" lang="zh-CN">上传至 Hugging Face ↗</span></a>
+      <a href="https://huggingface.co/datasets/bree-benchmark/community-datasets/discussions" target="_blank" rel="noopener"><span data-lang="en" lang="en">Submit dataset for review ↗</span><span data-lang="zh" lang="zh-CN">提交数据集审核 ↗</span></a>
+      <a href="https://huggingface.co/bree-benchmark" target="_blank" rel="noopener"><span data-lang="en" lang="en">Browse BREE on Hugging Face ↗</span><span data-lang="zh" lang="zh-CN">查看 BREE 的 Hugging Face ↗</span></a>
+    </nav>
+    <p class="contribution-caption"><span data-lang="en">Review takes place in the Hugging Face Community tab. Copy the <a href="https://huggingface.co/datasets/bree-benchmark/community-datasets/blob/main/CONTRIBUTION_TEMPLATE.md" target="_blank" rel="noopener">contribution template</a> into a new discussion. You can browse the <a href="https://huggingface.co/datasets/bree-benchmark/community-datasets" target="_blank" rel="noopener">community dataset registry</a> on Hugging Face.</span><span data-lang="zh">审核在 Hugging Face Community 中进行。复制<a href="https://huggingface.co/datasets/bree-benchmark/community-datasets/blob/main/CONTRIBUTION_TEMPLATE.md" target="_blank" rel="noopener">贡献模板</a>到新讨论中填写，也可查看 <a href="https://huggingface.co/datasets/bree-benchmark/community-datasets" target="_blank" rel="noopener">HF 社区数据目录</a>。</span></p>
+    <ol class="contribution-steps" aria-label="Contribution workflow">
+<li><span data-lang="en" lang="en">Prepare</span><span data-lang="zh" lang="zh-CN">准备数据</span></li>
+<li><span data-lang="en" lang="en">Upload</span><span data-lang="zh" lang="zh-CN">上传数据</span></li>
+<li><span data-lang="en" lang="en">Submit link</span><span data-lang="zh" lang="zh-CN">提交链接</span></li>
+<li><span data-lang="en" lang="en">Review &amp; list</span><span data-lang="zh" lang="zh-CN">审核收录</span></li>
+</ol>
     <section class="participation-card contribution-section" id="format" aria-labelledby="format-title">
-      <h2 id="format-title"><span data-lang="en">1 · Hugging Face data format</span><span data-lang="zh">1 · Hugging Face 数据格式</span></h2>
+      <h2 id="format-title"><span data-lang="en">1 · Dataset format</span><span data-lang="zh">1 · 数据集格式</span></h2>
       <p><span data-lang="en">Keep the original LeRobot dataset generated by BREE recording. The current recorder uses <code>v3.0</code>; retain the format version in <code>meta/info.json</code>. Document other versions explicitly.</span><span data-lang="zh">保留 BREE 采集生成的原始 LeRobot 数据集。当前采集实现使用 <code>v3.0</code>；保留 <code>meta/info.json</code> 中的格式版本，其他版本需明确注明。</span></p>
       <pre class="contribution-tree" data-i18n-ignore><code>dataset/
 ├── meta/info.json
@@ -41,7 +62,7 @@
         <li><span data-lang="en">Three camera streams: <code>observation.images.left_global</code>, <code>observation.images.left_wrist</code> and <code>observation.images.right_wrist</code>. The recording template uses 640 × 480 at 30 fps.</span><span data-lang="zh">三路相机：<code>observation.images.left_global</code>、<code>observation.images.left_wrist</code> 和 <code>observation.images.right_wrist</code>。采集模板采用 640 × 480、30 fps。</span></li>
         <li><span data-lang="en">Preserve episode, frame, timestamp and task indices. Include task descriptions and synchronized videos; document missing frames or incomplete episodes.</span><span data-lang="zh">保留回合、帧、时间戳与任务索引，提供任务描述和同步视频；注明缺帧或未完成的回合。</span></li>
       </ul>
-      <a class="contribution-guide-link" href="../setup/collection.html"><span data-lang="en">Recording guide ↗</span><span data-lang="zh">查看数据采集指南 ↗</span></a>
+      <a class="contribution-guide-link" href="../guideline.html?v=20261203-anchors2#data"><span data-lang="en">Recording guide ↗</span><span data-lang="zh">查看数据采集指南 ↗</span></a>
     </section>
 
     <section class="participation-card contribution-section" id="calibration" aria-labelledby="calibration-title">
@@ -52,29 +73,33 @@
         <li><span data-lang="en">Align global and both wrist views with saved references. Keep camera mounts, imaging settings, lighting and background consistent.</span><span data-lang="zh">将全局和左右腕部画面与保存的参考图对齐，保持相机安装、成像参数、光照和背景一致。</span></li>
         <li><span data-lang="en">Document the hardware configuration, calibration date and reference images with the dataset. Describe any deviations from the standard setup.</span><span data-lang="zh">随数据集说明记录硬件配置、校准日期与参考图，并注明与标准配置的差异。</span></li>
       </ul>
-      <a class="contribution-guide-link" href="../setup/calibration.html"><span data-lang="en">Calibration guide ↗</span><span data-lang="zh">查看系统标定指南 ↗</span></a>
+      <a class="contribution-guide-link" href="../guideline.html?v=20261203-anchors2#calibration"><span data-lang="en">Calibration guide ↗</span><span data-lang="zh">查看系统标定指南 ↗</span></a>
     </section>
 
     <section class="participation-card contribution-section" id="naming" aria-labelledby="naming-title">
       <h2 id="naming-title"><span data-lang="en">3 · Dataset naming and description</span><span data-lang="zh">3 · 数据集命名与说明</span></h2>
-      <p><span data-lang="en">A Hugging Face dataset ID has the form <code>&lt;namespace&gt;/&lt;dataset_name&gt;</code>. For new contributions, we suggest a readable name containing the task, anonymous setup identifier and collection version:</span><span data-lang="zh">Hugging Face 数据集 ID 使用 <code>&lt;namespace&gt;/&lt;dataset_name&gt;</code>。新贡献建议在名称中包含任务、匿名设备编号和采集版本：</span></p>
+      <p><span data-lang="en">A Hugging Face dataset ID has the form <code>&lt;namespace&gt;/&lt;dataset_name&gt;</code>. For new contributions, we suggest a readable name containing the task, setup identifier and collection version:</span><span data-lang="zh">Hugging Face 数据集 ID 使用 <code>&lt;namespace&gt;/&lt;dataset_name&gt;</code>。新贡献建议在名称中包含任务、设备编号和采集版本：</span></p>
       <pre class="contribution-tree" data-i18n-ignore><code>&lt;namespace&gt;/bree_task01_pickplace_site01_v1</code></pre>
       <p><span data-lang="en">This is a suggested naming example. Use the task reference to identify the task; document the mapping when retaining a historical dataset name.</span><span data-lang="zh">以上为建议命名示例。任务编号以任务参考页为准；保留历史数据集名称时，请注明任务对应关系。</span></p>
-      <p><span data-lang="en">Include a dataset README with the task and instruction, episode count, frame rate, camera keys, format version, collection conditions, calibration record and data license. During anonymous review, use anonymous identifiers in descriptions and links.</span><span data-lang="zh">数据集 README 应说明任务与指令、回合数、帧率、相机键、格式版本、采集条件、校准记录和数据许可。匿名审稿期间，说明与链接使用匿名标识。</span></p>
-      <a class="contribution-guide-link" href="../setup/tasks.html"><span data-lang="en">Task reference ↗</span><span data-lang="zh">查看任务参考 ↗</span></a>
+      <p><span data-lang="en">Include a dataset README with the task and instruction, episode count, frame rate, camera keys, format version, collection conditions, calibration record and data license. Identify the contributing team and use a stable setup ID so that independently collected datasets remain traceable.</span><span data-lang="zh">数据集 README 应说明任务与指令、回合数、帧率、相机键、格式版本、采集条件、校准记录和数据许可。注明贡献团队，并使用稳定的设备编号，便于追溯不同平台独立采集的数据。</span></p>
+      <a class="contribution-guide-link" href="../guideline.html?v=20261203-anchors2#tasks"><span data-lang="en">Task reference ↗</span><span data-lang="zh">查看任务参考 ↗</span></a>
     </section>
 
     <section class="participation-card contribution-section" id="review" aria-labelledby="review-title">
-      <h2 id="review-title"><span data-lang="en">4 · Planned PR review workflow</span><span data-lang="zh">4 · 后续 PR 审核流程</span></h2>
-      <p><span data-lang="en">After anonymous review, this page will link to the formal community contribution repository. The planned workflow is:</span><span data-lang="zh">匿名审稿结束后，本页将接入正式的社区数据贡献仓库，拟采用以下流程：</span></p>
+      <h2 id="review-title"><span data-lang="en" lang="en">4 · Upload, submit and review</span><span data-lang="zh" lang="zh-CN">4 · 上传、提交与审核</span></h2>
+      <p><span data-lang="en" lang="en">Contributors host their original datasets; BREE reviews and lists accepted contributions. You do not need upload permissions in the bree-benchmark organization to contribute.</span><span data-lang="zh" lang="zh-CN">贡献者托管原始数据集，BREE 负责审核和收录。贡献无需先获得 bree-benchmark 组织的上传权限。</span></p>
       <ol>
-        <li><span data-lang="en">Prepare the dataset, dataset README and calibration documentation.</span><span data-lang="zh">整理数据集、数据集 README 与校准记录。</span></li>
-        <li><span data-lang="en">Publish the dataset to Hugging Face, then open a PR with its dataset ID, revision and contribution summary.</span><span data-lang="zh">将数据发布至 Hugging Face，再通过 PR 提交数据集 ID、版本与贡献摘要。</span></li>
-        <li><span data-lang="en">Review format compatibility, video and episode integrity, calibration documentation and task mapping; request corrections where needed.</span><span data-lang="zh">检查格式兼容性、视频与回合完整性、校准说明和任务对应关系，并反馈需补充或修正的内容。</span></li>
-        <li><span data-lang="en">Merge the reviewed dataset entry into the community registry.</span><span data-lang="zh">审核通过后，将数据集条目合并至社区目录。</span></li>
+        <li><span data-lang="en" lang="en"><strong>Prepare.</strong> Keep the generated LeRobot dataset intact and include the dataset README, task mapping, license and calibration records.</span><span data-lang="zh" lang="zh-CN"><strong>准备。</strong>保留完整的 LeRobot 数据集，附上 README、任务对应关系、许可和校准记录。</span></li>
+        <li><span data-lang="en" lang="en"><strong>Upload to your own Hugging Face account or lab organization.</strong> Create a separate dataset repository, preserve its generated directory structure, and make it accessible for review. Record the dataset ID and exact commit revision.</span><span data-lang="zh" lang="zh-CN"><strong>上传至你自己的 Hugging Face 账号或实验室组织。</strong>新建独立数据集仓库，保留采集生成的目录结构，确保审核人员可以访问；记录数据集 ID 和准确的 commit revision。</span></li>
+        <li><span data-lang="en" lang="en"><strong>Start a Hugging Face Community discussion.</strong> Use the button below, choose New discussion, and fill in the contribution template with the dataset URL, commit revision, task, setup ID, episode count, format version, calibration evidence, license and contributor details. Large data files remain in your own dataset repository.</span><span data-lang="zh" lang="zh-CN"><strong>发起 Hugging Face Community 讨论。</strong>点击下方按钮，在 Community 页面选择 New discussion，按贡献模板填写数据地址、commit revision、任务、设备编号、回合数、格式版本、校准证据、许可与贡献者信息。大文件保留在你自己的数据集仓库。</span></li>
+        <li><span data-lang="en" lang="en"><strong>Review and revise.</strong> Maintainers check format compatibility, episode and video integrity, calibration documentation, task mapping and licensing information. Follow up in the same Community discussion.</span><span data-lang="zh" lang="zh-CN"><strong>审核与补充。</strong>维护者检查格式兼容性、回合与视频完整性、校准记录、任务对应关系和许可信息；需要补充时在同一 Community 讨论中跟进。</span></li>
+        <li><span data-lang="en" lang="en"><strong>Get listed.</strong> Accepted entries are added to the community-datasets registry with the original repository, reviewed revision and contributor attribution. Official archival copies, if needed, are arranged separately with the contributor.</span><span data-lang="zh" lang="zh-CN"><strong>收录发布。</strong>审核通过后，将原始仓库链接、审核版本与贡献者署名加入 community-datasets 目录。如需建立官方归档副本，将另行与贡献者确认。</span></li>
       </ol>
+      <p class="contribution-caption"><span data-lang="en" lang="en">The bree-benchmark organization hosts BREE releases. Community contributions can remain in their original repositories; submitting a link does not automatically add files to the official datasets.</span><span data-lang="zh" lang="zh-CN">bree-benchmark 组织用于托管 BREE 发布的数据。社区贡献可保留在原始仓库中；提交链接不会自动将文件加入官方数据集。</span></p>
+      <div class="contribution-entry-actions"><a href="https://huggingface.co/datasets/bree-benchmark/community-datasets/discussions" target="_blank" rel="noopener"><span data-lang="en" lang="en">Submit dataset for review ↗</span><span data-lang="zh" lang="zh-CN">提交数据集审核 ↗</span></a><a href="https://huggingface.co/bree-benchmark" target="_blank" rel="noopener"><span data-lang="en" lang="en">BREE on Hugging Face ↗</span><span data-lang="zh" lang="zh-CN">BREE 的 Hugging Face ↗</span></a></div>
     </section>
   </div></main>
   <footer><div class="footer-mark">BREE</div><nav aria-label="Footer navigation"><a href="../index.html">Homepage</a><a href="../assets.html">BREE-Assets</a><a href="../dataset.html">BREE-Data</a><a href="../guideline.html">Guideline</a><a href="../leaderboard.html">Leaderboard</a><a href="../contribute/index.html" class="active" aria-current="page">Contribute Dataset</a><a href="../submit.html">Submit for Evaluation</a></nav></footer>
+  <script src="../assets/js/page-toc.js?v=20261130-scroll1" defer></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+/* Shared reading directory: desktop rail, narrow-screen content index. */
+@media(max-width:1200px) {
+ body.has-page-toc .page-toc { display:block;position:static;width:auto;margin:0 0 30px;padding:16px;border-left:1px solid var(--paper-line);background:var(--paper); }
+ body.has-page-toc .page-toc__head { display:flex;align-items:center;gap:10px;margin-bottom:10px;color:var(--steel);font:500 11px/1.2 var(--mono);letter-spacing:.1em; }
+ body.has-page-toc .page-toc__head i { display:block;width:26px;height:1px;background:var(--paper-line); }
+ body.has-page-toc .page-toc nav { display:flex;flex-wrap:wrap;gap:8px 18px; }
+ body.has-page-toc .page-toc a { position:relative;display:block;padding:5px 0;color:var(--muted);font:400 15px/1.4 var(--sans); }
+ body.has-page-toc .page-toc a.active { color:var(--ink);font-weight:600; }
+ body.has-page-toc .page-toc a.active:before { content:"";position:absolute;left:-17px;top:5px;bottom:5px;width:3px;background:var(--signal); }
+}

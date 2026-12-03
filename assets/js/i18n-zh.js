@@ -106,7 +106,7 @@ window.BREE_ZH = {
   "Discuss setup, data collection and evaluation.": "交流搭建、数据采集与评估经验。",
   "Group number to be added": "群号待补充",
   "Evaluation submission sections": "评估提交指南目录",
-  "Submit for Evaluation": "提交方案评估",
+  "Submit for Evaluation": "提交模型评测",
   "Submit for Evaluation ↗": "提交方案评估 ↗",
   "Footer navigation": "底部导航",
   "BREE — Submit for Evaluation": "BREE — 提交方案评估",
