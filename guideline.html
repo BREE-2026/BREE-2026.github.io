@@ -8,8 +8,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261203-intro-width1">
-  <script src="assets/js/i18n-zh.js?v=20261201-data-reuse1"></script>
+  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261203-anchors2">
+  <script src="assets/js/i18n-zh.js?v=20261203-guideline-nav1"></script>
   <script>
     Object.assign(window.BREE_ZH, {
       "BREE Guideline — Setup, Training & Evaluation": "BREE 指南 — 搭建、训练与评测",
@@ -27,7 +27,7 @@
     });
   </script>
   <script src="assets/js/i18n.js?v=20260928-default-en"></script>
-  <script src="assets/js/main.js?v=20261024-nav1" defer></script>
+  <script src="assets/js/main.js?v=20261203-guideline-nav1" defer></script>
   <script src="assets/js/guideline-v2.js" defer></script>
 </head>
 <body class="handbook-page">
@@ -37,7 +37,7 @@
       <a href="index.html">Homepage</a>
       <a href="assets.html">BREE-Assets</a>
       <a href="dataset.html">BREE-Data</a>
-      <a class="active" href="guideline.html" aria-current="page">Guideline / Documentation</a>
+      <a class="active" href="guideline.html" aria-current="page">Guideline</a>
       <a href="leaderboard.html">Leaderboard</a>
     </nav>
   </header>
@@ -151,7 +151,7 @@ lerobot-find-cameras opencv</code></pre></div>
 
         <h3 id="calibration"><span lang="en" data-lang="en">Calibrate the system</span><span lang="zh-CN" data-lang="zh">标定系统</span></h3>
 
-        <h4><span lang="en" data-lang="en">Calibrate one arm at a time</span><span lang="zh-CN" data-lang="zh">逐条标定机械臂</span></h4>
+        <h4 id="arm-calibration"><span lang="en" data-lang="en">Calibrate one arm at a time</span><span lang="zh-CN" data-lang="zh">逐条标定机械臂</span></h4>
 
         <p><span lang="en" data-lang="en">Seat one arm in the midpoint fixture and confirm its type, port, and ID. The range preview moves the joints. Secure the arm and clear its full range of travel before starting.</span><span lang="zh-CN" data-lang="zh">将一条机械臂放入中点夹具，核对类型、端口和 ID。范围预览会驱动关节，开始前固定好机械臂并清空运动范围。</span></p>
 
@@ -175,7 +175,7 @@ lerobot-find-cameras opencv</code></pre></div>
   --id follower_arm \
   --duration-s 6</code></pre></div>
 
-        <h4><span lang="en" data-lang="en">Set camera controls and align the views</span><span lang="zh-CN" data-lang="zh">统一相机参数并对齐画面</span></h4>
+        <h4 id="camera-alignment"><span lang="en" data-lang="en">Set camera controls and align the views</span><span lang="zh-CN" data-lang="zh">统一相机参数并对齐画面</span></h4>
 
         <p><span lang="en" data-lang="en">Use the saved installation references under <code>BREE/camera_reference/</code>. Keep the lighting fixed and check all three views at 640 × 480, MJPG, 30 fps. For an initial setup, use <code>calibrate_three_camera_white_balance.py</code> in the camera calibration directory to tune exposure and white balance and save an image-controls profile.</span><span lang="zh-CN" data-lang="zh">使用 <code>BREE/camera_reference/</code> 下的安装参考图。固定光照，并按 640 × 480、MJPG、30 fps 检查三路画面。首次搭建时，可用相机校准目录下的 <code>calibrate_three_camera_white_balance.py</code> 调整曝光和白平衡，并保存相机参数。</span></p>
 
@@ -415,7 +415,7 @@ lerobot-record \
       <a href="index.html">Homepage</a>
       <a href="assets.html">BREE-Assets</a>
       <a href="dataset.html">BREE-Data</a>
-      <a href="guideline.html" aria-current="page">Documentation</a>
+      <a href="guideline.html" aria-current="page">Guideline</a>
       <a href="leaderboard.html">Leaderboard</a>
       <a href="contribute/index.html">Contribute Dataset</a>
       <a href="submit.html">Submit for Evaluation</a>

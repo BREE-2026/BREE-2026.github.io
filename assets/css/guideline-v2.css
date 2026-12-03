@@ -85,7 +85,7 @@ html[lang="zh"] .handbook [data-lang="zh"] { display: inline; }
   font-variant-numeric: tabular-nums;
 }
 
-.handbook :is(.handbook-chapter, .handbook-chapter h3[id]) {
+.handbook :is(.handbook-chapter, .handbook-chapter h3[id], .handbook-chapter h4[id]) {
   scroll-margin-top: calc(var(--nav-h) + 26px);
 }
 
@@ -279,7 +279,7 @@ html[lang="zh"] .handbook [data-lang="zh"] { display: inline; }
   .handbook-contents li { flex: 0 0 auto; }
   .handbook-contents button { border-color: var(--paper-line); }
   .handbook-chapters { margin-top: 20px; }
-  .handbook :is(.handbook-chapter, .handbook-chapter h3[id]) { scroll-margin-top: calc(var(--nav-h) + 80px); }
+  .handbook :is(.handbook-chapter, .handbook-chapter h3[id], .handbook-chapter h4[id]) { scroll-margin-top: calc(var(--nav-h) + 80px); }
 }
 
 @media (max-width: 540px) {

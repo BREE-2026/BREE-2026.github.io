@@ -167,7 +167,7 @@ window.BREE_ZH = {
   "Homepage": "首页",
   "BREE-Assets": "BREE-Assets",
   "BREE-Data": "BREE-Data",
-  "Guideline / Documentation": "指南 / 文档",
+  "Guideline": "指南",
   "Documentation": "文档",
   "Leaderboard": "排行榜",
   "BIMANUAL ROBOTIC EMBODIMENT · 2026": "双臂具身机器人 · 2026",
