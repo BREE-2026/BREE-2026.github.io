@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Noto+Serif+SC:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site-v2.css?v=20261027-footer-actions1">
-  <link rel="stylesheet" href="assets/css/data-guide.css?v=20261201-reuse1">
+  <link rel="stylesheet" href="assets/css/data-guide.css?v=20261203-result6">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <script src="assets/js/i18n-zh.js?v=20261202-data-source1"></script>
+  <script src="assets/js/i18n-zh.js?v=20261203-scaling-charts4"></script>
   <script src="assets/js/i18n.js?v=20260928-default-en"></script>
   <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script>
 </head>
@@ -140,66 +140,59 @@
         </ul>
       </section>
 
-      <section class="data-section" id="cross-instance" aria-labelledby="cross-instance-title">
-        <h2 id="cross-instance-title">Cross-Instance Transfer</h2>
-        <div class="data-flow" role="group" aria-labelledby="transfer-flow-title">
-          <h3 id="transfer-flow-title">Train on One. Deploy on Another.</h3>
-          <p class="data-flow__node">Policy Trained on Instance A</p>
-          <div class="data-connector data-connector--split" aria-hidden="true"><span></span><span></span></div>
-          <div class="data-recordings">
-            <figure class="data-recording">
-              <video controls playsinline preload="none" width="640" height="480" poster="assets/video/data/transfer-a-poster.jpg" aria-label="Trajectory pushing with Model A on Instance A">
-                <source src="assets/video/data/transfer-a.mp4" type="video/mp4">
-              </video>
-              <figcaption>Instance A</figcaption>
+      <section class="data-section transfer-showcase" id="cross-instance" aria-labelledby="cross-instance-title">
+        <p class="transfer-kicker">Cross-Instance Transfer</p>
+        <h2 id="cross-instance-title">Train on One BREE. Run on Another.</h2>
+        <div class="transfer-badges"><span>Data from A Only</span><span>Same Checkpoint</span><span>No Fine-Tuning</span></div>
+        <div class="data-flow transfer-panel" role="group" aria-labelledby="transfer-flow-title">
+          <h3 id="transfer-flow-title" class="transfer-flow-label">From training data to direct deployment</h3>
+          <div class="transfer-pipeline">
+            <div><span class="transfer-step">01</span><strong>Demonstrations from A</strong><small>All training data collected on Instance A</small></div>
+            <span class="transfer-arrow" aria-hidden="true">→</span>
+            <div><span class="transfer-step">02</span><strong>Train one policy</strong><small>One shared checkpoint</small></div>
+            <span class="transfer-arrow" aria-hidden="true">→</span>
+            <div class="transfer-target-node"><span class="transfer-step">03</span><strong>Deploy directly on B</strong><small>Reuse the checkpoint without fine-tuning</small></div>
+          </div>
+          <p class="transfer-demo-label">Same policy. Two physical platforms.</p>
+          <div class="transfer-demos">
+            <figure class="transfer-demo">
+              <figcaption><strong>Instance A</strong><span>Training-data source</span></figcaption>
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/video/data/transfer-a-poster.jpg"><img src="assets/img/data/cross-1.gif" width="320" height="240" alt="The same policy executing Trajectory Pushing on Instance A" loading="lazy" decoding="async"></picture>
+              <p>Policy inference on A</p>
             </figure>
-            <figure class="data-recording">
-              <video controls playsinline preload="none" width="640" height="480" poster="assets/video/data/transfer-b-poster.jpg" aria-label="Trajectory pushing with Model A on Instance B">
-                <source src="assets/video/data/transfer-b.mp4" type="video/mp4">
-              </video>
-              <figcaption>Instance B</figcaption>
+            <figure class="transfer-demo transfer-demo--target">
+              <figcaption><strong>Instance B</strong><span>Transfer target</span></figcaption>
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/video/data/transfer-b-poster.jpg"><img src="assets/img/data/cross-2.gif" width="320" height="240" alt="The same policy executing Trajectory Pushing on Instance B" loading="lazy" decoding="async"></picture>
+              <p>Same policy inference on B</p>
             </figure>
           </div>
-          <p class="data-flow__note">Same Checkpoint · No Fine-Tuning</p>
-          <p class="data-flow__caption">The two videos show the same policy executing Trajectory Pushing.</p>
+          <p class="transfer-clarification">Both animations show policy inference, not demonstration collection. Training uses data from Instance A only.</p>
+          <p class="transfer-takeaway">Standardized hardware and calibration enable policy reuse across independently built BREE platforms.</p>
         </div>
       </section>
 
-      <section class="data-section" id="multi-instance" aria-labelledby="multi-instance-title">
-        <h2 id="multi-instance-title">Multi-Instance Scaling</h2>
-        <div class="data-flow" role="group" aria-labelledby="scaling-flow-title">
-          <h3 id="scaling-flow-title">Collect Separately. Train Together.</h3>
-          <p class="data-flow__caption">Examples from the original BREE task recordings.</p>
-          <div class="data-recordings">
-            <figure class="data-recording">
-              <video controls playsinline preload="metadata" width="640" height="480" poster="assets/video/data/collection-left-poster.jpg?v=20261202-source1" aria-label="Trajectory-pushing collection example">
-                <source src="assets/video/data/collection-left.mp4?v=20261202-source1" type="video/mp4">
-              </video>
-              <figcaption>Trajectory Pushing</figcaption>
-            </figure>
-            <figure class="data-recording">
-              <video controls playsinline preload="metadata" width="640" height="480" poster="assets/video/data/collection-right-poster.jpg?v=20261202-source1" aria-label="Cylinder-insertion collection example">
-                <source src="assets/video/data/collection-right.mp4?v=20261202-source1" type="video/mp4">
-              </video>
-              <figcaption>Cylinder Insertion</figcaption>
-            </figure>
+      <section class="data-section scaling-showcase" id="multi-instance" aria-labelledby="multi-instance-title">
+        <p class="scaling-kicker">Multi-Instance Data Scaling</p>
+        <h2 id="multi-instance-title">Collect Across BREEs. Train Together.</h2>
+        <p class="scaling-lead">Demonstrations collected independently on different BREE instances can be combined to train a policy.</p>
+        <div class="scaling-panel">
+          <div class="scaling-section-head"><span class="scaling-number">01</span><h3>Collect independently. Combine for training.</h3></div>
+          <div class="scaling-collection-pair">
+            <figure class="scaling-collection"><figcaption><strong>Instance A</strong><span>Demonstration collection</span></figcaption><img src="assets/img/data/drawer-collection-a.gif" width="320" height="240" loading="lazy" decoding="async" alt="Drawer Placement demonstration collection on Instance A"><p>Drawer Placement</p></figure>
+            <figure class="scaling-collection"><figcaption><strong>Instance B</strong><span>Demonstration collection</span></figcaption><img src="assets/img/data/drawer-collection-b.gif" width="320" height="240" loading="lazy" decoding="async" alt="Drawer Placement demonstration collection on Instance B"><p>Drawer Placement</p></figure>
           </div>
-          <div class="data-flow__sources" role="group" aria-label="Demonstrations used for joint training">
-            <p><strong>Instance A</strong><span>25 demonstrations</span></p>
-            <p><strong>Instance B</strong><span>75 demonstrations</span></p>
+          <svg class="scaling-collection-merge" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true"><path d="M250 0 V18 L500 36 L750 18 V0 M500 36 V52 M492 44 L500 52 L508 44"/></svg>
+          <div class="scaling-training-flow">
+            <div class="scaling-merge-node"><strong>Combined dataset</strong><span>Same task, multiple platforms</span></div>
+            <span class="scaling-merge-arrow" aria-hidden="true">→</span>
+            <div class="scaling-merge-node scaling-merge-node--trained"><strong>Train a policy</strong><span>Learn from demonstrations collected on both A and B</span></div>
           </div>
-          <svg class="data-connector data-connector--merge" viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M250 0 V21 L500 50 L750 21 V0" vector-effect="non-scaling-stroke"/>
-          </svg>
-          <p class="data-flow__node data-flow__node--combined"><strong>Combined Dataset</strong><span>100 demonstrations</span></p>
-          <div class="data-connector data-connector--down" aria-hidden="true"></div>
-          <figure class="data-results">
-            <figcaption>Joint Training Results</figcaption>
-            <picture>
-              <source media="(max-width: 780px)" srcset="assets/img/data/combined-training-results-stacked.jpg" width="476" height="850">
-              <img src="assets/img/data/combined-training-results.jpg" width="1348" height="312" loading="lazy" decoding="async" alt="From 25 to 100 training demonstrations, success rates increase for ACT, SmolVLA, and X-VLA. ACT levels off after 75 demonstrations.">
-            </picture>
-          </figure>
+          <p class="scaling-merge-message">Demonstrations from separate BREE instances can be used together to train a policy.</p>
+          <details class="scaling-settings"><summary>Experimental setup</summary><p>Each comparison uses the same policy–task pair. Mixed training always includes 25 demonstrations from A; the remainder comes from B.</p><p>Matched totals: 50, 75, and 100 demonstrations for single-instance and mixed-instance training.</p><p>Evaluation platform: Instance A for every comparison.</p></details>
+          <div class="scaling-section-head"><span class="scaling-number">02</span><h3>Compare success rates at matched budgets</h3></div>
+          <figure class="scaling-figure"><div class="scaling-plot-legend"><span><i class="scaling-line-key"></i>Single-instance (A)</span><span><i class="scaling-line-key scaling-line-key--mixed"></i>Mixed-instance (A + B)</span></div><div class="scaling-plots"><div><h4>ACT</h4><p>Pick-and-Place</p><img src="assets/img/data/scaling-act.svg" width="400" height="310" loading="lazy" decoding="async" alt="ACT: single-instance and mixed-instance success rates"></div><div><h4>SmolVLA</h4><p>Drawer Placement</p><img src="assets/img/data/scaling-smolvla.svg" width="400" height="310" loading="lazy" decoding="async" alt="SmolVLA: single-instance and mixed-instance success rates"></div><div><h4>X-VLA</h4><p>Trajectory Pushing</p><img src="assets/img/data/scaling-xvla.svg" width="400" height="310" loading="lazy" decoding="async" alt="X-VLA: single-instance and mixed-instance success rates"></div></div></figure>
+          <div class="scaling-headline"><strong>Within 10 percentage points</strong><p>Success-rate gaps at matched budgets of 50, 75, and 100 demonstrations, across all three policy–task pairs.</p></div>
+          <p class="scaling-takeaway">Independently collected demonstrations can be combined across BREE instances, supporting distributed data collection at different scales.</p>
         </div>
       </section>
 

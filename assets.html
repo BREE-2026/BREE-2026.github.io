@@ -10,9 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site-v2.css?v=20261120-task-sources1">
-  <link rel="stylesheet" href="assets/css/assets-guide.css?v=20261201-reproduction1">
+  <link rel="stylesheet" href="assets/css/assets-guide.css?v=20261203-calibration-preview6">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <script src="assets/js/i18n-zh.js?v=20261203-results1"></script>
+  <script src="assets/js/i18n-zh.js?v=20261203-calibration-preview6"></script>
   <script src="assets/js/i18n.js?v=20260928-default-en"></script>
 </head>
 <body class="assets-page has-page-toc">
@@ -32,7 +32,7 @@
     <nav>
       <a class="active" href="#structural-hardware" data-toc-link>Platform</a>
       <a href="#precision-calibration" data-toc-link>Robot Arm Calibration</a>
-      <a href="#camera-calibration" data-toc-link>Camera Calibration</a>
+      <a href="#camera-calibration" data-toc-link>Camera View Alignment</a>
       <a href="#standardized-task-suite" data-toc-link>Task Object Models</a>
       <a href="#cross-instance-reproduction" data-toc-link>Standardization Results</a>
     </nav>
@@ -61,38 +61,38 @@
         </article>
 
         <article class="asset-guide" id="precision-calibration" aria-labelledby="arm-calibration-title">
-          <div class="asset-guide__body"><h2 id="arm-calibration-title">Robot Arm Calibration</h2><p>A physical midpoint fixture gives each SO-101 arm a common reference pose for joint calibration.</p></div>
-          <div class="asset-photo-grid">
-            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-side.jpg" alt="Side view of the arm seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Midpoint fixture · Side view</figcaption></figure>
-            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-top.jpg" alt="Top view of the arm and gripper seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Midpoint fixture · Top view</figcaption></figure>
+          <div class="asset-guide__body"><h2 id="arm-calibration-title">Robot Arm Calibration</h2><p>A shared reference pose. Consistent joint coordinates.</p></div>
+          <div class="cal-story">
+            <div><span class="cal-step">01</span><h3>The problem</h3><p><span data-lang="en" lang="en">Manually set <strong>reference poses can differ</strong> between arms, so the same physical pose may produce <strong>different joint coordinates</strong>.</span><span data-lang="zh" lang="zh-CN">手动设定的<strong>参考姿态可能存在差异</strong>，导致相同物理姿态对应<strong>不同的关节坐标</strong>。</span></p></div>
+            <div><span class="cal-step">02</span><h3>The BREE approach</h3><p><span data-lang="en" lang="en">Seat each arm in the <strong>physical fixture</strong> to establish a <strong>repeatable reference pose</strong>, then align reference readings and joint ranges.</span><span data-lang="zh" lang="zh-CN">将机械臂放入<strong>物理夹具</strong>，建立<strong>可重复的参考姿态</strong>，再对齐参考读数和关节范围。</span></p></div>
+            <div><span class="cal-step">03</span><h3>The goal</h3><p><span data-lang="en" lang="en">Use <strong>consistent joint coordinates</strong> across separately assembled BREE arms.</span><span data-lang="zh" lang="zh-CN">让独立组装的 BREE 机械臂使用<strong>一致的关节坐标</strong>。</span></p></div>
           </div>
-          <div class="asset-arm-evidence">
-            <figure class="asset-evidence asset-evidence--video">
-              <video controls playsinline preload="none" poster="assets/video/arm-calibration-poster.jpg" aria-label="Fixture-based robot arm calibration excerpt"><source src="assets/video/arm-calibration.mp4" type="video/mp4"></video>
-              <figcaption>Fixture calibration excerpt from the BREE overview</figcaption>
-            </figure>
-            <div class="asset-result">
-              <h3>Calibration result</h3>
-              <p class="asset-result__value">≈72.3%</p>
-              <p>Lower reported robot error than with standard SO-101 calibration.</p>
-              <dl class="asset-result__comparison">
-                <div><dt>Standard SO-101 calibration</dt><dd>100</dd></div>
-                <div><dt>BREE fixture calibration</dt><dd>≈27.7</dd></div>
-              </dl>
-              <p class="asset-note">Relative error index derived from the reduction reported in the overview. The standard calibration is set to 100.</p>
+          <div class="cal-fixture">
+            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-side.jpg" alt="Side view of the arm seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Physical fixture · Repeatable arm reference pose</figcaption></figure>
+            <figure class="asset-evidence"><img src="assets/img/calibration/fixture-arm-top.jpg" alt="Top view of the arm and gripper seated in the midpoint calibration fixture" loading="lazy" decoding="async"><figcaption>Top view · Arm and gripper seated in the fixture</figcaption></figure>
+          </div>
+          <div class="cal-evidence">
+            <div class="cal-results"><p class="cal-eyebrow">Reported result</p><div class="cal-result-heading"><h3>Lower robot error with fixture calibration</h3><p class="cal-metric">≈72.3% <span>reduction</span></p></div>
+              <div class="cal-bar-row"><div><span>Standard SO-101 calibration</span><strong>100</strong></div><div class="cal-bar-track"><span style="width:100%"></span></div></div>
+              <div class="cal-bar-row cal-bar-row--bree"><div><span>BREE fixture calibration</span><strong>≈27.7</strong></div><div class="cal-bar-track"><span style="width:27.7%"></span></div></div>
+              <p class="cal-footnote">Normalized error index, with standard SO-101 calibration = 100. Values are derived from the reduction reported in the overview video; they are not absolute error measurements.</p>
             </div>
           </div>
           <div class="asset-resource-links"><a href="setup/calibration.html#readme-5">Robot arm calibration guide</a></div>
         </article>
 
         <article class="asset-guide" id="camera-calibration" aria-labelledby="camera-calibration-title">
-          <div class="asset-guide__body"><h2 id="camera-calibration-title">Camera Calibration</h2><p>Compare live views with saved reference images to align the overhead camera and both wrist cameras.</p></div>
-          <div class="asset-photo-grid">
-            <figure class="asset-evidence"><img src="assets/img/calibration/camera/camera_head.png" alt="Overhead camera overlay showing doubled contours before alignment" loading="lazy" decoding="async"><figcaption>Before alignment · Overhead overlay</figcaption></figure>
-            <figure class="asset-evidence"><img src="assets/img/calibration/reference-global.jpg" alt="Saved global camera installation reference" loading="lazy" decoding="async"><figcaption>Alignment reference · Overhead camera</figcaption></figure>
-            <figure class="asset-evidence"><img src="assets/img/calibration/camera/camera_wrist.png" alt="Wrist camera overlay showing a duplicated gripper contour" loading="lazy" decoding="async"><figcaption>Before alignment · Wrist overlay</figcaption></figure>
-            <figure class="asset-evidence"><img src="assets/img/calibration/reference-left-wrist.jpg" alt="Saved left wrist camera reference" loading="lazy" decoding="async"><figcaption>Alignment reference · Left wrist camera</figcaption></figure>
+          <div class="asset-guide__body"><h2 id="camera-calibration-title">Camera View Alignment</h2><p>Match camera views across BREE setups by aligning live images with saved references.</p></div>
+          <div class="cal-story cal-story--compact">
+            <div><span class="cal-step">01</span><h3>Compare</h3><p><span data-lang="en" lang="en"><strong>Overlay</strong> the live view with the reference image. <strong>Doubled contours</strong> reveal a mismatch.</span><span data-lang="zh" lang="zh-CN">将实时画面与参考图<strong>叠加</strong>，<strong>双重轮廓</strong>表示尚未对齐。</span></p></div>
+            <div><span class="cal-step">02</span><h3>Adjust</h3><p><span data-lang="en" lang="en">Adjust camera <strong>position and orientation</strong> while checking the overlay.</span><span data-lang="zh" lang="zh-CN">一边观察叠加画面，一边调整相机<strong>位置和朝向</strong>。</span></p></div>
+            <div><span class="cal-step">03</span><h3>Align</h3><p><span data-lang="en" lang="en">Bring <strong>key arm and gripper contours</strong> into <strong>agreement with the reference</strong>.</span><span data-lang="zh" lang="zh-CN">使<strong>机械臂和夹爪的关键轮廓</strong>尽量<strong>与参考图重合</strong>。</span></p></div>
           </div>
+          <section class="cal-camera-case"><header><h3>Overhead camera</h3><p>Check the arm and gripper edges on both sides of the workspace. Doubled edges indicate a view mismatch.</p></header><div class="cal-camera-grid cal-camera-grid--comparison">
+            <figure class="asset-evidence cal-overlay"><img src="assets/img/calibration/camera/camera_head.png" alt="Overhead camera overlay" loading="lazy" decoding="async"><figcaption>Overlay example · Doubled contours show misalignment</figcaption></figure>
+            <figure class="asset-evidence cal-reference"><img src="assets/img/calibration/overhead-after-alignment.png" alt="Overhead camera view after alignment" loading="lazy" decoding="async"><figcaption>After alignment · Aligned view</figcaption></figure>
+          </div></section>
+          <p class="cal-camera-note">Wrist cameras follow the same alignment procedure as the overhead camera.</p>
           <div class="asset-resource-links"><a href="setup/calibration.html#readme-6">Camera calibration guide</a></div>
         </article>
 
@@ -102,42 +102,42 @@
             <figure class="task-suite__tile">
               <figcaption>pick-and-place</figcaption>
               <img src="assets/img/tasks/pickplace.png" alt="3D-printed pick-and-place task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task01-pick-and-place.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task01-pick-and-place.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>stacking</figcaption>
               <img src="assets/img/tasks/stackblocks.png" alt="3D-printed stacking task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task06-block-stacking.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task06-block-stacking.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>switch</figcaption>
               <img src="assets/img/tasks/switchs.png" alt="3D-printed switch task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task02_Switch%20Pushing" target="_blank" rel="noopener">3D source files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task02_switch.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>drawer</figcaption>
               <img src="assets/img/tasks/drawer.png" alt="3D-printed drawer task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task07-drawer-placement.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task07-drawer-placement.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>trajectory</figcaption>
               <img src="assets/img/tasks/trajectory.png" alt="3D-printed trajectory task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task03-trajectory-pushing.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task03-trajectory-pushing.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>plate</figcaption>
               <img src="assets/img/tasks/plate.png" alt="3D-printed plate task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task04-plate-loading.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task04-plate-loading.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>cup</figcaption>
               <img src="assets/img/tasks/cup.png" alt="3D-printed cup task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task05-cup-hanging.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task05-cup-hanging.zip" download>3D source files</a></p>
             </figure>
             <figure class="task-suite__tile">
               <figcaption>cylinder</figcaption>
               <img src="assets/img/tasks/cylinder.png" alt="3D-printed cylinder task object" loading="lazy" decoding="async">
-              <p class="task-suite__resources"><a href="assets/models/tasks/task08-cylinder-insertion.zip" download>Download STEP files</a></p>
+              <p class="task-suite__resources"><a href="assets/models/tasks/task08-cylinder-insertion.zip" download>3D source files</a></p>
             </figure>
           </div>
         </article>
