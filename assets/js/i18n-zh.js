@@ -1,5 +1,6 @@
 /* Exact, trimmed English DOM text and attribute values → Simplified Chinese. */
 window.BREE_ZH = {
+  "Link to be added": "链接待补充",
   "Single-instance (A)": "单平台训练（A）",
   "Mixed-instance (A + B)": "混合平台训练（A＋B）",
 

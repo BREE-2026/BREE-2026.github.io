@@ -277,3 +277,6 @@ html[lang="zh"] .hero-poster-intro [data-lang="en"] { display:none; }
 .home-page .home-lab__content { display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center; }
 .home-page .home-lab img { display:block;width:min(220px, 60vw);max-width:100%;height:auto; }
 .home-page .home-lab h2 { margin:0;color:var(--ink);font:600 24px/1.3 var(--sans); }
+
+.home-page .paper-links a[aria-disabled="true"],
+.home-page .paper-authors a[aria-disabled="true"] { cursor:default;pointer-events:none; }
