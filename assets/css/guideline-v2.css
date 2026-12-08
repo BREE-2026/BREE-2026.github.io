@@ -715,3 +715,18 @@ body.toc-collapsed .page-toc__chev { transform: rotate(-45deg); }
   .handbook-table :is(th, td) { padding: 7px; }
   .handbook-chapter-head { gap: 9px; }
 }
+
+/* Essential steps remain readable without opening nested disclosure panels. */
+.handbook-section { margin: 32px 0; scroll-margin-top: calc(var(--nav-h) + 26px); }
+.handbook-section__heading { display: flex; align-items: baseline; gap: 12px; }
+.handbook-section__title { font: inherit; letter-spacing: inherit; }
+.handbook-section__body { min-width: 0; }
+.handbook-section__body > .handbook-section { margin: 24px 0; padding-top: 16px; border-top: 1px solid var(--paper-line); }
+.handbook-section__body > .handbook-section > .handbook-section__heading { margin-top: 0; }
+.handbook-section__heading .hb-fold__num { font-size: .8rem; }
+.handbook-section .hb-fold { margin: 20px 0; }
+.handbook-actions { flex-wrap: wrap; }
+
+.handbook-section { min-width: 0; }
+.handbook-section__body { overflow-wrap: anywhere; }
+.handbook-section__title { min-width: 0; overflow-wrap: anywhere; }

@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="stylesheet" href="assets/css/site-v2.css?v=20261205-footer4">
   <link rel="stylesheet" href="assets/css/i18n.css?v=20260924-i18n2">
-  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261205-toc4">
+  <link rel="stylesheet" href="assets/css/guideline-v2.css?v=20261208-reading1">
   <link rel="stylesheet" href="assets/css/page-toc.css?v=20261205-toc2">
   <script src="assets/js/i18n-zh.js?v=20261203-guideline-nav1"></script>
   <script>
@@ -36,6 +36,7 @@
   <script src="assets/js/main.js?v=20261203-guideline-nav1" defer></script>
   <script src="assets/js/page-toc.js?v=20261130-scroll1" defer></script>
   <script src="assets/js/guideline-folds.js?v=20261205-fold5" defer></script>
+  <link rel="stylesheet" href="assets/css/assembly-walkthrough.css?v=20261208-grid2">
 </head>
 <body class="handbook-page has-page-toc">
   <header class="site-nav">
@@ -128,8 +129,8 @@
         </header>
 
         <div class="handbook-actions">
-          <button class="handbook-action" type="button" data-fold-action="expand"><span lang="en" data-lang="en">Expand all</span><span lang="zh-CN" data-lang="zh">展开全部</span></button>
-          <button class="handbook-action" type="button" data-fold-action="collapse"><span lang="en" data-lang="en">Collapse all</span><span lang="zh-CN" data-lang="zh">收起全部</span></button>
+          <button class="handbook-action" type="button" data-fold-action="expand"><span lang="en" data-lang="en">Expand optional sections</span><span lang="zh-CN" data-lang="zh">展开可选内容</span></button>
+          <button class="handbook-action" type="button" data-fold-action="collapse"><span lang="en" data-lang="en">Collapse optional sections</span><span lang="zh-CN" data-lang="zh">收起可选内容</span></button>
         </div>
 
         <div class="handbook-layout">
@@ -146,10 +147,11 @@
               <ul>
                 <li><span lang="en" data-lang="en"><strong>Hardware.</strong> Four assembled SO-101 arms with servo IDs configured, matching power supplies, three USB cameras, and a stable workspace.</span><span lang="zh-CN" data-lang="zh"><strong>硬件。</strong> 四条已组装并完成舵机编号的 SO-101 机械臂、匹配的电源、三台 USB 相机和稳固的工作区。</span></li>
                 <li><span lang="en" data-lang="en"><strong>Host.</strong> A Linux machine with USB access and Conda. The training and inference examples use an NVIDIA GPU with CUDA-enabled PyTorch.</span><span lang="zh-CN" data-lang="zh"><strong>主机。</strong> 使用可访问 USB 设备且装有 Conda 的 Linux 主机。训练和推理示例使用 NVIDIA GPU 和支持 CUDA 的 PyTorch。</span></li>
-                <li><span lang="en" data-lang="en"><strong>Repository.</strong> Have a local copy of <code>BREE-v1</code> ready. Run all commands from its root, where <code>BREE/</code> and <code>src/lerobot/</code> are present.</span><span lang="zh-CN" data-lang="zh"><strong>代码。</strong> 准备本地 <code>BREE-v1</code> 工作副本。以下命令在同时包含 <code>BREE/</code> 和 <code>src/lerobot/</code> 的仓库根目录执行。</span></li>
+
               </ul>
 
-              <div class="handbook-check"><strong><span lang="en" data-lang="en">First setup and daily startup</span><span lang="zh-CN" data-lang="zh">首次搭建与日常开机</span></strong><p><span lang="en" data-lang="en">On the first build or after hardware changes, calibrate all four arms and align the three camera views. On later sessions, verify device mappings, the H pose, and the saved camera references before operating.</span><span lang="zh-CN" data-lang="zh">首次搭建或变更硬件后，标定四条机械臂并对齐三路相机。日常开机先核对设备映射、H 位和已有相机参考图，再开始操作。</span></p></div>
+              <p><span lang="en" data-lang="en">Get the code: <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">BREE-v1 on GitHub</a>. Start with <a href="#software">Environment setup</a>; the repository’s <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/blob/main/BREE/README.md" target="_blank" rel="noopener">BREE README</a> contains the full command reference.</span><span lang="zh-CN" data-lang="zh">获取代码：<a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">GitHub · BREE-v1</a>。从<a href="#software">环境配置</a>开始，完整命令参考见仓库内的 <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/blob/main/BREE/README.md" target="_blank" rel="noopener">BREE README</a>。</span></p>
+<div class="handbook-check"><strong><span lang="en" data-lang="en">First setup and daily startup</span><span lang="zh-CN" data-lang="zh">首次搭建与日常开机</span></strong><p><span lang="en" data-lang="en">On the first build or after hardware changes, calibrate all four arms and align the three camera views. On later sessions, verify device mappings, the H pose, and the saved camera references before operating.</span><span lang="zh-CN" data-lang="zh">首次搭建或变更硬件后，标定四条机械臂并对齐三路相机。日常开机先核对设备映射、H 位和已有相机参考图，再开始操作。</span></p></div>
             </section>
 
             <section class="handbook-chapter" id="platform" aria-labelledby="platform-title">
@@ -171,15 +173,14 @@
               <tr><th scope="row"><span lang="en" data-lang="en">Lighting and USB accessories</span><span lang="zh-CN" data-lang="zh">照明与 USB 配件</span></th><td><span lang="en" data-lang="en">1 set</span><span lang="zh-CN" data-lang="zh">1 套</span></td><td><span lang="en" data-lang="en">LED strips, controller, power supply, USB cables, and a powered hub</span><span lang="zh-CN" data-lang="zh">LED 灯带、控制器、电源、USB 线及带供电的集线器</span></td></tr>
               </tbody></table></div>
 
-              <details class="hb-fold" id="fabrication">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Fabrication files and printed parts</span><span lang="zh-CN" data-lang="zh">制造文件与打印件</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
-                  <p><span lang="en" data-lang="en">All printable STL files are in the <code>3DAssets/</code> folder of the BREE-v1 repository. The set splits into two groups: parts for the frame and calibration setup, and the printed props used by each task.</span><span lang="zh-CN" data-lang="zh">所有可打印部件的 STL 都在 BREE-v1 仓库的 <code>3DAssets/</code> 目录中，分为两组：框架搭建与标定所需的打印件，以及各任务使用的打印件。</span></p>
+              <section class="handbook-section" id="fabrication">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Fabrication files and printed parts</span><span lang="zh-CN" data-lang="zh">制造文件与打印件</span></span>
+                </h3>
+                <div class="handbook-section__body">
+                  <p><span lang="en" data-lang="en">The 3D source files are in the <code>3DAssets/</code> folder of the BREE-v1 repository. The set splits into two groups: parts for the frame and calibration setup, and the printed props used by each task.</span><span lang="zh-CN" data-lang="zh">3D 源文件位于 BREE-v1 仓库的 <code>3DAssets/</code> 目录中，分为两组：框架搭建与标定所需的打印件，以及各任务使用的打印件。</span></p>
 
-                  <p><a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets" target="_blank" rel="noopener"><span lang="en" data-lang="en">Browse all STL files in 3DAssets</span><span lang="zh-CN" data-lang="zh">浏览 3DAssets 中的全部 STL</span></a></p>
+                  <p><a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets" target="_blank" rel="noopener"><span lang="en" data-lang="en">Browse 3D source files in 3DAssets</span><span lang="zh-CN" data-lang="zh">浏览 3DAssets 中的 3D 源文件</span></a></p>
 
                   <h4><span lang="en" data-lang="en">Frame and calibration parts</span><span lang="zh-CN" data-lang="zh">框架搭建与标定打印件</span></h4>
                   <p><span lang="en" data-lang="en">Print these before assembling the frame and calibrating the arms.</span><span lang="zh-CN" data-lang="zh">这些部件在框架组装和机械臂标定之前打印。</span></p>
@@ -211,21 +212,55 @@
                     <a href="https://github.com/YyyYyy0604/BREE-v1/tree/main/3DAssets/Task08_Cylinder-Insertion" target="_blank" rel="noopener"><b>08</b><span lang="en" data-lang="en">Cylinder Insertion</span><span lang="zh-CN" data-lang="zh">圆柱体插入</span></a>
                   </div>
                 </div>
-              </details>
+              </section>
 
-              <details class="hb-fold" id="assembly">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Assemble the physical platform</span><span lang="zh-CN" data-lang="zh">组装物理操作平台</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
-                  <ol>
-                    <li><span lang="en" data-lang="en">Build two square side frames using two 700 mm posts and two 520 mm beams for each side. Insert the slot nuts needed for later mounting before closing the frame joints.</span><span lang="zh-CN" data-lang="zh">用 700 mm 立柱和 520 mm 横梁各两根组装一个侧框，共装两个。连接封闭前先放入后续挂装需要的槽内螺母。</span></li>
-                    <li><span lang="en" data-lang="en">Join the two sides with four 1120 mm beams. Compare the diagonals and check the outside dimensions of <strong>1200 × 600 × 700 mm</strong> before final tightening.</span><span lang="zh-CN" data-lang="zh">用四根 1120 mm 横梁连接侧框。最后拧紧前，核对对角线和 <strong>1200 × 600 × 700 mm</strong> 的外形尺寸。</span></li>
-                    <li><span lang="en" data-lang="en">Install the remaining 1120 mm beam, four 240 mm supports, and the panels. Follow the drawing for the arm base and overhead mount positions.</span><span lang="zh-CN" data-lang="zh">安装剩余的一根 1120 mm 横梁、四根 240 mm 支撑及面板。机械臂底座和顶部支架按图纸定位。</span></li>
-                    <li><span lang="en" data-lang="en">Fix the two followers across the shared work surface. Place the leaders within the operator's reach. Mount the overhead camera above the workspace, the wrist cameras on the follower grippers, and the lighting on the frame.</span><span lang="zh-CN" data-lang="zh">将两条从臂相对固定在共享操作台两侧，把主臂放在操作者双手可及处。将俯视相机装在工作区上方、腕部相机装在从臂夹爪处，并固定照明。</span></li>
-                    <li><span lang="en" data-lang="en">Route cables along the frame and leave slack at moving joints. Check that the mounts stay rigid and all cables clear the arms' travel.</span><span lang="zh-CN" data-lang="zh">沿框架走线，在运动关节处留有余量。检查支架是否牢固，以及线缆是否避开机械臂的运动范围。</span></li>
-                  </ol>
+              <section class="handbook-section" id="assembly">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Assemble the physical platform</span><span lang="zh-CN" data-lang="zh">组装物理操作平台</span></span>
+                </h3>
+                <div class="handbook-section__body">
+                  <p><span lang="en" data-lang="en">Build the top module on the bench first, including the light and camera bodies, then lift it onto the lower frame as one assembly. Overall frame: 1200 × 600 × 700 mm (width × depth × height).</span><span lang="zh-CN" data-lang="zh">先在台面预装顶部，连同灯和摄像头本体一起装好，再整体抬至下部框架。框架外形：1200 × 600 × 700 mm（宽 × 深 × 高）。</span></p><p class="hb-note"><span lang="en" data-lang="en">Images 1–7 are AI-generated assembly illustrations; image 8 is a supplied real reference photograph. Use the engineering drawing and actual supplied hardware for exact joints, hole locations and mounting dimensions.</span><span lang="zh-CN" data-lang="zh">第 1–7 张为 AI 生成的装配示意图，第 8 张为提供的实物参考照片。精确接头、孔位及安装尺寸以工程图和实际配套件为准。</span></p><div class="assembly-walkthrough">
+  <section class="assembly-step" id="assembly-step-1">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">01</span><span lang="en" data-lang="en">Prepare the connections</span><span lang="zh-CN" data-lang="zh">准备连接件</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/01-connection.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/01-connection.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Prepare the connections"></a>
+    <p><span lang="en" data-lang="en">Sort all 17 profiles by length. Preload slot nuts and loosely fit the brackets.</span><span lang="zh-CN" data-lang="zh">按长度分拣 17 根型材，预埋槽内螺母，角码暂不锁死。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-2">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">02</span><span lang="en" data-lang="en">Build the top perimeter</span><span lang="zh-CN" data-lang="zh">拼装顶部外框</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/02-topPerimeter.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/02-topPerimeter.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Build the top perimeter"></a>
+    <p><span lang="en" data-lang="en">Join two 1120 mm and two 520 mm beams on a flat bench. Check both diagonals before tightening.</span><span lang="zh-CN" data-lang="zh">在平整台面连接两根 1120 mm 和两根 520 mm 型材，核对对角线后紧固。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-3">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">03</span><span lang="en" data-lang="en">Add the top supports</span><span lang="zh-CN" data-lang="zh">安装顶部支撑</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/03-topBraces.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/03-topBraces.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Add the top supports"></a>
+    <p><span lang="en" data-lang="en">Fit the 1120 mm center beam and four 240 mm supports at the positions shown in the drawing.</span><span lang="zh-CN" data-lang="zh">按尺寸图安装一根 1120 mm 中梁和四根 240 mm 短支撑。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-4">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">04</span><span lang="en" data-lang="en">Mount the lights and camera</span><span lang="zh-CN" data-lang="zh">装好灯及摄像头</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/04-topDevices.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/04-topDevices.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Mount the lights and camera"></a>
+    <p><span lang="en" data-lang="en">Install the brackets, both light bodies and the overhead camera body. Secure their cables before lifting.</span><span lang="zh-CN" data-lang="zh">装好支架、两盏灯本体和全局相机本体，固定线缆后再抬装。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-5">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">05</span><span lang="en" data-lang="en">Build the lower frame</span><span lang="zh-CN" data-lang="zh">组装下部框架</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/05-lower.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/05-lower.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Build the lower frame"></a>
+    <p><span lang="en" data-lang="en">Join the remaining two 1120 mm and two 520 mm beams with the four 700 mm posts. Check squareness and stability.</span><span lang="zh-CN" data-lang="zh">用剩余两根 1120 mm、两根 520 mm 型材与四根 700 mm 立柱组装下部框架，检查方正和稳定性。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-6">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">06</span><span lang="en" data-lang="en">Lift the complete top into place</span><span lang="zh-CN" data-lang="zh">整体抬装顶部</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/06-lift.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/06-lift.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Lift the complete top into place"></a>
+    <p><span lang="en" data-lang="en">With assistance, lift by the aluminum frame. Align all four corners, secure the joints and keep cables clear.</span><span lang="zh-CN" data-lang="zh">协同托住铝框，将带灯和相机的顶部整体抬起，对准四角固定，避免夹线。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-7">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">07</span><span lang="en" data-lang="en">Fit the panels</span><span lang="zh-CN" data-lang="zh">安装面板</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/07-panels.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/07-panels.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Fit the panels"></a>
+    <p><span lang="en" data-lang="en">Install the work surface and background panels according to the drawing. Keep the front and cable exits clear.</span><span lang="zh-CN" data-lang="zh">按图安装工作台板及背景面板，保持前方和出线位置畅通。</span></p>
+  </section>
+  <section class="assembly-step" id="assembly-step-8">
+    <h3 class="assembly-step__heading"><span class="assembly-step__num">08</span><span lang="en" data-lang="en">Mount the arms and check</span><span lang="zh-CN" data-lang="zh">安装机械臂并检查</span></h3>
+    <a class="assembly-step__image" href="assets/img/assembly/steps-v1/08-completed-reference.png" target="_blank" rel="noopener"><img src="assets/img/assembly/steps-v1/08-completed-reference.png" width="1448" height="1086" loading="lazy" decoding="async" alt="Mount the arms and check"></a>
+    <p><span lang="en" data-lang="en">Mount the arms and wrist cameras, route cables, and check every joint before proceeding to calibration.</span><span lang="zh-CN" data-lang="zh">安装机械臂及腕部相机，整理线缆，检查全部连接后进入校准。</span></p>
+  </section>
+</div>
 
                   <figure class="handbook-figure"><img src="assets/img/assembly/frame-dimensions.png" width="3200" height="2261" alt="Dimensioned BREE frame drawing" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">BREE frame dimensions and mounting positions.</span><span lang="zh-CN" data-lang="zh">BREE 框架尺寸与安装位置。</span></figcaption></figure>
 
@@ -233,14 +268,13 @@
 
                   <div class="handbook-check"><strong><span lang="en" data-lang="en">Before powering the arms</span><span lang="zh-CN" data-lang="zh">机械臂上电前</span></strong><p><span lang="en" data-lang="en">Check the frame dimensions and confirm that the frame is stable, the arms and cameras are secured, and the shared workspace is clear.</span><span lang="zh-CN" data-lang="zh">核对框架尺寸，确认机架平稳、机械臂和相机已可靠固定，共享工作区无障碍物。</span></p></div>
                 </div>
-              </details>
+              </section>
 
-              <details class="hb-fold" id="arm-build">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Build the arms</span><span lang="zh-CN" data-lang="zh">机械臂搭建</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+              <section class="handbook-section" id="arm-build">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Build the arms</span><span lang="zh-CN" data-lang="zh">机械臂搭建</span></span>
+                </h3>
+                <div class="handbook-section__body">
                   <p><span lang="en" data-lang="en">BREE uses four SO-ARM101 arms: two leader arms for teleoperation and two follower arms for manipulation. For mechanical assembly and servo ID assignment, follow the Seeed Studio SO-ARM101 tutorial.</span><span lang="zh-CN" data-lang="zh">BREE 使用四条 SO-ARM101 机械臂：两条主臂用于遥操作，两条从臂执行操作。机械臂的组装与舵机编号请参考 Seeed Studio 的 SO-ARM101 中文教程。</span></p>
 
                   <p><a class="hb-ext" href="https://wiki.seeedstudio.com/cn/lerobot_so100m_new/" target="_blank" rel="noopener"><span lang="en" data-lang="en">SO-ARM101 assembly and servo setup</span><span lang="zh-CN" data-lang="zh">SO-ARM101 组装与舵机配置</span></a></p>
@@ -251,9 +285,9 @@
                     <li><span lang="en" data-lang="en">After all four arms are assembled and numbered, return to the platform steps above to install the pedestals and camera mounts.</span><span lang="zh-CN" data-lang="zh">四条机械臂全部组装和编号完成后，回到上面的平台步骤安装底座和相机支架。</span></li>
                   </ol>
 
-                  <div class="handbook-check"><strong><span lang="en" data-lang="en">Check before calibration</span><span lang="zh-CN" data-lang="zh">标定前检查</span></strong><p><span lang="en" data-lang="en">Confirm that every arm holds its pose when powered off, the servo IDs match the tutorial's numbering, and the arm sits correctly in the midpoint fixture.</span><span lang="zh-CN" data-lang="zh">确认断电时各关节稳定不下垂、舵机编号与教程一致，并且机械臂能正确放入中点夹具。</span></p></div>
+                  <div class="handbook-check"><strong><span lang="en" data-lang="en">Check before calibration</span><span lang="zh-CN" data-lang="zh">标定前检查</span></strong><p><span lang="en" data-lang="en">Confirm that the arm assembly and servo IDs match the tutorial, the base is secured, and the arm sits correctly in the midpoint fixture.</span><span lang="zh-CN" data-lang="zh">确认机械臂组装和舵机编号与教程一致、底座固定可靠，并且机械臂能正确放入中点夹具。</span></p></div>
                 </div>
-              </details>
+              </section>
             </section>
 
             <section class="handbook-chapter" id="configuration" aria-labelledby="configuration-title">
@@ -261,151 +295,130 @@
 
               <p><span lang="en" data-lang="en">Confirm the host hardware and base system first, then configure the software environment, and finally calibrate the arms and cameras.</span><span lang="zh-CN" data-lang="zh">先确认主机硬件与基础系统，再配置软件环境，最后完成机械臂与相机标定。</span></p>
 
-              <details class="hb-fold" id="hardware-requirements">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Hardware requirements</span><span lang="zh-CN" data-lang="zh">硬件要求</span></span>
-                  <span class="hb-fold__tag"><span lang="en" data-lang="en">To be completed</span><span lang="zh-CN" data-lang="zh">待补充</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
-                  <p><span lang="en" data-lang="en">This section holds the host requirements: Linux version, USB channel budget, and GPU. The values below are the working recommendation and will be confirmed in a later update.</span><span lang="zh-CN" data-lang="zh">本节用于说明单机平台的电脑硬件要求：Linux 版本、USB 通道数量和显卡等。下表为当前建议配置，具体数值待最终确认。</span></p>
+              <section class="handbook-section" id="hardware-requirements">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Hardware requirements</span><span lang="zh-CN" data-lang="zh">硬件要求</span></span>
+                </h3>
+                <div class="handbook-section__body">
+<p><span lang="en" data-lang="en">The configuration below separates confirmed operation and evaluation hardware from model-dependent training requirements.</span><span lang="zh-CN" data-lang="zh">下表区分已确认的运行与评测配置，以及随模型变化的训练要求。</span></p><div class="handbook-table" tabindex="0" role="region" aria-label="Host hardware requirements"><table><thead><tr><th><span lang="en" data-lang="en">Item</span><span lang="zh-CN" data-lang="zh">项目</span></th><th><span lang="en" data-lang="en">Configuration</span><span lang="zh-CN" data-lang="zh">配置说明</span></th></tr></thead><tbody><tr><th scope="row"><span lang="en" data-lang="en">Operating system</span><span lang="zh-CN" data-lang="zh">操作系统</span></th><td><span lang="en" data-lang="en">Ubuntu 22.04, the confirmed BREE host environment.</span><span lang="zh-CN" data-lang="zh">Ubuntu 22.04，为已确认的 BREE 主机环境。</span></td></tr><tr><th scope="row"><span lang="en" data-lang="en">USB connections</span><span lang="zh-CN" data-lang="zh">USB 连接</span></th><td><span lang="en" data-lang="en">Provide 7 simultaneous device connections for recording: 4 arm serial adapters and 3 cameras. These are device ports, not 7 independent USB controllers. A hub may expand ports; verify power and camera bandwidth while all three streams are recording.</span><span lang="zh-CN" data-lang="zh">采集时需同时连接 7 个 USB 设备：4 个机械臂串口适配器和 3 台相机。这是设备端口数，不是 7 个独立控制器。可用 Hub 扩展端口，但需验证三路相机同时录制时的供电与带宽。</span></td></tr><tr><th scope="row"><span lang="en" data-lang="en">Verified inference GPU</span><span lang="zh-CN" data-lang="zh">已验证的推理显卡</span></th><td><span lang="en" data-lang="en">NVIDIA GeForce RTX 4060 Ti with 16 GB GPU memory. All evaluations on Instances A and B use the same inference computer. This is the reported configuration, not a measured minimum.</span><span lang="zh-CN" data-lang="zh">NVIDIA GeForce RTX 4060 Ti，16 GB 显存。设备 A、B 的全部评测使用同一台推理计算机；这是论文报告配置，不是经过测量的最低配置。</span></td></tr><tr><th scope="row"><span lang="en" data-lang="en">Training resources</span><span lang="zh-CN" data-lang="zh">训练资源</span></th><td><span lang="en" data-lang="en">Training may run on a separate machine. GPU memory depends on the policy, batch size, precision and fine-tuning scope; inference hardware does not establish the training minimum.</span><span lang="zh-CN" data-lang="zh">训练可在独立主机进行。显存需求取决于策略、batch size、精度和微调范围，不能用推理配置推导训练最低要求。</span></td></tr><tr><th scope="row"><span lang="en" data-lang="en">Host resources</span><span lang="zh-CN" data-lang="zh">主机资源</span></th><td><span lang="en" data-lang="en">Provide enough CPU, RAM and disk throughput for three 640 × 480, 30 FPS camera streams and dataset encoding. A universal minimum CPU/RAM configuration has not been established.</span><span lang="zh-CN" data-lang="zh">主机应能持续处理三路 640 × 480、30 FPS 相机及数据编码，预留内存和磁盘吞吐；目前未建立统一的最低 CPU／内存配置。</span></td></tr></tbody></table></div><p class="hb-note"><span lang="en" data-lang="en">Direct cross-instance transfer uses the same checkpoint without retraining or fine-tuning, keeping inference hardware fixed.</span><span lang="zh-CN" data-lang="zh">直接跨设备迁移使用同一策略权重，不重新训练或微调，并保持推理硬件一致。</span></p>
+</div>
+              </section>
 
-                  <div class="handbook-table" tabindex="0" role="region" aria-label="Host hardware requirements">
-                  <table>
-                    <thead><tr><th scope="col"><span lang="en" data-lang="en">Item</span><span lang="zh-CN" data-lang="zh">项目</span></th><th scope="col"><span lang="en" data-lang="en">Requirement</span><span lang="zh-CN" data-lang="zh">要求</span></th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row"><span lang="en" data-lang="en">Host</span><span lang="zh-CN" data-lang="zh">主机</span></th><td><span lang="en" data-lang="en">One Linux machine for teleoperation, recording, and evaluation; training can run on the same machine or a separate GPU host.</span><span lang="zh-CN" data-lang="zh">一台 Linux 主机，用于遥操作、采集与评测；训练可在同一台机器或单独的 GPU 主机上进行。</span></td></tr>
-                      <tr><th scope="row"><span lang="en" data-lang="en">Operating system</span><span lang="zh-CN" data-lang="zh">操作系统</span></th><td><span lang="en" data-lang="en">Ubuntu 22.04 LTS on x86; Jetson devices use JetPack 6.x, which is based on Ubuntu 22.04.</span><span lang="zh-CN" data-lang="zh">x86 平台使用 Ubuntu 22.04 LTS；Jetson 设备使用基于 Ubuntu 22.04 的 JetPack 6.x。</span></td></tr>
-                      <tr><th scope="row"><span lang="en" data-lang="en">USB channels</span><span lang="zh-CN" data-lang="zh">USB 通道</span></th><td><span lang="en" data-lang="en">At least 7 free USB ports: 4 arm serial ports plus 3 USB cameras. Spread the arm adapters across at least two USB controllers to avoid bandwidth contention.</span><span lang="zh-CN" data-lang="zh">至少 7 个可用 USB 端口：4 路机械臂串口加 3 路 USB 相机。机械臂建议分布在至少 2 个独立的 USB 控制器上，避免带宽争用。</span></td></tr>
-                      <tr><th scope="row"><span lang="en" data-lang="en">GPU</span><span lang="zh-CN" data-lang="zh">显卡</span></th><td><span lang="en" data-lang="en">NVIDIA GPU with CUDA 12+. 16 GB VRAM or more for ACT and SmolVLA; 24 GB or more for XVLA, RDT, and π0.5.</span><span lang="zh-CN" data-lang="zh">支持 CUDA 12+ 的 NVIDIA 显卡。ACT、SmolVLA 建议 16 GB 以上显存；XVLA、RDT 和 π0.5 建议 24 GB 以上显存。</span></td></tr>
-                      <tr><th scope="row"><span lang="en" data-lang="en">CPU and memory</span><span lang="zh-CN" data-lang="zh">CPU 与内存</span></th><td><span lang="en" data-lang="en">8 cores and 32 GB RAM or more recommended.</span><span lang="zh-CN" data-lang="zh">建议 8 核以上、32 GB 以上内存。</span></td></tr>
-                    </tbody>
-                  </table></div>
+              <section class="handbook-section" id="system-requirements">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Base system environment</span><span lang="zh-CN" data-lang="zh">初始系统环境</span></span>
+                </h3>
+                <div class="handbook-section__body"><p><span lang="en" data-lang="en">Use Python 3.10.20 in the <code>bree</code> Conda environment for control, recording, ACT, SmolVLA and XVLA. RDT uses <code>bree-rdt</code>; OpenPI uses its own Python 3.11 environment. Their installation steps appear with the corresponding training instructions below.</span><span lang="zh-CN" data-lang="zh">控制、采集、ACT、SmolVLA 和 XVLA 使用 Python 3.10.20 的 <code>bree</code> Conda 环境；RDT 使用 <code>bree-rdt</code>，OpenPI 使用独立 Python 3.11 环境。后两者的安装步骤放在对应训练说明中。</span></p></div>
+              </section>
 
-                  <p class="hb-note"><span lang="en" data-lang="en">Values marked as recommendations will be finalized with the released hardware list.</span><span lang="zh-CN" data-lang="zh">表中标注为建议的数值，将在正式硬件清单发布时确定。</span></p>
-                </div>
-              </details>
+              <section class="handbook-section" id="software">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Environment setup</span><span lang="zh-CN" data-lang="zh">环境配置</span></span>
+                </h3>
+                <div class="handbook-section__body">
+<p><span lang="en" data-lang="en">Use Bash on the Ubuntu 22.04 host. Install Git first if it is missing; install Conda before creating the environment.</span><span lang="zh-CN" data-lang="zh">以下使用 Ubuntu 22.04 主机上的 Bash。若尚未安装 Git，先运行下列命令；创建环境前需已安装 Conda。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>sudo apt update
+sudo apt install -y git git-lfs v4l-utils
+git lfs install
+git --version
+conda --version</code></pre></div>
 
-              <details class="hb-fold" id="system-requirements">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Base system environment</span><span lang="zh-CN" data-lang="zh">初始系统环境</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
-                  <p><span lang="en" data-lang="en">Confirm Ubuntu or Jetson, CUDA, Python, and Torch before installing anything else. The table gives the BREE base configuration.</span><span lang="zh-CN" data-lang="zh">开始安装前，先确认 Ubuntu 或 Jetson、CUDA、Python、Torch 等基础环境。下表为 BREE 的基础配置。</span></p>
-
-                  <div class="handbook-table" tabindex="0" role="region" aria-label="Base system environment">
-                  <table>
-                    <thead><tr><th scope="col"><span lang="en" data-lang="en">Platform</span><span lang="zh-CN" data-lang="zh">平台</span></th><th scope="col"><span lang="en" data-lang="en">OS</span><span lang="zh-CN" data-lang="zh">操作系统</span></th><th scope="col">CUDA</th><th scope="col">Python</th><th scope="col">Torch</th></tr></thead>
-                    <tbody>
-                      <tr><th scope="row"><span lang="en" data-lang="en">Ubuntu x86</span><span lang="zh-CN" data-lang="zh">Ubuntu x86</span></th><td>Ubuntu 22.04</td><td>12+</td><td>3.12</td><td>2.6</td></tr>
-                      <tr><th scope="row">Jetson</th><td><span lang="en" data-lang="en">JetPack 6.x (Ubuntu 22.04)</span><span lang="zh-CN" data-lang="zh">JetPack 6.x（Ubuntu 22.04）</span></td><td><span lang="en" data-lang="en">Bundled with JetPack</span><span lang="zh-CN" data-lang="zh">随 JetPack 提供</span></td><td><span lang="en" data-lang="en">Bundled with JetPack</span><span lang="zh-CN" data-lang="zh">随 JetPack 提供</span></td><td><span lang="en" data-lang="en">Bundled with JetPack</span><span lang="zh-CN" data-lang="zh">随 JetPack 提供</span></td></tr>
-                    </tbody>
-                  </table></div>
-
-                  <p><span lang="en" data-lang="en">Check the versions in a terminal before starting the environment setup:</span><span lang="zh-CN" data-lang="zh">在终端中核对版本，再开始配置软件环境：</span></p>
-
-                  <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>nvcc --version
-python --version
-python -c &quot;import torch; print(torch.__version__, torch.cuda.is_available())&quot;</code></pre></div>
-
-                  <p><span lang="en" data-lang="en">On Jetson, keep the CUDA, Python, and PyTorch versions provided by JetPack instead of replacing them individually.</span><span lang="zh-CN" data-lang="zh">Jetson 平台请直接使用 JetPack 提供的 CUDA、Python 和 PyTorch 版本，不要单独替换其中某一项。</span></p>
-                </div>
-              </details>
-
-              <details class="hb-fold" id="software">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Environment setup</span><span lang="zh-CN" data-lang="zh">环境配置</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
                   <p><span lang="en" data-lang="en">Clone the repository first, then open Bash at its root. Every command below runs from that directory, which should contain <code>BREE/</code> and <code>src/lerobot/</code>.</span><span lang="zh-CN" data-lang="zh">先把仓库克隆到本地，再在仓库根目录打开 Bash。以下命令都在该目录执行，目录中应同时包含 <code>BREE/</code> 和 <code>src/lerobot/</code>。</span></p>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">01</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Clone the repository</span><span lang="zh-CN" data-lang="zh">克隆仓库</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">The tutorial code lives at <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1.git" target="_blank" rel="noopener">github.com/YyyYyy0604/BREE-v1</a>. Clone it and enter the repository root.</span><span lang="zh-CN" data-lang="zh">本教程的代码仓库为 <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1.git" target="_blank" rel="noopener">github.com/YyyYyy0604/BREE-v1</a>，克隆后进入仓库根目录。</span></p>
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Clone the repository</span><span lang="zh-CN" data-lang="zh">克隆仓库</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
+                      <p><span lang="en" data-lang="en">The tutorial code lives at <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">github.com/YyyYyy0604/BREE-v1</a>. Clone it and enter the repository root.</span><span lang="zh-CN" data-lang="zh">本教程的代码仓库为 <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1" target="_blank" rel="noopener">github.com/YyyYyy0604/BREE-v1</a>，克隆后进入仓库根目录。</span></p>
 
                       <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>git clone https://github.com/YyyYyy0604/BREE-v1.git
 cd BREE-v1
-ls</code></pre></div>
+ls
+git lfs pull --include="3DAssets/**"</code></pre></div>
 
-                      <p><span lang="en" data-lang="en">If the repository is already cloned, just enter its root. Confirm that <code>BREE/</code> and <code>src/lerobot/</code> are listed.</span><span lang="zh-CN" data-lang="zh">如果已经克隆过，只需进入仓库根目录。确认 <code>ls</code> 输出中同时存在 <code>BREE/</code> 和 <code>src/lerobot/</code>。</span></p>
+                      <p><span lang="en" data-lang="en">The repository marks STL files and some large binaries with Git LFS. The pull above fetches the 3DAssets files; model weights and datasets are prepared separately in the training steps. If an asset contains a Git LFS pointer instead of real content, check LFS access before using it.</span><span lang="zh-CN" data-lang="zh">仓库中的 STL 及部分大文件使用 Git LFS。上面的 pull 下载 3DAssets 文件；模型权重和数据集按训练步骤单独准备。若文件内容只是 Git LFS 指针，先检查 LFS 下载权限，再使用该文件。</span></p>
+<p><span lang="en" data-lang="en">Keep a record of the code revision used for collection, training and evaluation. Update an existing checkout only after saving your local changes.</span><span lang="zh-CN" data-lang="zh">采集、训练和评估时记录代码版本。已有工作副本应先保存本地修改，再同步更新。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>git status --short
+git rev-parse HEAD
+# Optional: update a clean checkout on its current branch.
+git pull --ff-only</code></pre></div>
+<p><span lang="en" data-lang="en">If the repository is already cloned, just enter its root. Confirm that <code>BREE/</code> and <code>src/lerobot/</code> are listed.</span><span lang="zh-CN" data-lang="zh">如果已经克隆过，只需进入仓库根目录。确认 <code>ls</code> 输出中同时存在 <code>BREE/</code> 和 <code>src/lerobot/</code>。</span></p>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">02</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Create the Python environment</span><span lang="zh-CN" data-lang="zh">创建 Python 环境</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Create the Python environment</span><span lang="zh-CN" data-lang="zh">创建 Python 环境</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <p><span lang="en" data-lang="en">Create an isolated Conda environment with the Python version required by the repository.</span><span lang="zh-CN" data-lang="zh">使用 Conda 创建独立环境，Python 版本按仓库要求选择。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda create -y -n lerobot python=3.10
-conda activate lerobot</code></pre></div>
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda create -y -n bree python=3.10.20
+conda activate bree</code></pre></div>
 
-                      <p><span lang="en" data-lang="en">Run <code>conda activate lerobot</code> in every new terminal.</span><span lang="zh-CN" data-lang="zh">每次新开终端先执行 <code>conda activate lerobot</code>。</span></p>
+                      <p><span lang="en" data-lang="en">Run <code>conda activate bree</code> in every new terminal.</span><span lang="zh-CN" data-lang="zh">每次新开终端先执行 <code>conda activate bree</code>。</span></p>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">03</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Install FFmpeg</span><span lang="zh-CN" data-lang="zh">安装 FFmpeg</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Install FFmpeg</span><span lang="zh-CN" data-lang="zh">安装 FFmpeg</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <p><span lang="en" data-lang="en">Video decoding uses FFmpeg. Install it into the same Conda environment.</span><span lang="zh-CN" data-lang="zh">视频解码依赖 FFmpeg，将其安装到同一个 Conda 环境中。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda install -y -c conda-forge ffmpeg</code></pre></div>
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda install -y -c conda-forge ffmpeg=7.1.1</code></pre></div>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">04</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Install LeRobot with Feetech support</span><span lang="zh-CN" data-lang="zh">安装代码与 Feetech 依赖</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">Install the checked-out code in editable mode, together with the Feetech motor dependency.</span><span lang="zh-CN" data-lang="zh">以可编辑模式安装当前代码，并加上 Feetech 舵机依赖。</span></p>
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Install LeRobot with Feetech support</span><span lang="zh-CN" data-lang="zh">安装代码与 Feetech 依赖</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
+                      <p><span lang="en" data-lang="en">Install the local checkout with the main policy dependencies, then enable desktop OpenCV for scene previews.</span><span lang="zh-CN" data-lang="zh">以可编辑模式安装当前代码和主策略依赖，再安装支持桌面窗口的 OpenCV，以显示场景叠加预览。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install -e &quot;.[feetech]&quot;
-python -c &quot;import lerobot; print(lerobot.__file__)&quot;
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install --upgrade "pip&lt;27" "setuptools&lt;81" wheel
+python -m pip install -e ".[feetech,smolvla,xvla]"
+python -m pip install h5py==3.11.0 matplotlib==3.10.9 scipy==1.14.1 sentencepiece==0.2.2 timm==1.0.29
+
+# Use the desktop OpenCV build for scene-setup windows.
+python -m pip uninstall -y opencv-python-headless
+python -m pip install opencv-python==4.12.0.88
+
+python -c "import lerobot, cv2; print(lerobot.__file__); print(cv2.__version__)"
 ffmpeg -version</code></pre></div>
 
-                      <p><span lang="en" data-lang="en">The last two commands confirm the module path and that FFmpeg is available.</span><span lang="zh-CN" data-lang="zh">后两行命令用于确认模块路径和 FFmpeg 是否可用。</span></p>
+                      <p><span lang="en" data-lang="en">Run these commands in the bree environment. Later editable installs may restore opencv-python-headless; repeat the OpenCV replacement if scene windows stop working.</span><span lang="zh-CN" data-lang="zh">在 bree 环境执行。后续可编辑安装可能重新带入 opencv-python-headless；若场景窗口无法打开，重新执行 OpenCV 替换步骤。</span></p>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">05</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Check CUDA</span><span lang="zh-CN" data-lang="zh">检查 CUDA</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Check CUDA</span><span lang="zh-CN" data-lang="zh">检查 CUDA</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <p><span lang="en" data-lang="en">For training or inference, confirm that PyTorch sees the GPU from this same environment.</span><span lang="zh-CN" data-lang="zh">训练或推理前，在同一个环境中确认 PyTorch 能识别 GPU。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -c &quot;import torch; print(torch.cuda.is_available())&quot;</code></pre></div>
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>nvidia-smi
+python -c &quot;import torch; print(torch.cuda.is_available())&quot;</code></pre></div>
 
                       <p><span lang="en" data-lang="en"><code>True</code> means CUDA is available. If it prints <code>False</code>, fix the driver and PyTorch installation before continuing.</span><span lang="zh-CN" data-lang="zh">输出 <code>True</code> 表示 CUDA 可用；若为 <code>False</code>，先检查驱动与 PyTorch 安装，再继续后面的步骤。</span></p>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
                       <span class="hb-fold__num" aria-hidden="true">06</span>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">Identify the arms and cameras</span><span lang="zh-CN" data-lang="zh">识别机械臂与相机</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">Identify the arms and cameras</span><span lang="zh-CN" data-lang="zh">识别机械臂与相机</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <p><span lang="en" data-lang="en">Run the port finder and confirm the physical arm for each serial port. Run the camera finder and verify each view. The mappings below are examples. Update the commands and model configurations to match your machine.</span><span lang="zh-CN" data-lang="zh">运行串口检测并确认每个串口对应的机械臂，再检查相机实时画面。下表是示例，请按实际设备修改命令和模型配置。</span></p>
 
                       <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>lerobot-find-port
@@ -423,18 +436,23 @@ lerobot-find-cameras opencv</code></pre></div>
                       <tr><th scope="row"><span lang="en" data-lang="en">Right wrist camera</span><span lang="zh-CN" data-lang="zh">右腕相机</span></th><td><code>/dev/video4</code></td><td><span lang="en" data-lang="en">Right follower gripper</span><span lang="zh-CN" data-lang="zh">右从臂夹爪</span></td></tr>
                       </tbody></table></div>
                     </div>
-                  </details>
+                  </section>
 
-                  <div class="handbook-check"><strong><span lang="en" data-lang="en">Before calibration</span><span lang="zh-CN" data-lang="zh">进入标定前</span></strong><p><span lang="en" data-lang="en">Confirm that all four serial ports and all three camera views are identified, and that CUDA works in the <code>lerobot</code> environment.</span><span lang="zh-CN" data-lang="zh">确认四个串口和三路相机画面都能识别，并且 <code>lerobot</code> 环境中的 CUDA 可用。</span></p></div>
-                </div>
-              </details>
+                  <div class="handbook-check"><strong><span lang="en" data-lang="en">Before calibration</span><span lang="zh-CN" data-lang="zh">进入标定前</span></strong><p><span lang="en" data-lang="en">Confirm that all four serial ports and all three camera views are identified, and that CUDA works in the <code>bree</code> environment.</span><span lang="zh-CN" data-lang="zh">确认四个串口和三路相机画面都能识别，并且 <code>bree</code> 环境中的 CUDA 可用。</span></p></div>
+                <h4><span lang="en" data-lang="en">USB permissions</span><span lang="zh-CN" data-lang="zh">USB 设备权限</span></h4>
+<p><span lang="en" data-lang="en">On Ubuntu, grant the current user access to serial and video devices, then sign out and sign in again. Verify permissions after reconnecting devices.</span><span lang="zh-CN" data-lang="zh">在 Ubuntu 上为当前用户添加串口和视频设备组权限，注销后重新登录；重插设备后再次核对权限。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>sudo usermod -aG dialout,video "$USER"
+# Sign out and sign in again, then run:
+id -nG
+ls -l /dev/ttyACM* /dev/video*</code></pre></div>
+</div>
+              </section>
 
-              <details class="hb-fold" id="calibration">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Arm calibration</span><span lang="zh-CN" data-lang="zh">机械臂标定</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+              <section class="handbook-section" id="calibration">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Arm calibration</span><span lang="zh-CN" data-lang="zh">机械臂标定</span></span>
+                </h3>
+                <div class="handbook-section__body">
                   <h4 id="arm-calibration"><span lang="en" data-lang="en">01 · Calibrate one arm at a time</span><span lang="zh-CN" data-lang="zh">01 · 逐条标定机械臂</span></h4>
 
                   <p><span lang="en" data-lang="en">Seat one arm in the midpoint fixture and confirm its type, port, and ID. The range preview moves the joints. Secure the arm and clear its full range of travel before starting.</span><span lang="zh-CN" data-lang="zh">将一条机械臂放入中点夹具，核对类型、端口和 ID。范围预览会驱动关节，开始前固定好机械臂并清空运动范围。</span></p>
@@ -470,15 +488,15 @@ lerobot-find-cameras opencv</code></pre></div>
   --right-port /dev/ttyACM1 \
   --id follower_arm \
   --duration-s 6</code></pre></div>
-                </div>
-              </details>
+                <p><span lang="en" data-lang="en">Use four distinct calibration IDs: follower_arm_left, follower_arm_right, leader_arm_left and leader_arm_right. The bimanual robot ID follower_arm resolves its two files using the _left and _right suffixes; use the same IDs in calibration and recording. Back up these per-instance files after validation.</span><span lang="zh-CN" data-lang="zh">四条机械臂分别使用 follower_arm_left、follower_arm_right、leader_arm_left 和 leader_arm_right。双臂 robot.id=follower_arm 会加上 _left、_right 后缀读取对应文件，校准和录制须保持一致。验证后备份当前设备的校准文件。</span></p>
+</div>
+              </section>
 
-              <details class="hb-fold" id="camera-calibration">
-                <summary>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Camera calibration</span><span lang="zh-CN" data-lang="zh">相机标定</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+              <section class="handbook-section" id="camera-calibration">
+                <h3 class="handbook-section__heading">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Camera calibration</span><span lang="zh-CN" data-lang="zh">相机标定</span></span>
+                </h3>
+                <div class="handbook-section__body">
                   <h4 id="camera-alignment"><span lang="en" data-lang="en">01 · Unify camera controls and align the views</span><span lang="zh-CN" data-lang="zh">01 · 统一相机参数并对齐画面</span></h4>
 
                   <p><span lang="en" data-lang="en">Use the saved installation references under <code>BREE/camera_reference/</code>. Keep the lighting fixed and check all three views at 640 × 480, MJPG, 30 fps. For an initial setup, use <code>calibrate_three_camera_white_balance.py</code> in the camera calibration directory to tune exposure and white balance and save an image-controls profile.</span><span lang="zh-CN" data-lang="zh">使用 <code>BREE/camera_reference/</code> 下的安装参考图。固定光照，并按 640 × 480、MJPG、30 fps 检查三路画面。首次搭建时，可用相机校准目录下的 <code>calibrate_three_camera_white_balance.py</code> 调整曝光和白平衡，并保存相机参数。</span></p>
@@ -551,21 +569,20 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
                   <div class="handbook-check"><strong><span lang="en" data-lang="en">Ready for teleoperation</span><span lang="zh-CN" data-lang="zh">进入遥操作前</span></strong><p><span lang="en" data-lang="en">Confirm that both followers reach the H pose, the three camera views match their physical devices, and the reference overlays align at the fixed mounts. Preserve the saved reference images for daily checks.</span><span lang="zh-CN" data-lang="zh">确认双从臂能回到 H 位、三路相机画面与实际设备对应、固定支架下的画面与参考图一致。保留参考图用于日常核对。</span></p></div>
                 </div>
-              </details>
+              </section>
             </section>
 
             <section class="handbook-chapter" id="training-evaluation" aria-labelledby="training-evaluation-title">
               <header class="handbook-chapter-head"><span class="handbook-chapter-number" aria-hidden="true">04</span><h2 tabindex="-1" id="training-evaluation-title"><span lang="en" data-lang="en">Training &amp; Evaluation</span><span lang="zh-CN" data-lang="zh">训练与评估</span></h2></header>
 
-              <p><span lang="en" data-lang="en">The workflow has four stages: prepare the task scene, collect demonstrations, train a policy, and evaluate it. Open each stage in order.</span><span lang="zh-CN" data-lang="zh">本部分按四个阶段展开：准备任务场景、采集数据、训练模型和运行评估。按顺序展开每个阶段。</span></p>
+              <p><span lang="en" data-lang="en">Follow Task 01 from scene preparation through ACT evaluation. Expand another policy below only if you plan to use it.</span><span lang="zh-CN" data-lang="zh">下面以任务 01 串起场景准备、采集、ACT 训练和评估；需要使用其他策略时，再展开相应说明。</span></p>
 
-              <details class="hb-fold" id="tasks">
-                <summary>
+              <section class="handbook-section" id="tasks">
+                <h3 class="handbook-section__heading">
                   <span class="hb-fold__num" aria-hidden="true">01</span>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Prepare the task scene</span><span lang="zh-CN" data-lang="zh">场景准备</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Prepare the task scene</span><span lang="zh-CN" data-lang="zh">场景准备</span></span>
+                </h3>
+                <div class="handbook-section__body">
                   <p><span lang="en" data-lang="en">Choose a task and its variant before recording. Prepare the matching printed parts from <code>3DAssets/</code> and keep the work surface, camera poses, and lighting fixed. Use distinct filament colors for parts that the instruction must distinguish.</span><span lang="zh-CN" data-lang="zh">采集前先选定任务和变体，从 <code>3DAssets/</code> 准备对应打印件，并固定操作台、相机位姿和照明。任务指令需要区分的部件使用不同颜色的耗材。</span></p>
 
                   <div class="handbook-table" tabindex="0" role="region" aria-label="Task objects">
@@ -594,15 +611,18 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
                     <p><span lang="en" data-lang="en">Set out two blocks and the plate using <code>outputs/id_ood_benchmark_pairs/task01_pickplace/ID/</code> for placement. This guide uses the example instruction <code>Place both colored blocks on the plate.</code> Score the trial as successful when both blocks have been released on the plate within the time limit.</span><span lang="zh-CN" data-lang="zh">参照 <code>outputs/id_ood_benchmark_pairs/task01_pickplace/ID/</code> 摆放两个方块和圆盘。本指南使用示例指令 <code>Place both colored blocks on the plate.</code>。限时内两个方块均已放在盘内并松开夹爪，即记为成功。</span></p>
                   </div>
                 </div>
-              </details>
+              </section>
 
-              <details class="hb-fold" id="data">
-                <summary>
+              <section class="handbook-section" id="data">
+                <h3 class="handbook-section__heading">
                   <span class="hb-fold__num" aria-hidden="true">02</span>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Collect demonstrations</span><span lang="zh-CN" data-lang="zh">数据采集</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Collect demonstrations</span><span lang="zh-CN" data-lang="zh">数据采集</span></span>
+                </h3>
+                <div class="handbook-section__body">
+<p><span lang="en" data-lang="en"><strong>Collection protocol.</strong> The paper releases 50 demonstrations per task at 30 FPS in LeRobot format. Use the same task objects, instructions, observation/action interface and calibration across platforms; record synchronized state, action and one global plus two wrist views.</span><span lang="zh-CN" data-lang="zh"><strong>采集规程。</strong>论文每个任务采集 50 条示教，30 FPS，以 LeRobot 格式保存。不同平台保持任务物体、指令、观测／动作接口和校准一致，同步保存状态、动作、全局及左右腕部画面。</span></p><p><span lang="en" data-lang="en"><strong>Collection layouts and evaluation layouts are distinct records.</strong> The paper evaluates predefined object configurations drawn from the demonstration distribution. It does not say that training episodes must be collected by repeating the five evaluation pictures. Record the actual collection layout coverage; Pic1/Pic3 denote spatial regions in the dedicated region/instance experiments, not automatic ID/OOD labels.</span><span lang="zh-CN" data-lang="zh"><strong>采集布局与评测布局应分开记录。</strong>论文从示教分布中选择预定义物体配置进行评测，并未要求训练数据按五张评测图重复采集。请记录实际采集布局覆盖范围；Pic1/Pic3 是专门区域／设备实验中的空间区域，不自动代表 ID/OOD。</span></p>
+
+<p><span lang="en" data-lang="en">Move the two leader arms to control the followers. Before each episode, reset the robot and objects against the selected reference, then confirm the scene to start recording.</span><span lang="zh-CN" data-lang="zh">通过两条主臂控制对应从臂。每回合按参考复位机器人与物体，确认场景后开始录制。</span></p><p><span lang="en" data-lang="en">The two-episode example checks the recording workflow. Choose and document your actual collection layouts before collecting the full dataset.</span><span lang="zh-CN" data-lang="zh">两回合示例用于验证录制流程；正式采集前需确定并记录实际采集布局。</span></p>
+
                   <h4><span lang="en" data-lang="en">Verify dual-arm teleoperation</span><span lang="zh-CN" data-lang="zh">验证双臂遥操作</span></h4>
 
                   <p><span lang="en" data-lang="en">Run a short teleoperation check after matching ports and camera indices. Move each leader slowly and confirm that the corresponding follower and camera view match. Stop the teleoperation command before recording.</span><span lang="zh-CN" data-lang="zh">匹配串口和相机编号后，先做短时遥操作检查。缓慢移动每条主臂，确认对应的从臂和相机画面正确，再结束遥操作并开始录制。</span></p>
@@ -629,58 +649,56 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
                   <p><span lang="en" data-lang="en">Record two Task 01 episodes to <code>local/bree_task01_smoke</code> from a graphical desktop. Confirm that <code>pic1.jpg</code> and <code>pic2.jpg</code> exist in the scene directory and update the example device mappings to match your machine.</span><span lang="zh-CN" data-lang="zh">在图形桌面环境下先录制两条任务 01 示教，写入 <code>local/bree_task01_smoke</code>。确认场景目录中有 <code>pic1.jpg</code> 和 <code>pic2.jpg</code>，再按本机情况修改示例设备编号。</span></p>
 
-                  <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_DISABLE_XET=1 lerobot-record \
-  --robot.type=bi_so_follower \
-  --robot.id=follower_arm \
-  --robot.left_arm_config.port=/dev/ttyACM0 \
-  --robot.right_arm_config.port=/dev/ttyACM1 \
-  --robot.left_arm_config.use_degrees=true \
-  --robot.right_arm_config.use_degrees=true \
-  --robot.left_arm_config.cameras=&quot;{global: {type: opencv, index_or_path: 0, width: 640, height: 480, fps: 30, fourcc: MJPG}, wrist: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: MJPG}}&quot; \
-  --robot.right_arm_config.cameras=&quot;{wrist: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30, fourcc: MJPG}}&quot; \
-  --teleop.type=bi_so_leader \
-  --teleop.id=leader_arm \
-  --teleop.left_arm_config.port=/dev/ttyACM2 \
-  --teleop.right_arm_config.port=/dev/ttyACM3 \
-  --teleop.left_arm_config.use_degrees=true \
-  --teleop.right_arm_config.use_degrees=true \
-  --enable_home_hotkey=true \
-  --home_duration_s=2 \
-  --display_data=true \
-  --play_sounds=true \
-  --dataset.repo_id=local/bree_task01_smoke \
-  --dataset.single_task=&quot;Place both colored blocks on the plate.&quot; \
-  --dataset.num_episodes=2 \
-  --dataset.episode_time_s=60 \
-  --dataset.reset_time_s=40 \
-  --dataset.push_to_hub=false \
-  --scene_reference=outputs/id_ood_benchmark_pairs/task01_pickplace/ID \
-  --scene_reference_camera=global \
-  --scene_overlay_alpha=0.4 \
-  --episodes_per_reference=1 \
-  --scene_home_requires_h=true \
-  --require_leader_home_alignment=true \
-  --leader_home_tolerance=8</code></pre></div>
+                  <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>mkdir -p outputs/configs
+python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+cfg = json.loads(Path("BREE/configs/act_eval.json").read_text())
+cfg["robot"]["left_arm_config"]["cameras"]["wrist"]["index_or_path"] = 2
+cfg["robot"]["right_arm_config"]["cameras"]["wrist"]["index_or_path"] = 4
+cfg["teleop"] = {
+    "type": "bi_so_leader", "id": "leader_arm",
+    "left_arm_config": {"port": "/dev/ttyACM2", "use_degrees": True},
+    "right_arm_config": {"port": "/dev/ttyACM3", "use_degrees": True}
+}
+cfg["dataset"].update(
+    repo_id="local/bree_task01_smoke",
+    single_task="Place both colored blocks on the plate.",
+    num_episodes=2, episode_time_s=60, reset_time_s=0, push_to_hub=False
+)
+cfg.update(
+    scene_reference="outputs/id_ood_benchmark_pairs/task01_pickplace/ID",
+    scene_reference_camera="global", episodes_per_reference=1,
+    scene_reference_cycle=False, evaluation_seed=None,
+    scene_home_requires_h=True, require_leader_home_alignment=True,
+    leader_home_tolerance=8
+)
+Path("outputs/configs/task01_record.json").write_text(json.dumps(cfg, indent=2))
+PY
+HF_HUB_DISABLE_XET=1 lerobot-record --config_path=outputs/configs/task01_record.json</code></pre></div>
 
-                  <p><span lang="en" data-lang="en">Return to the H pose when prompted and reset the objects against the overlay. Check that each recorded episode has all three camera streams and that the task instruction, robot states, and actions are present. For the full collection, change the dataset ID to <code>local/bree_task01</code> and set the desired episode count. When collecting more episodes than there are reference images, provide more layouts or explicitly set how to reuse them with <code>--episodes_per_reference</code> or <code>--scene_reference_cycle=true</code>.</span><span lang="zh-CN" data-lang="zh">按提示回到 H 位，并按叠加图复位物品。逐回合核对三路相机视频、任务指令、机器人状态和动作。正式采集时，将数据集 ID 改为 <code>local/bree_task01</code>，再设置所需回合数。如果回合数超过场景图数量，可增加场景图，或用 <code>--episodes_per_reference</code> 或 <code>--scene_reference_cycle=true</code> 明确复用方式。</span></p>
-                </div>
-              </details>
+                  <p><span lang="en" data-lang="en">For more episodes than reference images, add collection layouts or set <code>episodes_per_reference</code> / <code>scene_reference_cycle</code> in the JSON to specify reuse.</span><span lang="zh-CN" data-lang="zh">回合数多于参考图时，应补充采集布局，或在 JSON 中用 <code>episodes_per_reference</code> / <code>scene_reference_cycle</code> 明确复用方式。</span></p>
+                <h4><span lang="en" data-lang="en">Recording controls and saved data</span><span lang="zh-CN" data-lang="zh">录制操作与保存位置</span></h4>
+<p><span lang="en" data-lang="en">The JSON uses example ports and camera indices: verify them before starting. H returns the followers to the reference pose; match the leaders and scene, then press Enter in the scene window to start. During recording, H ends the episode before the unrecorded return motion; → ends the current loop, ← discards and retries the current episode, and Esc stops the session. Esc is not a discard command.</span><span lang="zh-CN" data-lang="zh">JSON 中的串口和相机编号均为示例，启动前需核对。先按 H 让从臂回参考位，主臂和场景对齐后，在场景窗口按 Enter 开始。录制中按 H 会先结束回合，再执行不写入数据的回位动作；→ 提前结束当前循环，← 丢弃并重录当前回合，Esc 结束本次会话。Esc 不代表丢弃当前回合。</span></p>
+<p><span lang="en" data-lang="en">Scene-reference mode waits for confirmation instead of using the timed reset interval. Data stays local because push_to_hub is false; no Hugging Face account is required for this smoke test. The default path is HF_LEROBOT_HOME/repo_id, normally ~/.cache/huggingface/lerobot/local/bree_task01_smoke. Set dataset.root explicitly to use another disk, and use that same root for training.</span><span lang="zh-CN" data-lang="zh">参考图模式通过人工确认复位，不使用定时 reset 间隔。push_to_hub=false 时只保存本地，本试运行不需要 Hugging Face 账户。默认目录为 HF_LEROBOT_HOME/repo_id，通常是 ~/.cache/huggingface/lerobot/local/bree_task01_smoke。换磁盘时明确设置 dataset.root，训练时使用同一路径。</span></p>
+<p><span lang="en" data-lang="en">Inspect meta/info.json for the saved episode count, state/action fields and left_global, left_wrist, right_wrist views, and replay the videos. For the full dataset, edit the JSON repo_id to local/bree_task01 and choose the required episode count and collection layouts. To append, keep the same configuration and use resume=true; num_episodes is the number of additional episodes.</span><span lang="zh-CN" data-lang="zh">检查 meta/info.json 中的回合数、state/action 字段及 left_global、left_wrist、right_wrist 三路图像，并回看视频。正式采集前在 JSON 中将 repo_id 改为 local/bree_task01，并设置所需回合数和采集布局。续采时保持原配置并使用 resume=true；num_episodes 是本次追加的回合数。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>lerobot-record --config_path=outputs/configs/task01_record.json --resume=true</code></pre></div>
+</div>
+              </section>
 
-              <details class="hb-fold" id="training">
-                <summary>
+              <section class="handbook-section" id="training">
+                <h3 class="handbook-section__heading">
                   <span class="hb-fold__num" aria-hidden="true">03</span>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Train a model</span><span lang="zh-CN" data-lang="zh">模型训练</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Train a model</span><span lang="zh-CN" data-lang="zh">模型训练</span></span>
+                </h3>
+                <div class="handbook-section__body">
                   <p><span lang="en" data-lang="en">Run the commands in Bash from the BREE-v1 repository root with CUDA available. ACT, SmolVLA and XVLA use the <code>local/bree_task01</code> dataset recorded above. For another dataset, update the dataset ID in the command or config. If the files are outside the default cache, add <code>--dataset.root</code> to the training command. Choose a fresh output directory for each new run.</span><span lang="zh-CN" data-lang="zh">确认 CUDA 可用后，在 BREE-v1 仓库根目录下用 Bash 运行命令。ACT、SmolVLA 和 XVLA 示例使用上面采集的 <code>local/bree_task01</code>。更换数据集时修改命令或配置中的数据集 ID。若文件不在默认缓存中，在训练命令中加上 <code>--dataset.root</code> 指向实际目录。每次新训练使用新的输出目录。</span></p>
 
-                  <details class="hb-fold hb-fold--step">
-                    <summary>
-                      <span class="hb-fold__title">ACT</span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                  <section class="handbook-section">
+                    <h4 class="handbook-section__heading">
+                      <span class="handbook-section__title">ACT</span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_DISABLE_XET=1 lerobot-train \
   --dataset.repo_id=local/bree_task01 \
   --dataset.video_backend=pyav \
@@ -701,7 +719,7 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
 
                       <p><span lang="en" data-lang="en">Confirm that training created <code>outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model</code>. Record the dataset ID and checkpoint path for evaluation.</span><span lang="zh-CN" data-lang="zh">确认训练生成 <code>outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model</code>，并记录用于评测的数据集 ID 和模型权重路径。</span></p>
                     </div>
-                  </details>
+                  </section>
 
                   <details class="hb-fold hb-fold--step">
                     <summary>
@@ -709,11 +727,11 @@ python BREE/camera_calibration/calibrate_three_camera_white_balance.py \
                       <span class="hb-fold__chev" aria-hidden="true"></span>
                     </summary>
                     <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">Install the SmolVLA dependencies and place the RoboTwin pretrained weights in <code>models/smolvla_robotwin</code>. In <code>BREE/configs/smolvla_train.json</code>, replace both occurrences of <code>YOUR_RUN</code> with your run name, for example <code>bree_task01_smolvla</code>. The config contains the three camera mappings.</span><span lang="zh-CN" data-lang="zh">安装 SmolVLA 依赖，并将 RoboTwin 预训练权重放到 <code>models/smolvla_robotwin</code>。把 <code>BREE/configs/smolvla_train.json</code> 中两处 <code>YOUR_RUN</code> 改为训练名称，例如 <code>bree_task01_smolvla</code>。该配置已包含三路相机映射。</span></p>
+                      <p><span lang="en" data-lang="en">Download the <a class="hb-ext" href="https://huggingface.co/lerobot/smolvla_robotwin" target="_blank" rel="noopener">RoboTwin-pretrained SmolVLA checkpoint</a> before training. The command below creates the local path used by this guide.</span><span lang="zh-CN" data-lang="zh">训练前下载 <a class="hb-ext" href="https://huggingface.co/lerobot/smolvla_robotwin" target="_blank" rel="noopener">RoboTwin 预训练 SmolVLA 权重</a>。下列命令保存到本教程所用的本地路径。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>hf download lerobot/smolvla_robotwin --local-dir models/smolvla_robotwin</code></pre></div>
+<p><span lang="en" data-lang="en">The main environment already includes SmolVLA dependencies. Place the RoboTwin pretrained weights in <code>models/smolvla_robotwin</code>. In <code>BREE/configs/smolvla_train.json</code>, replace both occurrences of <code>YOUR_RUN</code> with your run name, for example <code>bree_task01_smolvla</code>. The config contains the three camera mappings.</span><span lang="zh-CN" data-lang="zh">主环境已安装 SmolVLA 依赖，将 RoboTwin 预训练权重放到 <code>models/smolvla_robotwin</code>。把 <code>BREE/configs/smolvla_train.json</code> 中两处 <code>YOUR_RUN</code> 改为训练名称，例如 <code>bree_task01_smolvla</code>。该配置已包含三路相机映射。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install -e &quot;.[smolvla]&quot;
-
-HF_HUB_DISABLE_XET=1 \
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>HF_HUB_DISABLE_XET=1 \
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 lerobot-train \
   --config_path=BREE/configs/smolvla_train.json \
@@ -753,11 +771,9 @@ lerobot-train \
                       <span class="hb-fold__chev" aria-hidden="true"></span>
                     </summary>
                     <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">XVLA uses <code>lerobot/xvla-base</code>. Run the block below to install the dependencies, write a local training config with the global and wrist camera mappings, then start training.</span><span lang="zh-CN" data-lang="zh">XVLA 使用基座模型 <code>lerobot/xvla-base</code>。运行下面的命令会安装依赖、生成包含全局和左右腕相机映射的本地配置，再启动训练。</span></p>
+                      <p><span lang="en" data-lang="en">XVLA uses <code>lerobot/xvla-base</code>. The main environment already includes XVLA dependencies. Run the block below to write a local training config with the global and wrist camera mappings, then start training.</span><span lang="zh-CN" data-lang="zh">XVLA 使用基座模型 <code>lerobot/xvla-base</code>。运行下面的命令会安装依赖、生成包含全局和左右腕相机映射的本地配置，再启动训练。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python -m pip install -e &quot;.[xvla]&quot;
-
-mkdir -p outputs/configs
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>mkdir -p outputs/configs
 cat &gt; outputs/configs/bree_task01_xvla.json &lt;&lt;'JSON'
 {
   "dataset": {
@@ -812,14 +828,28 @@ lerobot-train \
                       <span class="hb-fold__chev" aria-hidden="true"></span>
                     </summary>
                     <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">This RDT-170M example uses Task 08, Cylinder Insertion. If you have the LeRobot dataset locally, convert it to HDF5 first. By default the converter reads from <code>datasets/lerobot/</code>. Pass the actual dataset directory as a second argument if it is stored elsewhere.</span><span lang="zh-CN" data-lang="zh">这个 RDT-170M 示例使用任务 08（圆柱插入）。如果本地是 LeRobot 格式的数据，先转换为 HDF5。脚本默认从 <code>datasets/lerobot/</code> 读取数据。若数据位于其他位置，把实际目录作为第二个参数。</span></p>
+                      <p><span lang="en" data-lang="en">Prepare the separate RDT environment and base weights first. Run data conversion in bree; activate bree-rdt for RDT training. Do not install these older dependencies into the main environment.</span><span lang="zh-CN" data-lang="zh">先准备 RDT 独立环境及基础权重。数据转换使用 bree，RDT 训练使用 bree-rdt，避免旧版依赖覆盖主环境。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda create -y -n bree-rdt python=3.10.20
+conda activate bree-rdt
+python -m pip install --upgrade "pip&lt;27" "setuptools&lt;81" wheel
+python -m pip install torch==2.1.0 torchvision==0.16.0 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install packaging==24.0
+python -m pip install -r third_party/RoboticsDiffusionTransformer/requirements.txt
+python -m pip install huggingface-hub==0.25.2 bitsandbytes==0.43.1 tensorboard==2.17.1
+huggingface-cli download robotics-diffusion-transformer/rdt-170m --local-dir models/rdt/rdt-170m
+huggingface-cli download google/siglip-so400m-patch14-384 --local-dir models/rdt/siglip-so400m-patch14-384
+huggingface-cli download google/t5-v1_1-xxl --local-dir models/rdt/t5-v1_1-xxl
+# Convert data in the main environment, then return to bree-rdt to train.
+conda activate bree</code></pre></div>
+<p><span lang="en" data-lang="en">This RDT-170M example uses Task 08, Cylinder Insertion. If you have the LeRobot dataset locally, convert it to HDF5 first. By default the converter reads from <code>datasets/lerobot/</code>. Pass the actual dataset directory as a second argument if it is stored elsewhere.</span><span lang="zh-CN" data-lang="zh">这个 RDT-170M 示例使用任务 08（圆柱插入）。如果本地是 LeRobot 格式的数据，先转换为 HDF5。脚本默认从 <code>datasets/lerobot/</code> 读取数据。若数据位于其他位置，把实际目录作为第二个参数。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>BREE/model_training/rdt/convert_dataset.sh \
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>LEROBOT_PYTHON="$(command -v python)" BREE/model_training/rdt/convert_dataset.sh \
   yyyyyy0604/task08_cylinder_insertion_50</code></pre></div>
 
                       <p><span lang="en" data-lang="en">Activate the RDT environment or set <code>RDT_PYTHON</code> to its Python interpreter. Place the RDT-170M, SigLIP and T5 weights in their respective directories under <code>models/rdt/</code>. The training command takes the task profile, HDF5 directory name and task instruction in that order.</span><span lang="zh-CN" data-lang="zh">激活 RDT 环境，或用 <code>RDT_PYTHON</code> 指定该环境的 Python。将 RDT-170M、SigLIP 和 T5 权重放到 <code>models/rdt/</code> 下各自的目录。训练命令的三个位置参数依次为任务配置、HDF5 数据目录名和任务指令。</span></p>
 
-                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>GPU=0 BREE/model_training/rdt/train_rdt.sh \
+                      <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda activate bree-rdt
+GPU=0 RDT_PYTHON="$(command -v python)" BREE/model_training/rdt/train_rdt.sh \
   task08_insertion_170m \
   task08_cylinder_insertion_50 \
   &quot;Pick up the red cylinder with the right arm, then place the blue cylinder onto the red cylinder with the left arm&quot;</code></pre></div>
@@ -832,7 +862,19 @@ lerobot-train \
                       <span class="hb-fold__chev" aria-hidden="true"></span>
                     </summary>
                     <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">The <code>pi05_biso_task01</code> config expects the Task 01 dataset under <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> in LeRobot v2.1 format. Set up the OpenPI environment with <code>uv</code> and place the base weights in <code>models/openpi/pi05_base/params/</code>. If starting from Task 01 HDF5 data, run the conversion command below. Compute normalization statistics for a new dataset before training.</span><span lang="zh-CN" data-lang="zh"><code>pi05_biso_task01</code> 配置从 <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> 读取 LeRobot v2.1 格式的任务 01 数据。用 <code>uv</code> 准备 OpenPI 环境，并将基础权重放到 <code>models/openpi/pi05_base/params/</code>。若已有任务 01 的 HDF5 数据，可用下面的命令转换。使用新数据集时，训练前先计算归一化统计。</span></p>
+                      <p><span lang="en" data-lang="en">OpenPI uses its own Python 3.11 environment managed by uv. Install it and fetch the base weights before running the offline training wrappers. The JAX check should list the intended GPU devices.</span><span lang="zh-CN" data-lang="zh">OpenPI 使用 uv 管理的独立 Python 3.11 环境。先安装环境并下载基础权重，再运行默认离线的训练脚本。JAX 检查应列出计划使用的 GPU。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>conda activate bree
+python -m pip install uv==0.12.13
+uv python install 3.11.16
+cd BREE/openpi_eval/openpi
+uv sync --frozen --python 3.11.16
+OPENPI_DATA_HOME=../openpi_data uv run python -c "from openpi.shared.download import maybe_download; print(maybe_download('gs://openpi-assets/checkpoints/pi05_base'))"
+cd ../../..
+mkdir -p models/openpi
+# Run only if models/openpi/pi05_base does not already exist.
+ln -s ../../BREE/openpi_eval/openpi_data/openpi-assets/checkpoints/pi05_base models/openpi/pi05_base
+BREE/openpi_eval/openpi/.venv/bin/python -c "import jax; print(jax.devices())"</code></pre></div>
+<p><span lang="en" data-lang="en">The <code>pi05_biso_task01</code> config expects the Task 01 dataset under <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> in LeRobot v2.1 format. Set up the OpenPI environment with <code>uv</code> and place the base weights in <code>models/openpi/pi05_base/params/</code>. If starting from Task 01 HDF5 data, run the conversion command below. Compute normalization statistics for a new dataset before training.</span><span lang="zh-CN" data-lang="zh"><code>pi05_biso_task01</code> 配置从 <code>datasets/openpi/yyyyyy0604/task01_pickplace_big_50</code> 读取 LeRobot v2.1 格式的任务 01 数据。用 <code>uv</code> 准备 OpenPI 环境，并将基础权重放到 <code>models/openpi/pi05_base/params/</code>。若已有任务 01 的 HDF5 数据，可用下面的命令转换。使用新数据集时，训练前先计算归一化统计。</span></p>
 
                       <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>BREE/model_training/openpi/convert_from_rdt_hdf5.sh \
   datasets/rdt_hdf5/task01_pickplace_big_50 \
@@ -848,20 +890,44 @@ lerobot-train \
                     </div>
                   </details>
                 </div>
-              </details>
+              </section>
 
-              <details class="hb-fold" id="evaluation">
-                <summary>
+              <section class="handbook-section" id="evaluation">
+                <h3 class="handbook-section__heading">
                   <span class="hb-fold__num" aria-hidden="true">04</span>
-                  <span class="hb-fold__title"><span lang="en" data-lang="en">Run the evaluation</span><span lang="zh-CN" data-lang="zh">模型评估</span></span>
-                  <span class="hb-fold__chev" aria-hidden="true"></span>
-                </summary>
-                <div class="hb-fold__body">
-                  <p><span lang="en" data-lang="en">Evaluation uses two scene sets: in-distribution (ID), where objects stay inside the training layout range, and out-of-distribution (OOD), where they are placed outside it. The command is the same; only the scene reference changes.</span><span lang="zh-CN" data-lang="zh">评测分为两类场景：分布内（ID）把物体摆放在训练布局范围内，分布外（OOD）把物体放到训练布局之外。两者的评测命令相同，只是场景参考不同。</span></p>
+                  <span class="handbook-section__title"><span lang="en" data-lang="en">Run the evaluation</span><span lang="zh-CN" data-lang="zh">模型评估</span></span>
+                </h3>
+                <div class="handbook-section__body">
+<p><span lang="en" data-lang="en"><strong>Paper benchmark:</strong> five reference configurations × four inference seeds (0, 1, 2, 3) = 20 evaluation pairs per task. Use the same configuration–seed pairs across policies and BREE instances. Record the checkpoint, reference version and task-specific execution budget; a smoke-test command is not the complete benchmark schedule.</span><span lang="zh-CN" data-lang="zh"><strong>论文主基准：</strong>每任务 5 个参考配置 × 4 个推理 seed（0、1、2、3）＝20 组评测。不同策略和设备使用相同的“配置—seed”组合，记录权重、参考图版本和任务对应时限；单次试运行命令不代表完整评测排程。</span></p>
 
-                  <p><span lang="en" data-lang="en">Copy <code>BREE/configs/act_eval.json</code> to <code>BREE/configs/act_eval_local.json</code>. The template starts with a cylinder-stacking instruction. For the Task 01 run, change the fields below and verify that each wrist camera is mapped to the same observation key as in the recording command.</span><span lang="zh-CN" data-lang="zh">将 <code>BREE/configs/act_eval.json</code> 复制为 <code>BREE/configs/act_eval_local.json</code>。原模板使用圆柱体堆叠指令。进行任务 01 评测时，按下表修改，并确保左右腕相机对应的观测键与录制命令一致。</span></p>
 
-                  <div class="handbook-table" tabindex="0" role="region" aria-label="Task 01 evaluation settings">
+
+
+
+                  <p><span lang="en" data-lang="en">The command below creates a local Task 01 evaluation config from the ACT template, including the matching wrist-view order. Verify the example devices and checkpoint before running.</span><span lang="zh-CN" data-lang="zh">下列命令由 ACT 模板生成本地任务 01 配置，并统一腕部相机顺序。启动前核对示例设备和权重路径。</span></p>
+
+                  <div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>mkdir -p outputs/configs
+python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+cfg = json.loads(Path("BREE/configs/act_eval.json").read_text())
+cfg["robot"]["left_arm_config"]["cameras"]["wrist"]["index_or_path"] = 2
+cfg["robot"]["right_arm_config"]["cameras"]["wrist"]["index_or_path"] = 4
+cfg["dataset"].update(
+    repo_id="local/eval_bree_task01_act_smoke",
+    single_task="Place both colored blocks on the plate.",
+    num_episodes=1, episode_time_s=60, reset_time_s=0, push_to_hub=False
+)
+cfg.update(
+    scene_reference="outputs/id_ood_benchmark_pairs/task01_pickplace/ID",
+    scene_reference_camera="global", scene_reference_start=1,
+    episodes_per_reference=1, scene_reference_cycle=True,
+    evaluation_seed=0, episodes_per_seed=5,
+    scene_home_requires_h=True, require_leader_home_alignment=False
+)
+Path("outputs/configs/task01_eval.json").write_text(json.dumps(cfg, indent=2))
+PY</code></pre></div>
+<div class="handbook-table" tabindex="0" role="region" aria-label="Task 01 evaluation settings">
                     <table>
                       <thead><tr><th scope="col"><span lang="en" data-lang="en">Configuration field</span><span lang="zh-CN" data-lang="zh">配置字段</span></th><th scope="col"><span lang="en" data-lang="en">Task 01 trial</span><span lang="zh-CN" data-lang="zh">任务 01 试运行</span></th></tr></thead>
                       <tbody>
@@ -881,17 +947,16 @@ lerobot-train \
 TRANSFORMERS_OFFLINE=1 \
 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
 lerobot-record \
-  --config_path=BREE/configs/act_eval_local.json \
+  --config_path=outputs/configs/task01_eval.json \
   --policy.path=outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model \
   --policy.device=cuda \
   --policy.use_amp=true</code></pre></div>
 
-                  <details class="hb-fold hb-fold--step" id="eval-id">
-                    <summary>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">ID · in-distribution scenes</span><span lang="zh-CN" data-lang="zh">ID 评测 · 分布内</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
+                  <section class="handbook-section" id="eval-id">
+                    <h4 class="handbook-section__heading">
+                      <span class="handbook-section__title"><span lang="en" data-lang="en">ID · in-distribution scenes</span><span lang="zh-CN" data-lang="zh">ID 评测 · 分布内</span></span>
+                    </h4>
+                    <div class="handbook-section__body">
                       <p><span lang="en" data-lang="en">ID evaluation uses the images inside <code>outputs/id_ood_benchmark_pairs/&lt;task&gt;/ID/</code>. Each task has five overhead images (<code>pic1</code>–<code>pic5.jpg</code>), taken from the first global-camera frame of real training episodes, so they represent layouts inside the training distribution.</span><span lang="zh-CN" data-lang="zh">ID 评测直接使用 <code>outputs/id_ood_benchmark_pairs/&lt;task&gt;/ID/</code> 里的图片：每类任务 5 张俯视图（<code>pic1</code>–<code>pic5.jpg</code>），都取自真实训练回合的全局相机首帧，代表训练分布内的布局。</span></p>
 
                       <ol>
@@ -905,32 +970,29 @@ lerobot-record \
                         <figure class="handbook-figure"><img src="assets/img/evaluation/id/task01_pickplace/ID/pic3.jpg" width="640" height="480" alt="Task 01 Pick-and-Place ID layout pic3" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">ID layout · <code>pic3</code> (episode 14).</span><span lang="zh-CN" data-lang="zh">ID 布局 · <code>pic3</code>（回合 14）。</span></figcaption></figure>
                       </div>
                     </div>
-                  </details>
+                  </section>
 
-                  <details class="hb-fold hb-fold--step" id="eval-ood">
-                    <summary>
-                      <span class="hb-fold__title"><span lang="en" data-lang="en">OOD · out-of-distribution scenes</span><span lang="zh-CN" data-lang="zh">OOD 评测 · 分布外</span></span>
-                      <span class="hb-fold__chev" aria-hidden="true"></span>
-                    </summary>
-                    <div class="hb-fold__body">
-                      <p><span lang="en" data-lang="en">The OOD reference is <code>distribution_guide.png</code> in the task folder, outside <code>ID/</code>. It marks each object's training range with colored boxes (5–95% quantile). A layout becomes OOD when the objects are placed outside those boxes.</span><span lang="zh-CN" data-lang="zh">OOD 的参考是任务目录下的 <code>distribution_guide.png</code>，也就是 <code>ID/</code> 文件夹外面的那张分布标注图。它用彩色框标出每个物体在训练数据中的摆放范围（5–95% 分位）；把物体放到这些框之外，就是 OOD 布局。</span></p>
-
-                      <ol>
-                        <li><span lang="en" data-lang="en">Open the task folder (for example <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/tree/main/outputs/id_ood_benchmark_pairs/task01_pickplace" target="_blank" rel="noopener">task01_pickplace</a>) and check <code>distribution_guide.png</code> for each object's range.</span><span lang="zh-CN" data-lang="zh">打开任务目录（例如 <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/tree/main/outputs/id_ood_benchmark_pairs/task01_pickplace" target="_blank" rel="noopener">task01_pickplace</a>），查看 <code>distribution_guide.png</code> 中各物体的范围。</span></li>
-                        <li><span lang="en" data-lang="en">Move the manipulated objects outside their colored boxes; the farther out, the larger the distribution shift. Record the positions or an overhead sketch.</span><span lang="zh-CN" data-lang="zh">把要移动的物体放到对应的彩色框之外，偏离越远分布偏移越大；同时记录物体位置或俯视示意图。</span></li>
-                        <li><span lang="en" data-lang="en">Run the same evaluation command, but point <code>scene_reference</code> at the overhead references captured for the OOD layouts instead of the <code>ID/</code> folder.</span><span lang="zh-CN" data-lang="zh">使用同一套评测命令，但把 <code>scene_reference</code> 指向为 OOD 布局采集的俯视参考图目录，而不是 <code>ID/</code>。</span></li>
-                        <li><span lang="en" data-lang="en">Report ID and OOD results separately, and state which image version each run used.</span><span lang="zh-CN" data-lang="zh">ID 与 OOD 结果分开统计，并注明各自使用的图片版本。</span></li>
-                      </ol>
-
-                      <figure class="handbook-figure"><img src="assets/img/evaluation/id/task01_pickplace/distribution_guide.png" width="640" height="480" alt="Task 01 training distribution guide" loading="lazy" decoding="async"><figcaption><span lang="en" data-lang="en">Task 01 distribution guide: the yellow, cyan, and magenta boxes mark the training range of the left block, right block, and plate. Objects placed outside these boxes form an OOD layout.</span><span lang="zh-CN" data-lang="zh">任务 01 分布标注图：黄色、青色、品红色框分别标出左块、右块和圆盘在训练数据中的摆放范围，放到框外即为 OOD 布局。</span></figcaption></figure>
-
-                      <div class="handbook-check"><strong><span lang="en" data-lang="en">Tasks without a distribution guide</span><span lang="zh-CN" data-lang="zh">没有分布标注图的任务</span></strong><p><span lang="en" data-lang="en">The current release provides <code>distribution_guide.png</code> for Task 01 and Task 02. For other tasks, treat the area covered by the ID references as the training distribution and place the objects outside an arrangement that follows those references.</span><span lang="zh-CN" data-lang="zh">当前版本为任务 01 和任务 02 提供了 <code>distribution_guide.png</code>。其他任务请以 ID 参考图覆盖的区域作为训练分布，把物体放到参考布局覆盖范围之外。</span></p></div>
-                    </div>
-                  </details>
+                  <details class="hb-fold hb-fold--step" id="eval-ood"><summary><span class="hb-fold__title"><span lang="en" data-lang="en">OOD · additional evaluation conditions</span><span lang="zh-CN" data-lang="zh">OOD · 额外评测条件</span></span><span class="hb-fold__chev" aria-hidden="true"></span></summary><div class="hb-fold__body"><p><span lang="en" data-lang="en">The current published scene package contains ID evaluation pictures, not a standardized OOD picture set. OOD studies are additional evaluations with separately defined conditions. A distribution guide is a visual aid, not an image of an actual OOD trial layout.</span><span lang="zh-CN" data-lang="zh">当前发布的场景包提供 ID 评测图片，未提供标准化的 OOD 图片集。OOD 属于需要另行定义条件的额外评测；分布标注图仅为辅助说明，不是实际 OOD 回合的场景图片。</span></p><p><span lang="en" data-lang="en">For an additional OOD study, specify which factor differs from the training conditions, define and save reproducible scene configurations, capture corresponding reference images, and evaluate the same checkpoint without fine-tuning. Keep task goals and success criteria explicit, and report the condition and results separately from the paper benchmark.</span><span lang="zh-CN" data-lang="zh">如开展额外 OOD 实验，应说明相对训练条件改变的因素，定义并保存可复现的场景配置，拍摄对应参考图，并使用同一权重且不微调。明确任务目标和成功判据，将该条件及成绩与论文主基准分开报告。</span></p><p class="hb-note"><span lang="en" data-lang="en">Do not infer the full training support from a handful of ID reference pictures, or rename an ID picture as an OOD example.</span><span lang="zh-CN" data-lang="zh">不要用少量 ID 参考图推断完整训练分布，也不要把 ID 图片改名作为 OOD 示例。</span></p></div></details>
 
                   <p><span lang="en" data-lang="en">Reset the scene before each trial. Record success or failure, scene type, seed, time limit, and checkpoint. Report successful trials over total trials for each scene type and keep the run configuration with trial records under <code>outputs/</code>.</span><span lang="zh-CN" data-lang="zh">每轮开始前复位场景，记录成功或失败、场景类型、随机种子、时间限制和模型权重。按场景类型报告成功次数和总次数，并将运行配置和判定记录保存在 <code>outputs/</code> 下。</span></p>
-                </div>
-              </details>
+                <h4><span lang="en" data-lang="en">Run the full configuration–seed schedule</span><span lang="zh-CN" data-lang="zh">运行完整“配置—seed”排程</span></h4>
+<p><span lang="en" data-lang="en">After the smoke test, use a fresh dataset ID for the 20 saved trials. With five reference images, cycling enabled and five episodes per seed, the order is pic1–pic5 at seed 0, then the same five at seeds 1, 2 and 3. ACT is deterministic; only policies exposing inference_seed change their stochastic inference seed. A failed evaluation trial must still be saved and scored, rather than rerecorded until success. The 60-second limit here is the Task 01 example; set each other task’s stated budget.</span><span lang="zh-CN" data-lang="zh">试运行后，使用新数据集名称保存 20 次正式评测。五张参考图循环、每个 seed 五回合时，顺序为 seed 0 下 pic1–pic5，再依次使用 seed 1、2、3。ACT 为确定性策略；仅支持 inference_seed 的策略会改变随机推理 seed。失败的评测回合也应保存并记分，不能反复重录直到成功。这里 60 秒是任务 01 示例，其他任务按各自规定时限设置。</span></p>
+<div class="codeblock"><div class="handbook-code-head"><span>Bash</span><button class="copy-btn" type="button">Copy</button></div><pre tabindex="0"><code>python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+cfg = json.loads(Path("outputs/configs/task01_eval.json").read_text())
+cfg["dataset"]["repo_id"] = "local/eval_bree_task01_act_20pairs"
+cfg["dataset"]["num_episodes"] = 20
+Path("outputs/configs/task01_eval_20pairs.json").write_text(json.dumps(cfg, indent=2))
+PY
+HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 lerobot-record \
+  --config_path=outputs/configs/task01_eval_20pairs.json \
+  --policy.path=outputs/train/ACT/bree_task01_act/checkpoints/020000/pretrained_model \
+  --policy.device=cuda --policy.use_amp=true</code></pre></div>
+<details class="hb-fold" id="other-policy-evaluation"><summary><span class="hb-fold__title"><span lang="en" data-lang="en">Evaluate the other policy families</span><span lang="zh-CN" data-lang="zh">其他策略的评估入口</span></span><span class="hb-fold__chev" aria-hidden="true"></span></summary><div class="hb-fold__body">
+<p><span lang="en" data-lang="en">SmolVLA and XVLA use lerobot-record with BREE/configs/smolvla_eval.json or xvla_eval.json. Copy a template to outputs/configs and update the task, checkpoint, camera mapping, reference set and schedule; XVLA also needs its observation rename_map. See the <a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/blob/main/BREE/README.md#11-模型评估" target="_blank" rel="noopener">repository evaluation commands</a>. RDT uses BREE/model_inference/rdt_bi_so_inference.py with --dry-run first. OpenPI uses run_server.sh and run_client.sh in two terminals; its client defaults to dry-run and requires --execute for robot actions. Their flags are separate from lerobot-record.</span><span lang="zh-CN" data-lang="zh">SmolVLA、XVLA 使用 lerobot-record，分别参考 BREE/configs/smolvla_eval.json、xvla_eval.json。复制到 outputs/configs 后修改任务、权重、相机映射、参考图和排程；XVLA 还需对应的 observation rename_map。详见<a class="hb-ext" href="https://github.com/YyyYyy0604/BREE-v1/blob/main/BREE/README.md#11-模型评估" target="_blank" rel="noopener">仓库评估命令</a>。RDT 使用 BREE/model_inference/rdt_bi_so_inference.py，先加 --dry-run；OpenPI 在两个终端启动 run_server.sh 和 run_client.sh，客户端默认 dry-run，增加 --execute 才执行动作。它们不共用 lerobot-record 的参数。</span></p></div></details>
+</div>
+              </section>
             </section>
 
             <section class="handbook-chapter" id="troubleshooting" aria-labelledby="troubleshooting-title">
