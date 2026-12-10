@@ -730,3 +730,7 @@ body.toc-collapsed .page-toc__chev { transform: rotate(-45deg); }
 .handbook-section { min-width: 0; }
 .handbook-section__body { overflow-wrap: anywhere; }
 .handbook-section__title { min-width: 0; overflow-wrap: anywhere; }
+
+/* Highlight the wrist camera assembly tutorial in both languages. */
+.handbook a.wrist-camera-guide-link { color: var(--green, #14795d); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.handbook a.wrist-camera-guide-link:is(:hover, :focus-visible) { color: #0d5945; text-decoration-thickness: 2px; }

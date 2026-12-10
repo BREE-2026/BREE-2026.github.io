@@ -10,7 +10,7 @@
 }
 .assembly-step { min-width: 0; padding: 20px; border-bottom: 1px solid var(--border, #d4dfe1); }
 .assembly-step:nth-child(odd) { border-right: 1px solid var(--border, #d4dfe1); }
-.assembly-step:nth-last-child(-n+2) { border-bottom: 0; }
+.assembly-step:last-child, .assembly-step:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
 .assembly-step__heading { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px !important; font-size: 1.1rem !important; line-height: 1.4; }
 .assembly-step__num { flex: none; color: var(--accent, #246475); font-family: monospace; font-size: .9em; }
 .assembly-step__image { display: block; background: #fff; }
@@ -21,4 +21,29 @@
   .assembly-step { padding: 16px; }
   .assembly-step:nth-child(odd) { border-right: 0; }
   .assembly-step:nth-last-child(2) { border-bottom: 1px solid var(--border, #d4dfe1); }
+}
+
+/* Real assembly photos: retain each whole portrait or landscape image. */
+.assembly-walkthrough--photos .assembly-step__image { display: flex; align-items: center; justify-content: center; height: clamp(300px, 30vw, 430px); background: #f3f6f6; border-radius: 5px; overflow: hidden; }
+.assembly-walkthrough--photos .assembly-step__image img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: contain; }
+.assembly-step__title { min-width: 0; overflow-wrap: anywhere; }
+.handbook-chapter .assembly-step__instructions { margin: 14px 0 0; padding-inline-start: 1.3em; font-size: 1rem; line-height: 1.65; }
+@media (max-width: 640px) {
+  .assembly-walkthrough--photos .assembly-step__image { height: auto; min-height: 0; }
+  .assembly-walkthrough--photos .assembly-step__image img { height: auto; max-height: 500px; object-fit: contain; }
+}
+
+/* An unpaired final step occupies the last row without leaving a half-empty card. */
+@media (min-width: 641px) {
+  .assembly-step:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .assembly-walkthrough--photos > .assembly-step:last-child:nth-child(odd) .assembly-step__image { height: clamp(380px, 45vw, 620px); }
+}
+.handbook #frame-dimension-drawing { scroll-margin-top: calc(var(--nav-h) + 26px); }
+
+.handbook #frame-dimension-drawing { margin-inline: auto; }
+
+.arm-installation-grid .assembly-step__image img { height: 340px; aspect-ratio: auto; object-fit: contain; }
+.handbook .arm-installation-result { margin-inline: auto; }
+@media (max-width: 640px) {
+  .arm-installation-grid .assembly-step__image img { height: auto; max-height: 420px; }
 }
