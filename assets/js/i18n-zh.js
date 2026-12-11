@@ -1,5 +1,17 @@
 /* Exact, trimmed English DOM text and attribute values → Simplified Chinese. */
 window.BREE_ZH = {
+  "Low-Cost Bimanual Platform": "低成本双臂平台",
+  "A complete bimanual platform for approximately $600, with documented assembly and calibration procedures.": "约 600 美元的完整双臂平台，配套装配与校准流程。",
+  "Standardized, Fabricable Assets": "可制造的标准化资产",
+  "Locally fabricable task objects and calibration tools help align independently assembled BREE platforms.": "可在本地制造的任务物体与校准工具，帮助独立搭建的 BREE 平台保持一致。",
+  "Transfer Without Fine-Tuning": "无需微调的跨设备迁移",
+  "Train on one BREE instance and deploy the same checkpoint on another, without retraining or fine-tuning.": "在一台 BREE 上训练，将同一模型权重直接部署到另一台，无需重新训练或微调。",
+  "Distributed Data Collection": "分布式数据采集",
+  "Collect demonstrations independently across BREE instances and combine them for training at multiple data scales.": "在不同 BREE 平台上独立采集示教，合并用于不同数据规模的策略训练。",
+  "Build Your Own BREE": "零经验，也能动手搭建 BREE",
+  "No prior assembly experience required. Follow the assembly video and step-by-step photo guide to build your BREE frame.": "无需装配经验，跟随视频和分步实拍指南，即可自己动手搭建 BREE 框架。",
+  "View assembly guide ↗": "查看搭建指南 ↗",
+
   "Assemble the physical platform ↗": "组装物理操作平台 ↗",
   "Link to be added": "链接待补充",
   "Single-instance (A)": "单平台训练（A）",
