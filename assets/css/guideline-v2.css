@@ -734,3 +734,18 @@ body.toc-collapsed .page-toc__chev { transform: rotate(-45deg); }
 /* Highlight the wrist camera assembly tutorial in both languages. */
 .handbook a.wrist-camera-guide-link { color: var(--green, #14795d); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .handbook a.wrist-camera-guide-link:is(:hover, :focus-visible) { color: #0d5945; text-decoration-thickness: 2px; }
+
+/* Keep reference thumbnails beside commands, below the full-width introduction. */
+.handbook .camera-reference-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  align-items: start;
+  gap: 24px;
+  margin: 18px 0;
+}
+.handbook .camera-reference-split .codeblock { min-width: 0; margin: 0; }
+.handbook .camera-reference-split .handbook-figure { width: 100%; max-width: 280px; margin: 0; }
+.camera-reference-split .handbook-figure a { display: block; }
+@media (max-width: 900px) {
+  .handbook .camera-reference-split { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
