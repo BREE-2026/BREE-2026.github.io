@@ -784,3 +784,6 @@ body.toc-collapsed .page-toc__chev { transform: rotate(-45deg); }
   #lighting-illustrations .handbook-figure-grid { gap: 16px; margin: 16px 0; }
   #lighting-illustrations .handbook-figure figcaption { padding: 10px 12px; }
 }
+.assembly-step--lighting { grid-column: 1 / -1; border-right: 0 !important; }
+html[lang^="zh"] #lighting-illustrations a[data-lang="en"],
+html:not([lang^="zh"]) #lighting-illustrations a[data-lang="zh"] { display: none !important; }
