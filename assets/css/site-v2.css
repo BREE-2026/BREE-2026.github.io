@@ -1161,3 +1161,17 @@ footer nav a[aria-current="page"]{font-weight:700;text-decoration:underline;text
   footer,.home-page footer{grid-template-columns:1fr;gap:24px}
   footer nav,.home-page footer nav{justify-self:start;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Keep all five primary destinations visible on narrow screens. */
+@media (max-width:640px) {
+  :root { --nav-h:92px; }
+  .site-nav { height:var(--nav-h);grid-template-columns:minmax(0,1fr);grid-template-rows:28px 34px;align-content:center;gap:5px;padding:8px 12px; }
+  .site-nav .brand { font-size:24px;justify-self:start; }
+  .site-nav nav { grid-column:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:none;justify-self:stretch;gap:3px;overflow:visible;font-size:11.5px; }
+  .site-nav nav a { display:block;min-width:0;text-align:center;padding:7px 1px;white-space:nowrap; }
+}
+@media (max-width:360px) {
+  :root { --nav-h:124px; }
+  .site-nav { grid-template-rows:28px auto; }
+  .site-nav nav { grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;gap:3px; }
+}

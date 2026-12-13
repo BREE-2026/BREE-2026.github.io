@@ -1,5 +1,8 @@
 /* Exact, trimmed English DOM text and attribute values → Simplified Chinese. */
 window.BREE_ZH = {
+  "Lower cross-instance geometric deviation": "降低跨设备几何偏差",
+  "Cross-instance RMS deviation: 65.77 → 18.20 mm-equivalent, measured from wrist-camera AprilTag observations. This is an image-based geometric consistency metric.": "跨设备 RMS 偏差由 65.77 降至 18.20 mm-equivalent，基于腕部相机对 AprilTag 的观测计算，用于衡量图像中的几何一致性。",
+
   "Low-Cost Bimanual Platform": "低成本双臂平台",
   "A complete bimanual platform for approximately $600, with documented assembly and calibration procedures.": "约 600 美元的完整双臂平台，配套装配与校准流程。",
   "Standardized, Fabricable Assets": "可制造的标准化资产",
