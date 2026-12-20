@@ -787,3 +787,85 @@ body.toc-collapsed .page-toc__chev { transform: rotate(-45deg); }
 .assembly-step--lighting { grid-column: 1 / -1; border-right: 0 !important; }
 html[lang^="zh"] #lighting-illustrations a[data-lang="en"],
 html:not([lang^="zh"]) #lighting-illustrations a[data-lang="zh"] { display: none !important; }
+.assembly-step--orientation { grid-column: 1 / -1; border-right: 0 !important; }
+.step13-orientation-images { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 20px; align-items: center; }
+.step13-orientation-images a { display: block; }
+.step13-orientation-images img { display: block; width: 100%; height: auto; }
+@media(max-width:640px) { .step13-orientation-images { grid-template-columns: 1fr; gap:16px; } }
+/* Full-width transitions keep later assembly steps from leaving empty grid cells. */
+#assembly-step-12, #assembly-step-15 { grid-column: 1 / -1; border-right: 0; }
+#assembly-step-12 {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 20px 28px;
+  align-items: center;
+}
+#assembly-step-12 .assembly-step__heading { grid-column: 1 / -1; margin-bottom: 0 !important; }
+#assembly-step-12 .assembly-step__image { height: 380px; }
+#assembly-step-12 .assembly-step__instructions { margin-top: 0; }
+@media(max-width:640px) {
+  #assembly-step-12 { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  #assembly-step-12 .assembly-step__image { height: auto; }
+  #assembly-step-12 .assembly-step__image img { max-height: 440px; }
+}
+
+/* Read command purpose and results separately from the shell text. */
+.handbook-code-head > span:first-child { min-width: 0; font-weight: 700; white-space: normal; overflow-wrap: anywhere; }
+.handbook-code-head .copy-btn { flex-shrink: 0; }
+.handbook p.guide-command-result { margin: 8px 0 20px; padding: 8px 12px; border-left: 3px solid #7fa49b; background: #edf4f2; }
+.handbook .assembly-step__instructions strong { color: #146047; font-weight: 750; }
+.handbook .assembly-step__instructions .assembly-key-warning { color: #9b4b12; }
+
+#software .guide-command-group { margin: 0 0 20px; }
+#software .guide-command-group .codeblock { margin: 0; border-radius: 10px 10px 0 0; }
+#software .guide-command-group .guide-command-result {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 0 0 10px 10px;
+}
+
+#lighting-illustrations .lighting-installation-figures {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "installation routing" "installation power";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 14px 20px;
+}
+#lighting-illustrations #led-strip-position { grid-area: installation; width: 100%; }
+#lighting-illustrations #led-strip-routing { grid-area: routing; }
+#lighting-illustrations #power-controller-mount { grid-area: power; }
+#lighting-illustrations .lighting-installation-figures figure:not(#led-strip-position) img {
+  aspect-ratio: 7 / 4;
+  object-fit: cover;
+}
+#lighting-illustrations #led-strip-routing img { object-position: center 58%; }
+#lighting-illustrations #power-controller-mount img { object-position: center 40%; }
+#lighting-illustrations .lighting-installation-figures figure:not(#led-strip-position) figcaption {
+  padding: 8px 10px;
+  font-size: .85rem;
+}
+@media (max-width: 640px) {
+  #lighting-illustrations .lighting-installation-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "installation installation" "routing power";
+    gap: 12px;
+  }
+}
+
+.calibration-log { margin-block: 24px; }
+.calibration-log-stage { margin-block: 20px; }
+.calibration-log-stage h5 { margin: 0 0 8px; color: var(--accent, #246475); font-size: 1rem; }
+.handbook .calibration-terminal {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #10232d;
+  color: #edf7f5;
+  overflow-x: auto;
+  font-size: .85rem;
+  line-height: 1.55;
+}
+.handbook .calibration-terminal code { padding: 0; background: transparent; color: inherit; white-space: pre; }
+.calibration-log-details summary { color: var(--accent, #246475); cursor: pointer; font-weight: 650; }
+.calibration-log-details[open] summary { margin-bottom: 8px; }
