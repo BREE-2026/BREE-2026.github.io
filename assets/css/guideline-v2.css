@@ -869,3 +869,23 @@ html:not([lang^="zh"]) #lighting-illustrations a[data-lang="zh"] { display: none
 .handbook .calibration-terminal code { padding: 0; background: transparent; color: inherit; white-space: pre; }
 .calibration-log-details summary { color: var(--accent, #246475); cursor: pointer; font-weight: 650; }
 .calibration-log-details[open] summary { margin-bottom: 8px; }
+
+.assembly-step--global-camera { grid-column: 1 / -1; border-right: 0 !important; }
+.global-camera-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.global-camera-photos figure { margin: 0; min-width: 0; }
+.global-camera-photos a { display: block; border-radius: 8px; overflow: hidden; background: #f3f6f6; }
+.global-camera-photos img { display: block; width: 100%; height: 260px; object-fit: contain; }
+.global-camera-photos figcaption { margin-top: 8px; font-size: .9rem; line-height: 1.5; color: #526c70; }
+@media (max-width: 640px) {
+  .global-camera-photos { grid-template-columns: 1fr; gap: 20px; }
+  .global-camera-photos img { height: auto; max-height: 360px; }
+}
+
+/* Keep task instructions readable in both interface languages. */
+.task-prompt-table { overflow-x: auto; }
+.task-prompt-table table { min-width: 780px; table-layout: fixed; }
+.task-prompt-table th:nth-child(1) { width: 6%; }
+.task-prompt-table th:nth-child(2) { width: 20%; }
+.task-prompt-table th:nth-child(3) { width: 23%; }
+.task-prompt-table th:nth-child(4) { width: 51%; }
+.task-prompt-table .task-prompt { line-height: 1.6; overflow-wrap: break-word; }
